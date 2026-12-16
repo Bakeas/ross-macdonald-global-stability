@@ -5,6 +5,10 @@ ORCID [0009-0002-9714-9372](https://orcid.org/0009-0002-9714-9372), bakeasb@gmai
 
 **Read the note: [main.pdf](main.pdf)**
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25263941.svg)](https://doi.org/10.5281/zenodo.25263941)
+
+Archived version 1.0.0: https://doi.org/10.5281/zenodo.25263941
+
 ## Result
 
 For the model
