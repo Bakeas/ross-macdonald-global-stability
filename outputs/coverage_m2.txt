@@ -1,0 +1,14 @@
+Coverage (NUMERICAL ONLY; 150 parameter sets per family, families and seed of coverage_scan.py)
+  comparable rates                       (1):   0.0%   (*):   2.7%   same V, c optimised on a grid:   6.0%   [(*) without (1): 4, (1) without (*): 0]
+  slow host demography (malaria-like)    (1):   4.7%   (*):  11.3%   same V, c optimised on a grid:  14.7%   [(*) without (1): 10, (1) without (*): 0]
+  mu_v/a in [3, 1000]                    (1):  66.7%   (*):  84.0%   same V, c optimised on a grid:  92.0%   [(*) without (1): 26, (1) without (*): 0]
+
+Worked example (per day):
+  Lambda_h=0.0547945, Lambda_v=5000, beta=4.08438e-05, beta_h=0.001, mu=5.47945e-05, mu_v=1.0, delta=0.001, r1=0.05, r2=0.00555556
+  a=0.0510548, Rq=4 (R0=2), bN=1, K/D=0.8, delta/mu=18.25, r1/g=8.9121
+  mu_v/a = 19.5868;  (*) needs >= 10.8314 [Lam=2.384];  (1) needs > 24.4852
+  E* = (S,I,R,X,Z) = (256.599, 26.3972, 235.255, 4871.41, 128.592)
+  same V with c optimised on a grid works down to mu_v/a ~ 8.535 (numerical only)
+  simulation from [9.99999e+02 1.00000e-03 0.00000e+00 5.00000e+03 0.00000e+00]: max relative error to E* at t=3e5 days: 6.2e-15
+  simulation from [1.0e+00 9.0e+02 9.0e+01 5.0e+02 4.5e+03]: max relative error to E* at t=3e5 days: 1.2e-12
+  simulation from [2.e+02 3.e+02 5.e+02 1.e+04 5.e+00]: max relative error to E* at t=3e5 days: 2.6e-14

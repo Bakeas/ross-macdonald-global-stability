@@ -1,0 +1,58 @@
+[OK]   Lemma 3.1: E* is an equilibrium, equation 1
+[OK]   Lemma 3.1: E* is an equilibrium, equation 2
+[OK]   Lemma 3.1: E* is an equilibrium, equation 3
+[OK]   Lemma 3.1: E* is an equilibrium, equation 4
+[OK]   Lemma 3.1: E* is an equilibrium, equation 5
+[OK]   Lemma 3.1: I* = a(R-1)/(ab + K(1+sigma))
+[OK]   Lemma 3.1, proof: KN - a = I*(ab + K(1+sigma))
+[OK]   R = beta beta_h N M/(a mu_v)
+[OK]   F/D = 1 + (K/D) sigma
+[OK]   inverse map: S = S* + W - Y - z
+[OK]   inverse map: Z = (phi + bM/u) I
+[OK]   (4) W' = -mu W - delta z
+[OK]   (4) Y' = r1 z - g Y
+[OK]   (4) tau' = -mu_v tau
+[OK]   q = I'/I
+[OK]   (5) q = beta S phi + (K(W-Y) - D z)/u
+[OK]   (6) rho' = beta_h X - mu_v rho - rho q
+[OK]   (7) phi' = -mu_v u phi - h q + beta_h tau
+[OK]   proof of (7): (bM/u)' = -b^2 M I q/u^2
+[OK]   (8) at rho = H_e: beta_h(M+e) - (mu_v-a)H_e = -(mu_v-a)e
+[OK]   X* + Z* = M and S* + I* + R* = N - delta I*/mu
+[OK]   Z*/I* = bM/(1 + b I*)
+[OK]   Lemma 5.3(2): h = rho - bM(u-1)/u^2
+[OK]   Lemma 5.3(2): u^2 - 4(u-1) = (u-2)^2
+[OK]   Lemma 5.3(4): 4u^3 - 27(u-1) = (2u-3)^2 (u+3)
+[OK]   Lemma 5.3(3), bN_e <= 2: N_e^2 - f(S) = (N_e-S)(N_e+S-bS^2)
+[OK]   Lemma 5.3(3), bN_e <= 2: lower bound with bS^2 -> 2S is (N_e-S)^2
+[OK]   Lemma 5.3(3), bN_e > 2: 4w^3/(27b^2) - (w-bS)S^2 = (3bS-2w)^2 (3bS+w)/(27b^2)
+[OK]   Lemma 5.3(3): f(S) = (w - bS) S^2
+[OK]   Lemma 5.3(3): 4w^3/(27b^2) = N_e^2 psi(bN_e)
+[OK]   psi is continuous at 2
+[OK]   log-derivative of psi: 3/(1+x) - 2/x
+[OK]   3/(1+x) - 2/x = (x-2)/(x(1+x))
+[OK]   J'(I) = u z/I
+[OK]   (10) V0'
+[OK]   (11) -V' = Q_A - c beta_h phi tau
+[OK]   delta > 0, A = K/delta: the Wz term vanishes
+[OK]   1/P + 1/G = sigma/K
+[OK]   (13) the two forms of Phi agree
+[OK]   (12) sum of squares
+[OK]   Lemma 5.4: Phi - u kappa_e
+[OK]   Lemma 5.5: kappa_0(c) = B1^2/(H^2 F) - beta^2 Psi_0/(4D)
+[OK]   Lemma 5.5: beta b M N = K N = a R
+[OK]   Lemma 5.5: beta H N = a R x/(x-1)
+[OK]   Lemma 5.5: beta H N Lambda squared = H^2 F beta^2 N^2 psi/(4D)
+[OK]   Lemma 5.5: B1 = a(y+1)
+[OK]   Lemma 5.5: (x - 2R/27)(x-1) = x y + 2R/27
+[OK]   (p-r)^2 - theta p^2 + theta/(1-theta) r^2 = (sqrt(1-theta) p - r/sqrt(1-theta))^2
+[OK]   theta/(1-theta) = kappa/(2T) for theta = kappa/(kappa+2T)
+[OK]   Young: A mu W^2 - W v - (A mu/2) W^2 + v^2/(2 A mu) = (A mu/2)(W - v/(A mu))^2
+[OK]   Lemma 5.6(2), delta = 0: completing the squares in z and Y
+[OK]   (15): the second inequality is a square
+
+52 checks, failed: none
+
+Section 6.1: beta = 4.08438e-5  a = 0.051055  bN = 1.0000  K/D = 0.80000  delta/mu = 18.2500  r1/g = 8.9121  Lambda = 2.3838
+  right side of (*) = 10.831  mu_v/a = 19.587  longest covered life span = 1.808
+  E* = [256.599, 26.3972, 235.255, 4871.41, 128.592]

@@ -1,0 +1,42 @@
+[OK] E* is an equilibrium: f[0] = 0
+[OK] E* is an equilibrium: f[1] = 0
+[OK] E* is an equilibrium: f[2] = 0
+[OK] E* is an equilibrium: f[3] = 0
+[OK] E* is an equilibrium: f[4] = 0
+[OK] Rq = K N / a
+[OK] I* = a(Rq - 1)/(K(1 + delta/mu + r1/g) + a b)
+[OK] (2a) W' = -mu W - delta z
+[OK] (2b) Y' = r1 z - g Y
+[OK] (2c) tau' = -mu_v tau
+[OK] (3) q = beta S phi + [K(W-Y) - D z]/u
+[OK] (4) phi' = -mu_v u phi - h q + beta_h tau
+[OK] rho' = beta_h X - mu_v rho - rho q
+[OK] q = beta S rho - a
+[OK] lower bound of h: b^2 M I/u^2 = b M (u-1)/u^2
+[OK] d(bracket)/dI = u z / I
+[OK] (5') V0_A' = -A mu W^2 - G Y^2 - D z^2 + (K - A delta) W z + u beta S z phi
+[OK] -V_A' formula (any A > 0, delta >= 0)
+[OK] delta>0, A=K/delta: -V' + c beta_h phi tau = Q(z,W,Y,phi)
+[OK] delta>0: Q = D(z - B phi/2D)^2 + P(W + al phi/2P)^2 + G(Y - al phi/2G)^2 + Phi phi^2
+[OK] delta=0: -V_A' + c beta_h phi tau = Q0(z,W,Y,phi)
+[OK] delta=0: Q0 = A mu W^2 - W(K z - al phi) + [D(..)^2 + G(..)^2 + Phi|_{delta=0} phi^2]
+[OK] W-absorption: A mu W^2 - W v - (A mu/2) W^2 + v^2/(2 A mu) = (A mu/2)(W - v/(A mu))^2
+[OK] (K z - al phi)^2 <= 2K^2 z^2 + 2 al^2 phi^2  [difference = (K z + al phi)^2]
+[OK] d^2 Phi/dh^2 = -c^2 F/(2 u^2)
+[OK] 4/27 - x/(1+x)^3 = (2x-1)^2 (x+4) / (27 (1+x)^3)
+[OK] 4w^3/(27b^2) - (w - bS)S^2 = (3bS - 2w)^2 (3bS + w)/(27 b^2)
+[OK] N^2 - (1 + bN - bS) S^2 = (N - S)(N + S - b S^2)
+[OK] psi continuous at x = 2: 4*27/(27*4) = 1
+[OK] psi(x) <= 1+x for x >= 2: 27x^2 - 4(1+x)^2 = 23(x-2)^2 + 84(x-2) + 72 >= 0
+[OK]   ... and (1+x) - 4(1+x)^3/(27x^2) = (1+x)(27x^2 - 4(1+x)^2)/(27x^2)
+[OK] theta-split: (x-y)^2 - theta x^2 + theta/(1-theta) y^2 = (1-theta)(x - y/(1-theta))^2
+[OK] dGc/dc = 0 at c*
+[OK] Gc(c*) = (beta H/2) sqrt(Psi F/D)
+[OK] (beta H/2) sqrt(N^2 psi F/D) = mu_v a Rq Lam/(mu_v - a)  [H = beta_h M/(mu_v - a)]
+[OK] (2/27) b M beta N = (2/27) a Rq
+[OK] p(x) = (x-1)(x-alpha) - x beta' at x = 1+alpha+beta'+t equals alpha + alpha t + beta' t + t + t^2
+[OK] mu_v - (2/27) a Rq - mu_v a Rq Lam/(mu_v - a) = a/(x-1) * [(x-1)(x - 2Rq/27) - x Rq Lam], x = mu_v/a
+[OK] (1+bN)(1 + K dm/D)/4 = s^2/2 - (1+bN)/4  (so Lam^2 <= s^2/2 when psi <= 1+bN)
+[OK] Young: -eta ph^2 + c beta_h ph ta - C mu_v ta^2 + (eta/2) ph^2 + (C mu_v/2) ta^2 = -(eta/2)(ph - c beta_h ta/eta)^2
+
+FAILED: none

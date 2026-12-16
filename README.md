@@ -1,0 +1,73 @@
+# Global stability in a Ross-Macdonald model with waning immunity and disease death, for fast mosquitoes
+
+Author: Vasileios Bakeas (Department of Mechanical Engineering, University of Thessaly, Volos, Greece),
+ORCID [0009-0002-9714-9372](https://orcid.org/0009-0002-9714-9372), bakeasb@gmail.com
+
+**Read the note: [main.pdf](main.pdf)**
+
+## Result
+
+For the model
+
+    S' = Lh - beta Z S - mu S + r2 R        X' = Lv - beta_h X I - mu_v X
+    I' = beta Z S - (mu + delta + r1) I     Z' = beta_h X I - mu_v Z
+    R' = r1 I - (mu + r2) R
+
+put `a = mu + delta + r1`, `N = Lh/mu`, `M = Lv/mu_v`, `b = beta_h/mu_v`, `K = beta b M`, `D = K + a b` and
+`Rq = K N/a = R0^2`. If `Rq > 1` and
+
+    mu_v/a >= 1 + Rq (2/27 + Lambda),
+    Lambda = (1/2) sqrt( psi(bN) (1 + (K/D)(delta/mu + r1/(mu + r2))) ),
+    psi(x) = 1 for x <= 2,   psi(x) = 4(1+x)^3/(27 x^2) for x >= 2,
+
+then the endemic equilibrium is globally asymptotically stable. This holds for all `delta >= 0` and `r2 >= 0`.
+
+**This is a partial result.** It covers mosquitoes that are fast compared with the host infectious period. Global
+stability for all parameters, the question left open by Djaoue, Richard, Perasso and Damakoa
+([arXiv:2603.15201](https://arxiv.org/abs/2603.15201)), remains open. Most realistic malaria parameters are not covered.
+
+## Files
+
+- `main.tex`, `main.pdf`: the note with the complete proof.
+- `lean/RossMacdonaldFast.lean`: the algebraic core in Lean 4 with Mathlib, without `sorry`. The differential-equation
+  part and the case `delta = 0` are not formalised; the note lists exactly what is.
+- `scripts/`: the checks. `outputs/`: their outputs.
+
+| script | what it does | proof or test |
+|---|---|---|
+| `check_paper_identities.py` | 52 exact checks of the identities as printed in the note | exact |
+| `sym_check_m2.py` | 40 exact symbolic checks, written separately | exact |
+| `exact_m2.py` | tests of the inequalities in rational arithmetic | exact, at sampled points |
+| `attack_m2.py` | optimiser search for violations, with a positive control | numerical, exact re-check |
+| `recheck_vd_delta0.py` | exact re-check of the `delta = 0` candidates | exact, at sampled points |
+| `coverage_m2.py` | coverage scan and worked example | numerical only |
+
+## How to run
+
+    pip install -r requirements.txt
+    python scripts/check_paper_identities.py
+    python scripts/sym_check_m2.py
+    python scripts/exact_m2.py 140 150 2027
+    python scripts/attack_m2.py
+    python scripts/recheck_vd_delta0.py
+    python scripts/coverage_m2.py
+
+For the Lean file, copy it into a Lean project with Mathlib and run `lake env lean RossMacdonaldFast.lean`.
+
+## Credits
+
+The function `V0` in the proof is the Lyapunov function of Lahrouz, Omari and Kiouach (2011) for the SIRS model with
+saturated incidence. Partial results on the same problem were posted earlier by Sy-Zhang, MTarekM and ThePrecipice in
+[lefttosolve-bio/left-to-solve-biology](https://github.com/lefttosolve-bio/left-to-solve-biology). The note describes
+each of them.
+
+## Status and use of AI
+
+Not refereed, and not checked by a specialist yet. The author started the project, planned and directed the work,
+decided at each stage how to continue, and ran the computations on his own PC. The proof, code, checks and text were
+produced with substantial help from AI models (Claude, Anthropic). The section "Use of AI" of the note says who did
+what. Corrections are very welcome: please open an issue.
+
+## Licence
+
+Code: MIT (`LICENSE`). Text: CC BY 4.0 (`LICENSE-TEXT.md`). To cite, use `CITATION.cff`.

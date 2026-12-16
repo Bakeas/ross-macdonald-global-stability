@@ -1,0 +1,17 @@
+[corner sweep]
+   delta>0   : min scaled lambda_min = 1.271e-06   exact re-check (cond*, kappa>0, PD, Phi>=u kappa) = (True, True, True, True)  (0s)
+   delta=0   : min scaled lambda_min = 1.797e-06   exact re-check (cond*, kappa>0, PD, Phi>=u kappa) = (True, True, True, True)  (0s)
+   r2=0      : min scaled lambda_min = 1.270e-06   exact re-check (cond*, kappa>0, PD, Phi>=u kappa) = (True, True, True, True)  (0s)
+   delta=r2=0: min scaled lambda_min = 1.796e-06   exact re-check (cond*, kappa>0, PD, Phi>=u kappa) = (True, True, True, True)  (0s)
+   delta>0    QF: best objective 1.272e-06; pinned at threshold (eps<=1e-12): 1.283e-04; exact re-check of best = (True, True, True, True)  (24s)
+   delta>0    VD: best objective 3.284e-05; pinned at threshold (eps<=1e-12): 2.654e-02; exact re-check of best (cond*, kappa>0, exact V'<0) = (True, True, True)  (46s)
+   delta=0    QF: best objective 1.797e-06; pinned at threshold (eps<=1e-12): 1.815e-04; exact re-check of best = (True, True, True, True)  (72s)
+   delta=0    VD: best objective 1.611e-05; pinned at threshold (eps<=1e-12): 2.000e-01; exact re-check of best (cond*, kappa>0, exact V'<0) = (True, True, True)  (93s)
+   r2=0       QF: best objective 3.263e-06; pinned at threshold (eps<=1e-12): 1.283e-04; exact re-check of best = (True, True, True, True)  (117s)
+   r2=0       VD: best objective 4.103e-05; pinned at threshold (eps<=1e-12): 3.118e-02; exact re-check of best (cond*, kappa>0, exact V'<0) = (True, True, True)  (139s)
+   delta=r2=0 QF: best objective 1.814e-06; pinned at threshold (eps<=1e-12): 1.814e-04; exact re-check of best = (True, True, True, True)  (166s)
+   delta=r2=0 VD: best objective 3.442e-04; pinned at threshold (eps<=1e-12): 2.000e-01; exact re-check of best (cond*, kappa>0, exact V'<0) = (True, True, True)  (187s)
+[positive control: mu_v = T(1 - 0.9*10^s), i.e. BELOW the (*) threshold]
+   delta>0   : min scaled lambda_min = -2.093e+06 (violation found: searcher not blind)
+   delta=0   : min scaled lambda_min = -2.091e+06 (violation found: searcher not blind)
+total 199s

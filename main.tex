@@ -1,0 +1,638 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{pdfauthor={Vasileios Bakeas},pdftitle={Global stability of the endemic equilibrium of a Ross-Macdonald model with waning immunity and disease-induced death when mosquitoes are fast}}
+\emergencystretch=2.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Rq}{\mathcal{R}}
+\newcommand{\Lh}{\Lambda_h}
+\newcommand{\Lv}{\Lambda_v}
+\newcommand{\bh}{\beta_h}
+\newcommand{\mv}{\mu_v}
+\newcommand{\Om}{\Omega}
+
+\title[Ross--Macdonald model with waning immunity: fast mosquitoes]{Global stability of the endemic equilibrium of a
+Ross--Macdonald model with waning immunity and disease-induced death when mosquitoes are fast}
+
+\author{Vasileios Bakeas}
+\address{Department of Mechanical Engineering, University of Thessaly, Volos, Greece}
+\email{bakeasb@gmail.com}
+\urladdr{https://orcid.org/0009-0002-9714-9372}
+\thanks{This note has not been refereed.}
+
+\date{December 16, 2026}
+
+\subjclass[2020]{34D23, 92D30}
+\keywords{Ross--Macdonald model, malaria, waning immunity, global stability, Lyapunov function, quasi-steady state}
+
+\begin{document}
+
+\begin{abstract}
+We study the Ross--Macdonald host--vector model with SIRS dynamics in the hosts, SI dynamics in the mosquitoes, loss
+of immunity and disease-induced host death. Global stability of its endemic equilibrium was left open by Djaoue,
+Richard, Perasso and Damakoa. We prove that the endemic equilibrium is globally asymptotically stable whenever
+$\mathcal R_0^2>1$ and
+$\mu_v/a\ge 1+\mathcal R_0^2\,(2/27+\Lambda)$, where $\mu_v$ is the mosquito death rate, $a$ is the rate at which
+hosts leave the infectious class, and $\Lambda$ is an explicit constant built from four dimensionless
+quantities. When the mosquito time scale is varied with the other dimensionless quantities fixed, the condition
+holds for all sufficiently fast mosquitoes. The disease-induced death rate and the rate of loss of immunity may be zero. The Lyapunov function is the
+function of Lahrouz, Omari and Kiouach for the SIRS model with saturated incidence, plus a quadratic penalty on the
+distance of the mosquitoes from their quasi-steady state. This is a partial result: the general case remains open. When the
+disease-induced death rate is positive, the algebraic core of the proof is checked in Lean~4.
+\end{abstract}
+
+\maketitle
+
+%======================================================================
+\section{Introduction}
+%======================================================================
+
+We consider the system
+\begin{equation}\label{eq:model}
+\begin{aligned}
+S' &= \Lh - \beta Z S - \mu S + r_2 R, &\qquad X' &= \Lv - \bh X I - \mv X,\\
+I' &= \beta Z S - (\mu+\delta+r_1) I, & Z' &= \bh X I - \mv Z,\\
+R' &= r_1 I - (\mu+r_2) R.
+\end{aligned}
+\end{equation}
+Hosts are susceptible ($S$), infectious ($I$) or immune ($R$); mosquitoes are susceptible ($X$) or infectious
+($Z$). The constants $\Lh,\Lv$ are recruitment rates, $\mu,\mv$ natural death rates, $\delta$ the
+disease-induced death rate of hosts, $r_1$ the recovery rate, $r_2$ the rate of loss of immunity, and $\beta,\bh$
+the transmission coefficients from mosquitoes to hosts and from hosts to mosquitoes. In our notation,
+\eqref{eq:model} is the age-integrated ordinary differential system (4) of Djaoue, Richard, Perasso and Damakoa
+\cite{DRPD}. For it they prove uniqueness of the endemic equilibrium $E^*$ when the basic reproduction number exceeds
+one and local stability for $r_2=0$. Global stability of the endemic equilibrium is suggested there by numerical
+simulations, but not proved. The question
+is also posted as an open problem on the Left to Solve platform \cite{LTS}.
+
+Our main result, Theorem~\ref{thm:main}, gives an explicit sufficient condition for global asymptotic stability of
+$E^*$ in the interior of the positive orthant:
+\[
+\frac{\mv}{a}\ \ge\ 1+\Rq\Bigl(\frac{2}{27}+\Lambda\Bigr),
+\]
+where $a=\mu+\delta+r_1$, $\Rq=\mathcal R_0^2$, and $\Lambda$ depends only on four dimensionless quantities
+(see \eqref{eq:Lambda}). The right-hand side involves the mosquito parameters only through dimensionless quantities that
+do not change when the mosquito time scale alone is varied (Corollary~\ref{cor:fast}). Hence, if the mosquito life
+span is shortened in this way, every sufficiently fast mosquito population is covered. Disease-induced death ($\delta\ge0$) and waning immunity
+($r_2\ge0$) are both allowed, and both may vanish.
+
+\emph{This is a partial result.} It covers fast mosquitoes only. The condition fails when the mosquito life span is
+comparable to, or longer than, the host infectious period (Remark~\ref{rem:simple}(i)), and it fails for most of the
+malaria-like parameter sets in our numerical scan (Section~\ref{sec:scope}). Global stability of $E^*$ for all
+parameters remains open.
+
+The proof uses a single Lyapunov function. It is the Lyapunov function of Lahrouz, Omari and Kiouach \cite{LOK} for
+the SIRS model with saturated incidence, written in our variables, plus $\tfrac c2\varphi^2$. Here $\varphi$ measures
+how far the infected mosquitoes per infected host, $Z/I$, are from their quasi-steady value $bM/(1+bI)$. All cross
+terms are handled by exact identities. The inequalities used are elementary bounds valid on an absorbing region and
+Young's inequality.
+
+%======================================================================
+\section{Related work}\label{sec:related}
+%======================================================================
+
+\emph{SIRS with saturated incidence.} Lahrouz, Omari and Kiouach \cite{LOK} prove global stability of the endemic
+equilibrium of an SIRS model with saturated incidence, $\beta SI/(1+aI)$ in their notation, waning immunity and
+disease-induced death.
+If the mosquitoes in \eqref{eq:model} are put at their quasi-steady state $Z=bMI/(1+bI)$ (notation of
+Section~\ref{sec:model}), the host equations become exactly their model, with incidence $KSI/(1+bI)$. The function
+$V_0$ in \eqref{eq:V0} below (with $A=K/\delta$) is their Lyapunov function, written in our notation; \emph{it is
+theirs, not ours}. Our
+contribution is to show that the term $\tfrac c2\varphi^2$ turns it into a Lyapunov function for the full
+five-dimensional host--vector system when mosquitoes are fast.
+
+\emph{Fast vectors.} Souza \cite{Souza} studies an SIR--SI model with constant (normalised) populations, without
+waning immunity and without disease-induced death. He proves global stability of the equilibria of the full model
+with a Volterra-type function, and uses multiscale asymptotic analysis to derive and study reduced host-only models
+when the vector time scale is fast. Brauer \cite{Brauer} considers epidemic (no host demography) SIR--SI models and
+uses the quasi-steady state of the vectors to obtain final size relations. Rashkov, Venturino, Aguiar, Stollenwerk
+and Kooi \cite{RVASK} study SIR and SIS host models coupled with SI vectors. Using geometric singular perturbation
+theory, they derive the slow manifold as an asymptotic expansion; for the SIS host model the quasi-steady state yields
+a saturated incidence. Their global stability theorem (Theorem~2 there) concerns a planar subsystem in which the
+susceptible host population is frozen as a parameter. Both Brauer \cite{Brauer} and Rashkov et al.\ \cite{RVASK}
+treat fast vectors; neither model has an immune class that loses immunity, and neither has disease-induced death.
+General singular perturbation theory relates the full and the reduced dynamics when the time-scale ratio is small;
+we do not use it. Our threshold is explicit, and our Lyapunov function is global in the initial values. Apart from the
+unrefereed GitHub contributions described below, we know of no work that proves global stability of $E^*$ for
+\eqref{eq:model} with $r_2>0$ and $\delta>0$. We also know of no global-stability result for finite but fast vectors in a
+host--vector model with both waning immunity and disease-induced death.
+
+\subsection*{Work on the same problem on GitHub}
+Several contributors have posted partial results on this problem as pull requests to the repository
+\texttt{lefttosolve-bio/left-to-solve-biology} \cite{GH}. They are unrefereed. We credit them here, as they stood on
+December 16, 2026.
+\begin{itemize}
+\item PR~220 (Sy-Zhang): Lean proofs that $E^*$ is unique and that every eigenvalue of the Jacobian at $E^*$ has
+negative real part, for all parameters; a paper proof of global stability for $\delta=0$ and all parameters; and global
+stability for $\delta>0$ on an explicit box of parameters with comparable rates, via a Lyapunov function whose matrix
+inequalities are checked in exact arithmetic. The note reports that this criterion fails when vectors are fast. It names a function built on the reduced system with the vector at its quasi-steady state, corrected for the
+fast variable, as a natural candidate, and says that it had not found one.
+\item PR~214 (MTarekM): for $\delta=0$, a Volterra-type candidate with an $(R-R^*)^2$ term, counterexamples
+showing that it does not work for all parameters, and a two-weight candidate supported numerically.
+\item PR~217 (MTarekM): local asymptotic stability of $E^*$ for every $r_2>0$ and $\delta\ge0$.
+\item PR~381 (MTarekM): global stability for $\delta=0$ on an explicit parameter region, for the limiting system with
+constant host and vector totals, and a computer-certified parameter box.
+\item PR~399 (MTarekM): global stability for $\delta=0$ by the geometric method of Li and Muldowney \cite{LM},
+under an explicit condition on the rates.
+\item PR~402 (MTarekM): for $\delta\ge0$, a Lyapunov function with Volterra terms and quadratic terms in the total host
+population and in $R$, which reduces global stability to a one-variable condition; and computer-assisted certificates of
+global stability for individual parameter sets with $\delta>0$, including three with realistic malaria values, and for
+one small parameter box. These malaria sets are outside the reach of our theorem.
+\item PR~697 (ThePrecipice): for $\delta=0$, a second choice of coordinates for the Li--Muldowney method with a
+rigorous condition, and numerical evidence that a term measuring the distance from the vector quasi-steady state
+repairs a fast-vector case.
+\end{itemize}
+Pull requests 38, 79, 251 and 553 contain formal Lean statements of the problem, or of its local version, without
+proofs. The present note gives an explicit function of the kind named in PR~220, with a complete proof under condition
+\eqref{eq:star} below, for $\delta\ge0$.
+
+%======================================================================
+\section{Model, notation and the endemic equilibrium}\label{sec:model}
+%======================================================================
+
+Throughout, $\Lh,\Lv,\beta,\bh,\mu,\mv,r_1>0$ and $\delta,r_2\ge0$. Put
+\begin{gather*}
+a=\mu+\delta+r_1,\quad g=\mu+r_2,\quad N=\frac{\Lh}{\mu},\quad M=\frac{\Lv}{\mv},\quad b=\frac{\bh}{\mv},\quad
+K=\beta bM,\quad D=K+ab,\\
+\sigma=\frac{\delta}{\mu}+\frac{r_1}{g},\qquad F=D+K\sigma,\qquad \Rq=\frac{KN}{a}=\frac{\beta\bh NM}{a\mv}.
+\end{gather*}
+Here $\Rq=\mathcal R_0^2$, where $\mathcal R_0$ is the spectral radius of the next-generation matrix. The quantity
+$bI=\bh I/\mv$ is the mean number of infecting contacts that one mosquito makes during its lifetime when $I$ hosts are
+infectious.
+
+Let $\Om=(0,\infty)^5$. If $I>0$ then $I'\ge -aI$ and $Z'\ge-\mv Z$, and on the faces $S=0$, $R=0$, $X=0$ the
+corresponding derivative is positive. Hence $\Om$ is forward invariant. Since $(S+I+R)'\le \Lh-\mu(S+I+R)$ and
+$(X+Z)'=\Lv-\mv(X+Z)$, solutions starting in $\Om$ are bounded and exist for all $t\ge0$.
+
+\begin{lemma}\label{lem:eq}
+System \eqref{eq:model} has an equilibrium in $\Om$ if and only if $\Rq>1$. It is then unique, $E^*=(S^*,I^*,R^*,X^*,Z^*)$
+with
+\[
+I^*=\frac{a(\Rq-1)}{ab+K(1+\sigma)},\quad KS^*=a(1+bI^*),\quad R^*=\frac{r_1I^*}{g},\quad Z^*=\frac{bMI^*}{1+bI^*},
+\quad X^*=M-Z^*.
+\]
+\end{lemma}
+
+\begin{proof}
+At an equilibrium, $X+Z=M$ and $R=r_1I/g$. From $Z'=0$ we get $b(M-Z)I=Z$, so $Z=bMI/(1+bI)$. Then $I'=0$ with $I>0$
+gives $KS=a(1+bI)$. Adding the host equations gives $\Lh=\mu(S+I+R)+\delta I$. Substituting $S$ and $R$ and
+multiplying by $K/\mu$ gives $KN-a=I\,(ab+K(1+\sigma))$. This has a positive solution if and only if
+$KN>a$, and the solution is unique. Conversely, these formulas define an equilibrium in $\Om$.
+\end{proof}
+
+%======================================================================
+\section{Main result}
+%======================================================================
+
+Define $\psi:(0,\infty)\to[1,\infty)$ by
+\begin{equation}\label{eq:psi}
+\psi(x)=1\ \ (x\le2),\qquad \psi(x)=\frac{4(1+x)^3}{27x^2}\ \ (x\ge2),
+\end{equation}
+which is continuous and nondecreasing (the second expression equals $1$ at $x=2$, and its logarithmic derivative
+$3/(1+x)-2/x$ is positive for $x>2$), and
+\begin{equation}\label{eq:Lambda}
+\Lambda=\frac12\sqrt{\psi(bN)\,\frac{F}{D}}=\frac12\sqrt{\psi(bN)\Bigl(1+\frac{K}{D}\Bigl(\frac{\delta}{\mu}+\frac{r_1}{\mu+r_2}\Bigr)\Bigr)}.
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+Let $\Lh,\Lv,\beta,\bh,\mu,\mv,r_1>0$, $\delta\ge0$, $r_2\ge0$, $\Rq>1$, and assume
+\begin{equation}\label{eq:star}
+\frac{\mv}{a}\ \ge\ 1+\Rq\Bigl(\frac{2}{27}+\Lambda\Bigr).\tag{$\star$}
+\end{equation}
+Then $E^*$ is globally asymptotically stable in $\Om$: it is Lyapunov stable, and every solution of
+\eqref{eq:model} with initial value in $\Om$ converges to $E^*$.
+\end{theorem}
+
+The right-hand side of \eqref{eq:star} depends only on $\Rq$, $bN$, $K/D=K/(K+ab)$, $\delta/\mu$ and $r_1/g$. This
+gives the precise meaning of ``fast mosquitoes''.
+
+\begin{corollary}[fast mosquitoes]\label{cor:fast}
+Fix $\mu,r_1>0$, $\delta,r_2\ge0$, $\Lh,\beta>0$, and $b,M>0$ with $\Rq=\beta bMN/a>1$. For $\mv>0$ put $\bh=b\mv$ and
+$\Lv=\mv M$. Then $E^*$ is globally asymptotically stable in $\Om$ for every
+$\mv\ge a\,(1+\Rq(2/27+\Lambda))$.
+\end{corollary}
+
+In this scaling the mosquito life span $1/\mv$ shrinks, while the mosquito population size $M$ and the lifetime
+infection factor $b$ stay fixed. Then $N,K,D,F,\Rq$ and $\Lambda$ do not change. If instead $\bh$ and $\Lv$ were
+kept fixed while $\mv\to\infty$, then $\Rq\to0$ and there would be no endemic equilibrium.
+
+\begin{remark}\label{rem:simple}
+(i) Since $\psi\ge1$ and $F\ge D$, we have $\Lambda\ge\frac12$. Hence \eqref{eq:star} never holds when
+$\mv/a<1+0.574\,\Rq$. (ii) If $bN\le2$, then $K/D<1$ gives $\Lambda\le\frac12\sqrt{1+\delta/\mu+r_1/g}$. (iii) The
+case $\delta=0$ (no disease death) and the case $r_2=0$ (SIR hosts) are included. The proof treats $\delta=0$
+separately (Lemma~\ref{lem:eta}(2)); $r_2>0$ is not used anywhere. (iv) The conclusion extends to initial values in
+the closed orthant with $I(0)+Z(0)>0$: such solutions lie in $\Om$ for every $t>0$. Indeed $S$ and $X$ become positive
+at once, then $I'\ge\beta ZS-aI$ and $Z'\ge\bh XI-\mv Z$ make $I$ and $Z$ positive, and then $R$.
+\end{remark}
+
+%======================================================================
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+%======================================================================
+
+From now on assume the hypotheses of Theorem~\ref{thm:main}. Put $x=\mv/a$. Condition \eqref{eq:star} gives
+$x>1$, that is $\mv>a$, so
+\[
+H=\frac{\bh M}{\mv-a}=\frac{b\mv M}{\mv-a}>bM
+\]
+is well defined.
+
+\subsection{Variables and exact identities}
+On $\Om_I=\{I>0\}\subset\R^5$ put
+\begin{gather*}
+W=S+I+R-(S^*+I^*+R^*),\quad Y=R-R^*,\quad z=I-I^*,\quad \tau=X+Z-M,\quad u=1+bI,\\
+\rho=\frac ZI,\quad \varphi=\rho-\frac{bM}{u},\quad h=\rho-\frac{b^2MI}{u^2},\quad q=\frac{I'}{I}=\beta S\rho-a.
+\end{gather*}
+The map $(S,I,R,X,Z)\mapsto(W,Y,z,\varphi,\tau)$ is a bijection of $\Om_I$ onto its image, with inverse
+$I=I^*+z$, $R=R^*+Y$, $S=S^*+W-Y-z$, $Z=(\varphi+bM/u)I$, $X=M+\tau-Z$. All five variables vanish exactly at $E^*$.
+
+\begin{lemma}\label{lem:id}
+Along solutions in $\Om_I$, for all $\delta,r_2\ge0$:
+\begin{align}
+W'&=-\mu W-\delta z,\qquad Y'=r_1z-gY,\qquad \tau'=-\mv\tau, \label{eq:id2}\\
+q&=\beta S\varphi+\frac{K(W-Y)-Dz}{u}, \label{eq:id3}\\
+\rho'&=\bh X-\mv\rho-\rho q, \label{eq:rho}\\
+\varphi'&=-\mv u\varphi-hq+\bh\tau. \label{eq:id4}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+\eqref{eq:id2}: $(S+I+R)'=\Lh-\mu(S+I+R)-\delta I$ and $\Lh=\mu(S^*+I^*+R^*)+\delta I^*$. Also $r_1I^*=gR^*$, and
+$(X+Z)'=\Lv-\mv(X+Z)$ with $\Lv=\mv M$. \eqref{eq:id3}: $q=\beta S\varphi+(KS-au)/u$, and $S-S^*=W-Y-z$,
+$KS^*=a(1+bI^*)$, $au=a(1+bI^*)+abz$ give $KS-au=K(W-Y)-Dz$. \eqref{eq:rho}: $\rho'=Z'/I-\rho q$. \eqref{eq:id4}:
+$(bM/u)'=-b^2MIq/u^2$, so $\varphi'=\rho'+b^2MIq/u^2=\bh X-\mv\rho-hq$. Insert $X=M+\tau-\rho I$ and use $\bh=b\mv$:
+$\bh M-\bh\rho I-\mv\rho=\mv(bM-u\rho)=-\mv u\varphi$.
+\end{proof}
+
+\subsection{The absorbing region}
+For $e\ge0$ put $N_e=N+e$, $u_e=1+bN_e$, $H_e=\bh(M+e)/(\mv-a)+e$, $\Psi_e=N_e^2\,\psi(bN_e)$, and
+\[
+G_e=\{(S,I,R,X,Z)\in\Om:\ S+I+R\le N_e,\ \ X+Z\le M+e,\ \ Z\le H_eI\}.
+\]
+Note that $H_0=H$ and $\Psi_0=N^2\psi(bN)$.
+
+\begin{lemma}\label{lem:trap}
+Let $e>0$.
+\begin{enumerate}
+\item $G_e$ is forward invariant.
+\item Every solution starting in $\Om$ enters $G_e$ at a finite time.
+\item $E^*$ is an interior point of $G_e$ (in $\R^5$). It lies on the boundary of $G_0$, since $X^*+Z^*=M$
+(and, if $\delta=0$, also $S^*+I^*+R^*=N$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We use the comparison fact: if $y$ is $C^1$ and $y'\le m-ky$ on $[t_0,\infty)$ with $k>0$, then
+$y(t)\le m/k+(y(t_0)-m/k)e^{-k(t-t_0)}$, because $(e^{kt}(y-m/k))'\le0$.
+
+(1) The part of the boundary of $G_e$ inside $\Om$ consists of three faces, and on each of them the vector field
+points strictly into $G_e$. On $S+I+R=N_e$: $(S+I+R)'=\mu(N-S-I-R)-\delta I\le-\mu e<0$. On $X+Z=M+e$:
+$\tau'=-\mv e<0$. On $\rho=H_e$ (inside $G_e$, so $\tau\le e$): by \eqref{eq:rho}, $X=M+\tau-Z\le M+e$ and
+$q\ge-a$ give
+\begin{equation}\label{eq:rhoineq}
+\rho'\le\bh(M+e)-(\mv-a)\rho ,
+\end{equation}
+which equals $-(\mv-a)e<0$ at $\rho=H_e$. Now suppose a solution starts in $G_e$ and leaves it. Let $t^*$ be the
+supremum of the times $t$ such that it stays in $G_e$ on $[0,t]$. At $t^*$ the solution is in $G_e$ (closed in
+$\Om$, and $\Om$ is invariant). Each defining inequality that is strict at $t^*$ stays strict for a short time, and
+each one that is an equality at $t^*$ becomes strict immediately after $t^*$ because its derivative is negative.
+This contradicts the definition of $t^*$.
+
+(2) By comparison, $S+I+R\le N+(S(0)+I(0)+R(0)-N)e^{-\mu t}$, and $\tau(t)=\tau(0)e^{-\mv t}$. So there is $t_1$
+with $S+I+R\le N_e$ and $\tau\le e$ for $t\ge t_1$. For $t\ge t_1$, \eqref{eq:rhoineq} holds, and comparison gives
+$\rho(t)\le (H_e-e)+\rho(t_1)e^{-(\mv-a)(t-t_1)}$, which is $\le H_e$ for $t$ large.
+
+(3) $S^*+I^*+R^*=N-\delta I^*/\mu\le N<N_e$, $X^*+Z^*=M<M+e$, and $\rho^*=bM/(1+bI^*)<bM<H<H_e$. The statement
+about $G_0$ is clear.
+\end{proof}
+
+Part (3) is the reason we work with $e>0$. The derivative estimate below holds on $G_e$, and Lyapunov stability
+needs it on a full neighbourhood of $E^*$, which $G_0$ is not.
+
+\begin{lemma}\label{lem:bounds}
+Let $e\ge0$. On $G_e$:
+\begin{enumerate}
+\item $0<S$, $0<I$, $S+I\le N_e$ and $1\le u\le u_e$;
+\item $-bM(u-1)/u^2\le h\le H_e$ and $bM(u-1)/u^2\le bM/4<H_e$; hence $|h|\le H_e$;
+\item $uS^2\le\Psi_e$;
+\item $(u-1)/u^2\le\frac4{27}u$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) is clear. (2): $bI=u-1$, so $h=\rho-bM(u-1)/u^2$ with $0<\rho\le H_e$; also $u^2-4(u-1)=(u-2)^2\ge0$, and
+$H_e>bM$. (4): $4u^3-27(u-1)=(2u-3)^2(u+3)\ge0$. (3): Since $I\le N_e-S$, we have $uS^2\le f(S):=(1+b(N_e-S))S^2$ with
+$0\le S\le N_e$. If $bN_e\le2$, then $bS^2\le bN_eS\le2S$, so
+$N_e^2-f(S)=(N_e-S)(N_e+S-bS^2)\ge(N_e-S)^2\ge0$. If $bN_e>2$, put $w=1+bN_e$. Then
+$\frac{4w^3}{27b^2}-(w-bS)S^2=\frac{(3bS-2w)^2(3bS+w)}{27b^2}\ge0$, and $\frac{4w^3}{27b^2}=N_e^2\psi(bN_e)$.
+\end{proof}
+
+\subsection{The Lyapunov function and the quadratic form}
+For $I>0$ let $J(I)=I-I^*-I^*\ln(I/I^*)+\frac b2(I-I^*)^2\ge0$. Then $J'(I)=1-I^*/I+b(I-I^*)=uz/I$, so
+$\frac{d}{dt}J(I)=uzq$. For $A>0$ define
+\begin{equation}\label{eq:V0}
+V_0=\frac A2W^2+\frac{K}{2r_1}Y^2+J(I).
+\end{equation}
+For $\delta>0$ we take $A=K/\delta$. Then $V_0$ is, in our notation, the Lyapunov function of \cite{LOK}. For
+$\delta=0$, $A$ is chosen large in Lemma~\ref{lem:eta}. By \eqref{eq:id2} and \eqref{eq:id3}, the terms in $Yz$
+cancel and
+\begin{equation}\label{eq:id5}
+V_0'=-A\mu W^2-GY^2-Dz^2+(K-A\delta)Wz+u\beta Sz\varphi,\qquad G=\frac{Kg}{r_1}.
+\end{equation}
+Let $c>0$ and $V=V_0+\frac c2\varphi^2$. By \eqref{eq:id3}, \eqref{eq:id4} and \eqref{eq:id5},
+\begin{equation}\label{eq:Q}
+-V'=Q_A-c\bh\varphi\tau,
+\end{equation}
+\begin{equation*}
+Q_A=Dz^2+A\mu W^2+GY^2+(c\mv u+ch\beta S)\varphi^2-(K-A\delta)Wz+\alpha\varphi(W-Y)-\gamma z\varphi,
+\end{equation*}
+where $\alpha=chK/u$ and $\gamma=chD/u+u\beta S$. For $\delta>0$ and $A=K/\delta$ the $Wz$ term vanishes, and
+completing the squares gives, with $P=A\mu=K\mu/\delta$,
+\begin{equation}\label{eq:sos}
+Q_A=D\Bigl(z-\frac{\gamma\varphi}{2D}\Bigr)^2+P\Bigl(W+\frac{\alpha\varphi}{2P}\Bigr)^2+G\Bigl(Y-\frac{\alpha\varphi}{2G}\Bigr)^2+\Phi\varphi^2,
+\end{equation}
+\begin{equation}\label{eq:Phi}
+\Phi=c\mv u+ch\beta S-\frac{\gamma^2}{4D}-\frac{\alpha^2}{4}\Bigl(\frac1P+\frac1G\Bigr)
+=c\mv u+\frac{ch\beta S}{2}-\frac{c^2h^2F}{4u^2}-\frac{u^2\beta^2S^2}{4D},
+\end{equation}
+using $1/P+1/G=\sigma/K$. The same formula for $\Phi$ (with $\sigma=r_1/g$) holds when $\delta=0$. In that case the $P$-square
+is absent and the $W$-terms are treated in Lemma~\ref{lem:eta}.
+
+\subsection{Positivity of $\Phi$ and the choice of $c$}
+For $e\ge0$ and $c>0$ let
+\begin{equation}\label{eq:kappa}
+\kappa_e(c)=c\mv-\frac2{27}c\beta bMN_e-\frac{c^2H_e^2F}{4}-\frac{\beta^2\Psi_e}{4D}.
+\end{equation}
+
+\begin{lemma}\label{lem:Phi}
+On $G_e$, $\Phi\ge u\,\kappa_e(c)$.
+\end{lemma}
+
+\begin{proof}
+A direct computation gives
+\[
+\Phi-u\kappa_e(c)=c\beta\Bigl(\frac{hS}2+\frac2{27}u\,bMN_e\Bigr)+\frac{c^2F}{4}\Bigl(uH_e^2-\frac{h^2}{u^2}\Bigr)
++\frac{u\beta^2}{4D}\bigl(\Psi_e-uS^2\bigr).
+\]
+By Lemma~\ref{lem:bounds}, $hS\ge-bM\frac{u-1}{u^2}S\ge-bMN_e\frac{u-1}{u^2}\ge-\frac4{27}u\,bMN_e$; also
+$h^2/u^2\le h^2\le H_e^2\le uH_e^2$ and $uS^2\le\Psi_e$. So all three terms are nonnegative.
+\end{proof}
+
+\begin{lemma}\label{lem:c}
+Let $B_1=\mv-\frac2{27}a\Rq$ and $c=2B_1/(H^2F)$. Then $B_1>0$ and $\kappa_0(c)>0$. Hence there is $e_0>0$ with
+$\kappa_e(c)>0$ for $0\le e\le e_0$.
+\end{lemma}
+
+\begin{proof}
+Since $\beta bMN=KN=a\Rq$, we have $\kappa_0(c)=cB_1-c^2H^2F/4-\beta^2\Psi_0/(4D)=B_1^2/(H^2F)-\beta^2\Psi_0/(4D)$.
+With $x=\mv/a$ we have $B_1=a(x-2\Rq/27)$ and $\beta HN=a\Rq x/(x-1)$. Since $\Psi_0=N^2\psi(bN)$,
+$\kappa_0(c)>0$ is equivalent to $B_1>\beta HN\Lambda$, that is, to
+\[
+(x-\tfrac{2}{27}\Rq)(x-1)>\Rq\Lambda x.
+\]
+Let $y=x-1-\frac2{27}\Rq$. By \eqref{eq:star}, $y\ge\Rq\Lambda\ge0$, so $B_1=a(y+1)>0$ and
+$(x-\frac2{27}\Rq)(x-1)=xy+\frac2{27}\Rq\ge\Rq\Lambda x+\frac{2}{27}\Rq>\Rq\Lambda x$. The last claim follows because
+$e\mapsto\kappa_e(c)$ is continuous ($\psi$ is continuous).
+\end{proof}
+
+\subsection{A uniform bound}
+Fix $c$ as in Lemma~\ref{lem:c} and $e\in(0,e_0]$, and write $\kappa=\kappa_e(c)>0$. Put
+\[
+T=\frac{(cH_eD+u_e\beta N_e)^2}{4D}+\frac{c^2H_e^2K\sigma}{4},\qquad\theta=\frac{\kappa}{\kappa+2T}\in(0,1).
+\]
+On $G_e$, $|\gamma|\le cH_eD+u_e\beta N_e$ and $|\alpha|\le cH_eK$, so
+$\frac{\gamma^2}{4D}+\frac{\alpha^2}{4}\cdot\frac{\sigma}{K}\le T$. We use
+$(p-r)^2\ge\theta p^2-\frac{\theta}{1-\theta}r^2$, which holds because the difference of the two sides is
+$\bigl(\sqrt{1-\theta}\,p-r/\sqrt{1-\theta}\bigr)^2$, and $\frac{\theta}{1-\theta}=\frac{\kappa}{2T}$.
+
+\begin{lemma}\label{lem:eta}
+On $G_e$:
+\begin{enumerate}
+\item if $\delta>0$ and $A=K/\delta$: \ $Q_A\ge\theta(Dz^2+PW^2+GY^2)+\frac\kappa2\varphi^2$;
+\item if $\delta=0$ and $A\ge\max\bigl(\frac{2K^2}{\theta D\mu},\frac{4c^2H_e^2K^2}{\kappa\mu}\bigr)$: \
+$Q_A\ge\frac{\theta D}{2}z^2+\frac{A\mu}{2}W^2+\theta GY^2+\frac\kappa4\varphi^2$.
+\end{enumerate}
+In both cases there is $\eta>0$ with $Q_A\ge\eta\,(z^2+W^2+Y^2+\varphi^2)$ on $G_e$.
+\end{lemma}
+
+\begin{proof}
+(1) Apply the inequality above to the three squares in \eqref{eq:sos}. This gives
+$Q_A\ge\theta(Dz^2+PW^2+GY^2)+(\Phi-\frac{\kappa}{2T}T)\varphi^2$, and $\Phi\ge u\kappa\ge\kappa$ by
+Lemma~\ref{lem:Phi}.
+(2) Here $Q_A=A\mu W^2-W(Kz-\alpha\varphi)+\widetilde Q$ with
+$\widetilde Q=Dz^2+GY^2+(c\mv u+ch\beta S)\varphi^2-\alpha\varphi Y-\gamma z\varphi$. By Young's inequality and
+$(p-r)^2\le2p^2+2r^2$,
+$A\mu W^2-W(Kz-\alpha\varphi)\ge\frac{A\mu}2W^2-\frac{K^2z^2+\alpha^2\varphi^2}{A\mu}$. Completing squares in $z$ and $Y$
+gives $\widetilde Q=D(z-\frac{\gamma\varphi}{2D})^2+G(Y-\frac{\alpha\varphi}{2G})^2+\Phi\varphi^2$ with $\Phi$ as in
+\eqref{eq:Phi} for $\delta=0$, and as in (1), $\widetilde Q\ge\theta Dz^2+\theta GY^2+\frac\kappa2\varphi^2$. Finally
+$K^2/(A\mu)\le\theta D/2$ and $\alpha^2/(A\mu)\le c^2H_e^2K^2/(A\mu)\le\kappa/4$.
+\end{proof}
+
+\subsection{End of the proof}
+Fix $c$, $e$ and $A$ as above, and $\eta$ from Lemma~\ref{lem:eta}. Let $C=c^2\bh^2/(\eta\mv)$ and
+\[
+L=V_0+\frac c2\varphi^2+\frac C2\tau^2 ,
+\]
+a $C^1$ function on $\Om_I$. Each term is nonnegative, and $L=0$ exactly when $W=Y=z=\varphi=\tau=0$, that is,
+exactly at $E^*$. Write $|\xi|^2=z^2+W^2+Y^2+\varphi^2$. By \eqref{eq:Q}, \eqref{eq:id2}, Lemma~\ref{lem:eta} and
+$c\bh|\varphi\tau|\le\frac\eta2\varphi^2+\frac{c^2\bh^2}{2\eta}\tau^2$, we get on $G_e$
+\begin{equation}\label{eq:Ldot}
+L'\le-\eta|\xi|^2+c\bh|\varphi\tau|-C\mv\tau^2\le-\frac\eta2|\xi|^2-\frac{C\mv}2\tau^2.
+\end{equation}
+
+\emph{Stability.} By Lemma~\ref{lem:trap}(3), $U=\operatorname{int}G_e$ is an open neighbourhood of $E^*$. On $U$, $L$
+is $C^1$, $L(E^*)=0$, $L>0$ on $U\setminus\{E^*\}$, and $L'\le0$. By Lyapunov's stability theorem
+\cite[Ch.~4]{Khalil}, $E^*$ is stable.
+
+\emph{Attraction.} Let $\mathbf x(t)$ be a solution starting in $\Om$. By Lemma~\ref{lem:trap} there is a time $t_0$ with
+$\mathbf x(t)\in G_e$ for $t\ge t_0$. By \eqref{eq:Ldot}, $L(\mathbf x(t))$ is nonincreasing on $[t_0,\infty)$, and
+\[
+\int_{t_0}^\infty k(t)\,dt\le\frac{2L(\mathbf x(t_0))}{\min(\eta,C\mv)}<\infty,\qquad k=|\xi|^2+\tau^2 .
+\]
+On $G_e$ the quantities $S,I,R,X,Z,\rho$ are bounded (by $N_e$, $M+e$ and $H_e$), and so are
+$z$, $W$, $Y$, $\tau$, $\varphi$, $h$, $q$ and $u$.
+By \eqref{eq:id2}, \eqref{eq:id4} and $z'=I'=Iq$, the time derivatives of $z$, $W$, $Y$, $\tau$ and $\varphi$ are bounded
+too. Hence $|k'|\le\ell$ on $[t_0,\infty)$ for some constant $\ell>0$. A nonnegative function with finite integral and bounded derivative tends to
+$0$. Indeed, otherwise there are $\varepsilon>0$ and times $t_n\to\infty$, with $t_{n+1}>t_n+1$, such that
+$k(t_n)\ge\varepsilon$. Then $k\ge\varepsilon/2$ on $[t_n,t_n+\min(1,\varepsilon/(2\ell))]$ for each $n$, and the
+integral diverges. Hence $z,W,Y,\varphi,\tau\to0$. By the explicit inverse of the change of variables,
+$\mathbf x(t)\to E^*$. This proves Theorem~\ref{thm:main}. \qed
+
+%======================================================================
+\section{What the theorem covers}\label{sec:scope}
+%======================================================================
+
+\subsection{An example}
+Time is in days. Take host life expectancy 50 years ($\mu=1/18250$), $\delta=10^{-3}$, a mean recovery time of 20 days
+($r_1=1/20$), a mean duration of immunity of 180 days ($r_2=1/180$), $N=1000$ ($\Lh=\mu N$), $\mv=1$, $M=5000$ ($\Lv=\mv M$),
+$\bh=10^{-3}$, and $\beta=4.08438\times10^{-5}$, chosen so that $\Rq=4$ ($\mathcal R_0=2$). Then $a=0.051055$,
+$bN=1$, $K/D=0.8$, $\delta/\mu=18.25$, $r_1/g=8.912$, $\Lambda=2.384$. The right-hand side of \eqref{eq:star} is
+$10.83$, and $\mv/a=19.59$, so Theorem~\ref{thm:main} applies. The endemic equilibrium is
+$E^*\approx(256.6,\ 26.40,\ 235.3,\ 4871.4,\ 128.6)$. Under the scaling of Corollary~\ref{cor:fast}, the theorem
+covers this example for mosquito life spans up to $1/(10.83\,a)\approx1.8$ days. As a consistency check
+(\emph{numerical only}), three numerical solutions from widely separated initial values approach $E^*$, with
+relative error below $10^{-10}$ at $t=3\times10^5$ days.
+
+A mosquito life span of one or two days is much shorter than the values usually assumed for \emph{Anopheles}. The example
+shows what the theorem covers; it is not a claim about realistic malaria.
+
+\subsection{Coverage (numerical only)}
+Table~\ref{tab:cov} reports floating-point scans, not proofs. We use three families of 150 random parameter sets
+each, all log-uniform, in units $\mu=N=M=1$, with $\beta M/(\bh N)\in[0.1,10]$:
+\emph{comparable rates} ($\delta,r_1,r_2,\mv\in[0.1,10]$, $\Rq\in[1.2,100]$);
+\emph{malaria-like, slow host demography} ($\mv\in[300,5000]$, $r_1\in[100,3000]$, $r_2\in[10,500]$,
+$\delta\in[0.1,30]$, $\Rq\in[1.6,100]$);
+\emph{fast} ($\delta,r_1,r_2\in[0.1,10]$, $\mv/a\in[3,1000]$, $\Rq\in[1.2,30]$).
+The column ``same $V$, $c$ tuned'' records whether the exact pointwise condition $\Phi>0$ holds on a finite grid of
+states for some $c$ in a finite list. This only estimates how much of the slack in \eqref{eq:star} comes from our
+estimates and how much is intrinsic to $V$.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcc}
+\toprule
+family & \eqref{eq:star} holds & same $V$, $c$ tuned (grid) \\
+\midrule
+comparable rates & 2.7\% & 6.0\% \\
+malaria-like & 11.3\% & 14.7\% \\
+fast ($\mv/a\in[3,1000]$) & 84.0\% & 92.0\% \\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Fraction of random parameter sets covered (numerical only).}\label{tab:cov}
+\end{table}
+
+\begin{remark}[slack, numerical only]
+In the example above, the same $V$ with $c$ tuned on a grid satisfies the pointwise condition down to
+$\mv/a\approx8.5$, compared with $10.8$ in \eqref{eq:star}. This is a grid computation, not a proof.
+\end{remark}
+
+\subsection{Limits}
+By Remark~\ref{rem:simple}(i), the theorem never applies when $\mv/a<1+0.574\,\Rq$, that is, when the mean mosquito
+life span $1/\mv$ exceeds $(1/a)/(1+0.574\,\Rq)$, where $1/a$ is the mean time a host spends in the infectious class. The comparable-rates and malaria-like
+rows of Table~\ref{tab:cov} show that most of the sampled parameter sets outside the fast regime are not covered. Global stability of
+$E^*$ for all parameters with $\Rq>1$ remains open.
+
+%======================================================================
+\section{Verification}
+%======================================================================
+
+The proof above is complete on paper. We also checked it by computer, as follows.
+
+\emph{Exact symbolic checks} (SymPy, all parameters symbolic). The first script
+(\texttt{check\_\allowbreak paper\_\allowbreak identities.py}) compares the algebraic identities of Sections~\ref{sec:model}--\ref{sec:proof} as they are printed here, with the derivatives
+computed directly from \eqref{eq:model} (52 checks). The second script
+(\texttt{sym\_check\_m2.py}) was written separately and earlier. It covers the same main identities and some auxiliary ones (40 checks). All checks passed.
+
+\emph{Exact rational tests} (\texttt{exact\_m2.py}). We used 140 random rational parameter sets satisfying \eqref{eq:star}
+(47 with $\delta=0$, 47 with $r_2=0$), up to four admissible values of $c$ for each, and states within the bounds of
+$G_0$, including extreme ones ($I$ from $10^{-30}N$ to $N$, $S$ down to $0$, $\rho$ from $0$ to its bound). Four
+inequalities were tested at about $5\times10^5$ triples (parameter set, $c$, state) each: $uS^2\le\Psi_0$;
+$\Phi\ge u\kappa_0(c)$; the positive definiteness of $Q_A$; and the bound of Lemma~\ref{lem:eta} with its right-hand side
+halved. In addition, $V'$ was computed directly from \eqref{eq:model} at $1.1\times10^5$ states with $X+Z=M$ and was
+always negative, and $\Phi\ge u\kappa_e(c)$ was tested at $4.8\times10^4$ points within the bounds of $G_e$ with $e>0$. There was no
+failure. These are tests, not part of the proof.
+
+\emph{Adversarial search} (\texttt{attack\_m2.py}). Local and global optimisers searched, in floating point, for
+parameters satisfying \eqref{eq:star} (including parameters at the threshold), values of $c$ with $\kappa_0(c)>0$, and
+states within the bounds of $G_0$ for which $Q_A$ is not positive definite or $V'\ge0$. This was done for $\delta>0$ and
+$\delta=0$, each with $r_2>0$ and $r_2=0$. The best candidates were re-checked in exact arithmetic, and none was a
+violation. As a control, when $\mv$ is allowed to fall below the threshold, by up to $90\%$, the same search finds
+violations.
+
+\emph{Lean.} The file \texttt{RossMacdonaldFast.lean} (Lean~4, v4.37.0-rc2, Mathlib commit \texttt{0c200c9b54fe})
+proves the following, with no \texttt{sorry}; \texttt{\#print axioms} reports only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}:
+identities \eqref{eq:id3}, \eqref{eq:id4} (as identities between the chain-rule expressions) and \eqref{eq:id5};
+the derivative of $J$; the decomposition \eqref{eq:sos} and the positive definiteness of $Q_A$ when $\Phi>0$; the
+closed form \eqref{eq:Phi}; Lemma~\ref{lem:bounds}(3); Lemma~\ref{lem:Phi}; the algebra of Lemma~\ref{lem:c}; and,
+for $\delta>0$, the statement that \eqref{eq:star} gives a $c>0$ for which $Q_A$ is positive definite at every point
+satisfying the bounds of $G_0$. \emph{Not formalised:} the differential-equation part (Lemma~\ref{lem:trap},
+stability, convergence), the passage from $e=0$ to $e>0$, Lemma~\ref{lem:eta}, and the case $\delta=0$.
+
+%======================================================================
+\section{Use of AI}
+%======================================================================
+
+This work was carried out with substantial help from AI models (Claude, Anthropic). The author started the project, and
+planned and directed the work. He set its goal, had the status of the problem and the earlier work on it researched
+before any proof was attempted, organised the work in stages with separate AI sessions for research, orchestration and
+execution, asked for the results to be checked again before each new stage, decided at each stage whether and how to continue, and
+ran the computations on his own PC. An orchestrator instance (Claude Opus 5.5) proposed the Lyapunov function and a first
+version of the theorem, worked out the technical steps of each stage, reviewed every report, wrote its own check scripts and re-ran the scripts on a
+second machine. A worker instance (Claude Code) re-derived the proof step by step, strengthened the theorem, and wrote
+the other scripts, the Lean file and the first draft of this text.
+
+The author is an engineering student and not a specialist in mathematical epidemiology or dynamical systems. No
+specialist has checked the arguments or the code yet. Every step of the proof is written out above so that it can be
+checked, and corrections are very welcome.
+
+%======================================================================
+\section{Data and code}
+%======================================================================
+
+All scripts, their outputs and the Lean file are available at
+\url{https://github.com/Bakeas/ross-macdonald-global-stability}: the
+symbolic checks, the exact rational tests, the adversarial search, the coverage scan with the example, and
+\texttt{RossMacdonaldFast.lean}. The outputs were produced with Python~3.14, SymPy~1.14, NumPy~2.5 and SciPy~1.18,
+except the output of \texttt{check\_paper\_identities.py}, which comes from the second machine (Python~3.13, SymPy~1.14). Code is
+released under the MIT licence and text under CC BY~4.0.
+
+\begin{thebibliography}{99}
+
+\bibitem{Brauer}
+F.~Brauer,
+\emph{A singular perturbation approach to epidemics of vector-transmitted diseases},
+Infectious Disease Modelling \textbf{4} (2019), 115--123. doi:10.1016/j.idm.2019.04.004.
+
+\bibitem{DRPD}
+S.~Djaoue, Q.~Richard, A.~Perasso and I.~Damakoa,
+\emph{Global stability in an age-structured SIRS malaria transmission model},
+preprint, arXiv:2603.15201 (2026).
+
+\bibitem{GH}
+lefttosolve-bio/left-to-solve-biology, GitHub repository, pull requests 38, 79, 214, 217, 220, 251, 381, 399, 402, 553 and 697,
+\url{https://github.com/lefttosolve-bio/left-to-solve-biology} (accessed December 2026).
+
+\bibitem{Khalil}
+H.~K.~Khalil,
+\emph{Nonlinear Systems}, 3rd ed., Prentice Hall, Upper Saddle River, NJ, 2002.
+
+\bibitem{LOK}
+A.~Lahrouz, L.~Omari and D.~Kiouach,
+\emph{Global analysis of a deterministic and stochastic nonlinear SIRS epidemic model},
+Nonlinear Anal.\ Model.\ Control \textbf{16} (2011), no.~1, 59--76. doi:10.15388/NA.16.1.14115.
+
+\bibitem{LTS}
+{\raggedright Left to Solve, \emph{Global asymptotic stability of the endemic equilibrium of the Ross--Macdonald SIRS--SI model
+with waning immunity},
+\url{https://lefttosolve.com/biology/p/ross-macdonald-waning-immunity-global-stability} (accessed December 2026).\par}
+
+\bibitem{LM}
+M.~Y.~Li and J.~S.~Muldowney,
+\emph{A geometric approach to global-stability problems},
+SIAM J.\ Math.\ Anal.\ \textbf{27} (1996), no.~4, 1070--1083.
+
+\bibitem{RVASK}
+P.~Rashkov, E.~Venturino, M.~Aguiar, N.~Stollenwerk and B.~W.~Kooi,
+\emph{On the role of vector modeling in a minimalistic epidemic model},
+Math.\ Biosci.\ Eng.\ \textbf{16} (2019), no.~5, 4314--4338. doi:10.3934/mbe.2019215.
+
+\bibitem{Souza}
+M.~O.~Souza,
+\emph{Multiscale analysis for a vector-borne epidemic model},
+J.\ Math.\ Biol.\ \textbf{68} (2014), no.~5, 1269--1293. doi:10.1007/s00285-013-0666-6. arXiv:1108.1999.
+
+\end{thebibliography}
+
+\end{document}

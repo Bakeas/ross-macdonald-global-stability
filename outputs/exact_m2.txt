@@ -1,0 +1,147 @@
+set   0 [generic  ] eps=1e-12 delta=0.072 r2=0.019 mu_v/a=23.521 Rq=1.001 bN=1.354e+04 failures so far: 0
+set   1 [extreme  ] eps=1e-06 delta=0.01 r2=1e-06 mu_v/a=615.25 Rq=1.003 bN=1e+06 failures so far: 0
+set   2 [malaria  ] eps=1e-03 delta=0.0005 r2=0.0067 mu_v/a=51.012 Rq=27.76 bN=3.452 failures so far: 0
+set   3 [delta0   ] eps=1e-01 delta=0 r2=4 mu_v/a=27.852 Rq=1.016 bN=1.536e+04 failures so far: 0
+set   4 [r20      ] eps=1e+00 delta=0.004 r2=0 mu_v/a=12.181 Rq=1.05 bN=599.1 failures so far: 0
+set   5 [delta0r20] eps=1e+01 delta=0 r2=0 mu_v/a=17.446 Rq=1 bN=1.898 failures so far: 0
+set   6 [bN_near_2] eps=1e-12 delta=0.082 r2=0.067 mu_v/a=1.8409 Rq=1.41 bN=2 failures so far: 0
+set   7 [generic  ] eps=1e-06 delta=8.3 r2=0.063 mu_v/a=20.687 Rq=1.001 bN=7521 failures so far: 0
+set   8 [extreme  ] eps=1e-03 delta=1e-06 r2=0 mu_v/a=1.0844e+07 Rq=1001 bN=3.162e+09 failures so far: 0
+set   9 [malaria  ] eps=1e-01 delta=0.0099 r2=0.0021 mu_v/a=5.7713 Rq=1.252 bN=3.234 failures so far: 0
+set  10 [delta0   ] eps=1e+00 delta=0 r2=1.1 mu_v/a=3.2439 Rq=1.08 bN=0.001141 failures so far: 0
+set  11 [r20      ] eps=1e+01 delta=2.6 r2=0 mu_v/a=35.165 Rq=1.557 bN=0.007213 failures so far: 0
+set  12 [delta0r20] eps=1e-12 delta=0 r2=0 mu_v/a=3.758 Rq=1.068 bN=26.71 failures so far: 0
+set  13 [bN_near_2] eps=1e-06 delta=0.44 r2=0.034 mu_v/a=1.6924 Rq=1.09 bN=2 failures so far: 0
+set  14 [generic  ] eps=1e-03 delta=0.35 r2=0.13 mu_v/a=147.43 Rq=35.46 bN=1.347 failures so far: 0
+set  15 [extreme  ] eps=1e-01 delta=1e+02 r2=0 mu_v/a=1908.6 Rq=1001 bN=0.001 failures so far: 0
+set  16 [malaria  ] eps=1e+00 delta=0.0017 r2=0.014 mu_v/a=365.23 Rq=26.07 bN=254.5 failures so far: 0
+set  17 [delta0   ] eps=1e+01 delta=0 r2=0.051 mu_v/a=20.41 Rq=1.489 bN=0.5095 failures so far: 0
+set  18 [r20      ] eps=1e-12 delta=0.37 r2=0 mu_v/a=4.883 Rq=1.601 bN=92.5 failures so far: 0
+set  19 [delta0r20] eps=1e-06 delta=0 r2=0 mu_v/a=5.9414 Rq=1.045 bN=582.3 failures so far: 0
+set  20 [bN_near_2] eps=1e-03 delta=0.12 r2=0.065 mu_v/a=2.2441 Rq=2.068 bN=2 failures so far: 0
+set  21 [generic  ] eps=1e-01 delta=0.0065 r2=2 mu_v/a=1.7379 Rq=1.003 bN=0.0001405 failures so far: 0
+set  22 [extreme  ] eps=1e+00 delta=1e-06 r2=1e-06 mu_v/a=5.4757 Rq=1.003 bN=3.162e-07 failures so far: 0
+set  23 [malaria  ] eps=1e+01 delta=0.00063 r2=0.0048 mu_v/a=145.66 Rq=6.015 bN=0.03323 failures so far: 0
+set  24 [delta0   ] eps=1e-12 delta=0 r2=0.31 mu_v/a=75.184 Rq=39.42 bN=11.15 failures so far: 0
+set  25 [r20      ] eps=1e-06 delta=0.001 r2=0 mu_v/a=60.472 Rq=18.79 bN=1.637 failures so far: 0
+set  26 [delta0r20] eps=1e-03 delta=0 r2=0 mu_v/a=1.6649 Rq=1.014 bN=0.4993 failures so far: 0
+set  27 [bN_near_2] eps=1e-01 delta=0.3 r2=0.013 mu_v/a=2.244 Rq=1.035 bN=2 failures so far: 0
+set  28 [generic  ] eps=1e+00 delta=0.0011 r2=1.2 mu_v/a=3.5004 Rq=1.05 bN=0.003172 failures so far: 0
+set  29 [extreme  ] eps=1e+01 delta=1e-06 r2=1e+02 mu_v/a=6332.4 Rq=1001 bN=0.0003162 failures so far: 0
+set  30 [malaria  ] eps=1e-12 delta=0.00027 r2=0.0021 mu_v/a=8.6631 Rq=5.703 bN=0.05786 failures so far: 0
+set  31 [delta0   ] eps=1e-06 delta=0 r2=0.45 mu_v/a=2.1623 Rq=1.059 bN=19 failures so far: 0
+set  32 [r20      ] eps=1e-03 delta=0.026 r2=0 mu_v/a=1.8243 Rq=1.002 bN=0.248 failures so far: 0
+set  33 [delta0r20] eps=1e-01 delta=0 r2=0 mu_v/a=1.769 Rq=1.001 bN=0.04558 failures so far: 0
+set  34 [bN_near_2] eps=1e+00 delta=0.052 r2=0.017 mu_v/a=3.594 Rq=1.231 bN=2 failures so far: 0
+set  35 [generic  ] eps=1e+01 delta=1.7 r2=0.056 mu_v/a=245.55 Rq=1.196 bN=0.00353 failures so far: 0
+set  36 [extreme  ] eps=1e-12 delta=0 r2=0.01 mu_v/a=6.1051e+05 Rq=1.003 bN=1e+13 failures so far: 0
+set  37 [malaria  ] eps=1e-06 delta=0.0099 r2=0.0056 mu_v/a=232.34 Rq=43.6 bN=1.439 failures so far: 0
+set  38 [delta0   ] eps=1e-03 delta=0 r2=0.038 mu_v/a=86.737 Rq=35.63 bN=29.54 failures so far: 0
+set  39 [r20      ] eps=1e-01 delta=1.1 r2=0 mu_v/a=2.5665 Rq=1.005 bN=0.1053 failures so far: 0
+set  40 [delta0r20] eps=1e+00 delta=0 r2=0 mu_v/a=3.2206 Rq=1.001 bN=0.0001157 failures so far: 0
+set  41 [bN_near_2] eps=1e+01 delta=0.012 r2=0.68 mu_v/a=18.829 Rq=1.183 bN=2 failures so far: 0
+set  42 [generic  ] eps=1e-12 delta=0.48 r2=0.0061 mu_v/a=8.1814 Rq=1 bN=1196 failures so far: 0
+set  43 [extreme  ] eps=1e-06 delta=0.01 r2=0.01 mu_v/a=2.7317 Rq=1 bN=3.162e-07 failures so far: 0
+set  44 [malaria  ] eps=1e-03 delta=0.00011 r2=0.0033 mu_v/a=21.433 Rq=16.75 bN=2.767 failures so far: 0
+set  45 [delta0   ] eps=1e-01 delta=0 r2=0.0077 mu_v/a=1.7859 Rq=1.001 bN=0.0004746 failures so far: 0
+set  46 [r20      ] eps=1e+00 delta=0.003 r2=0 mu_v/a=12.698 Rq=1.001 bN=733.1 failures so far: 0
+set  47 [delta0r20] eps=1e+01 delta=0 r2=0 mu_v/a=2293.6 Rq=1.134 bN=9.028e+05 failures so far: 0
+set  48 [bN_near_2] eps=1e-12 delta=0.014 r2=0.017 mu_v/a=1.8889 Rq=1.307 bN=2 failures so far: 0
+set  49 [generic  ] eps=1e-06 delta=0.0013 r2=0.92 mu_v/a=5.8137 Rq=8.363 bN=1.111 failures so far: 0
+set  50 [extreme  ] eps=1e-03 delta=0 r2=0 mu_v/a=3.037 Rq=1.003 bN=100 failures so far: 0
+set  51 [malaria  ] eps=1e-01 delta=0.00043 r2=0.013 mu_v/a=20.275 Rq=12.39 bN=5.838 failures so far: 0
+set  52 [delta0   ] eps=1e+00 delta=0 r2=0.0026 mu_v/a=6439.3 Rq=27.67 bN=3.446e+05 failures so far: 0
+set  53 [r20      ] eps=1e+01 delta=0.78 r2=0 mu_v/a=103.54 Rq=1.026 bN=1772 failures so far: 0
+set  54 [delta0r20] eps=1e-12 delta=0 r2=0 mu_v/a=2.9354 Rq=1.028 bN=80.59 failures so far: 0
+set  55 [bN_near_2] eps=1e-06 delta=0.18 r2=0.11 mu_v/a=2.3027 Rq=1.097 bN=2 failures so far: 0
+set  56 [generic  ] eps=1e-03 delta=0.47 r2=1.7 mu_v/a=9.5134 Rq=3.966 bN=0.07739 failures so far: 0
+set  57 [extreme  ] eps=1e-01 delta=0.01 r2=1e-06 mu_v/a=22081 Rq=1001 bN=3162 failures so far: 0
+set  58 [malaria  ] eps=1e+00 delta=0.00031 r2=0.0077 mu_v/a=63.121 Rq=18.56 bN=0.0795 failures so far: 0
+set  59 [delta0   ] eps=1e+01 delta=0 r2=0.0088 mu_v/a=100.74 Rq=2.916 bN=8.987 failures so far: 0
+set  60 [r20      ] eps=1e-12 delta=0.034 r2=0 mu_v/a=28.238 Rq=1.002 bN=1.982e+04 failures so far: 0
+set  61 [delta0r20] eps=1e-06 delta=0 r2=0 mu_v/a=84.067 Rq=1 bN=1.798e+05 failures so far: 0
+set  62 [bN_near_2] eps=1e-03 delta=0.27 r2=0.071 mu_v/a=2.2407 Rq=1.025 bN=2 failures so far: 0
+set  63 [generic  ] eps=1e-01 delta=9.3 r2=1.3 mu_v/a=16.311 Rq=1.003 bN=0.03478 failures so far: 0
+set  64 [extreme  ] eps=1e+00 delta=1e+02 r2=0 mu_v/a=5.4649 Rq=1 bN=3.162e-07 failures so far: 0
+set  65 [malaria  ] eps=1e+01 delta=0.0082 r2=0.011 mu_v/a=580.53 Rq=9.148 bN=0.7334 failures so far: 0
+set  66 [delta0   ] eps=1e-12 delta=0 r2=0.21 mu_v/a=1.5979 Rq=1.015 bN=0.007592 failures so far: 0
+set  67 [r20      ] eps=1e-06 delta=0.029 r2=0 mu_v/a=2.8213 Rq=1.027 bN=1.049 failures so far: 0
+set  68 [delta0r20] eps=1e-03 delta=0 r2=0 mu_v/a=1.9345 Rq=1.025 bN=15.62 failures so far: 0
+set  69 [bN_near_2] eps=1e-01 delta=0.056 r2=0.13 mu_v/a=1.8221 Rq=1.113 bN=2 failures so far: 0
+set  70 [generic  ] eps=1e+00 delta=2.3 r2=0.0058 mu_v/a=8.0396 Rq=1 bN=183.4 failures so far: 0
+set  71 [extreme  ] eps=1e+01 delta=1e-06 r2=0 mu_v/a=6727.4 Rq=1.003 bN=1e+07 failures so far: 0
+set  72 [malaria  ] eps=1e-12 delta=0.00097 r2=0.0019 mu_v/a=5.2005 Rq=1.501 bN=0.1994 failures so far: 0
+set  73 [delta0   ] eps=1e-06 delta=0 r2=0.52 mu_v/a=1.6163 Rq=1.005 bN=2.212 failures so far: 0
+set  74 [r20      ] eps=1e-03 delta=5.5 r2=0 mu_v/a=5.7384 Rq=1.003 bN=0.001999 failures so far: 0
+set  75 [delta0r20] eps=1e-01 delta=0 r2=0 mu_v/a=862.03 Rq=9.878 bN=1.691e+05 failures so far: 0
+set  76 [bN_near_2] eps=1e+00 delta=0.11 r2=0.013 mu_v/a=3.2802 Rq=1.032 bN=2 failures so far: 0
+set  77 [generic  ] eps=1e+01 delta=0.1 r2=3.3 mu_v/a=20.601 Rq=1.001 bN=0.05255 failures so far: 0
+set  78 [extreme  ] eps=1e-12 delta=0 r2=0 mu_v/a=2.7379 Rq=1.003 bN=1e-05 failures so far: 0
+set  79 [malaria  ] eps=1e-06 delta=0.0072 r2=0.0052 mu_v/a=4.277 Rq=1.055 bN=1.622 failures so far: 0
+set  80 [delta0   ] eps=1e-03 delta=0 r2=1.3 mu_v/a=1.8866 Rq=1.263 bN=0.7895 failures so far: 0
+set  81 [r20      ] eps=1e-01 delta=2 r2=0 mu_v/a=2.8647 Rq=1.001 bN=51.28 failures so far: 0
+set  82 [delta0r20] eps=1e+00 delta=0 r2=0 mu_v/a=4031.4 Rq=39.02 bN=7.168e+04 failures so far: 0
+set  83 [bN_near_2] eps=1e+01 delta=0.12 r2=0.51 mu_v/a=23.355 Rq=1.067 bN=2 failures so far: 0
+set  84 [generic  ] eps=1e-12 delta=0.02 r2=3.8 mu_v/a=2.4941 Rq=1.002 bN=50.81 failures so far: 0
+set  85 [extreme  ] eps=1e-06 delta=0.01 r2=1e+02 mu_v/a=10823 Rq=1 bN=3.162e+09 failures so far: 0
+set  86 [malaria  ] eps=1e-03 delta=0.002 r2=0.0025 mu_v/a=13.365 Rq=4.726 bN=25.87 failures so far: 0
+set  87 [delta0   ] eps=1e-01 delta=0 r2=0.0044 mu_v/a=1614.9 Rq=17.93 bN=1.784e+05 failures so far: 0
+set  88 [r20      ] eps=1e+00 delta=0.16 r2=0 mu_v/a=3.9886 Rq=1.001 bN=0.7552 failures so far: 0
+set  89 [delta0r20] eps=1e+01 delta=0 r2=0 mu_v/a=128.14 Rq=1.278 bN=0.01631 failures so far: 0
+set  90 [bN_near_2] eps=1e-12 delta=0.03 r2=0.052 mu_v/a=1.7796 Rq=1.202 bN=2 failures so far: 0
+set  91 [generic  ] eps=1e-06 delta=0.0019 r2=0.0054 mu_v/a=2.2898 Rq=1.003 bN=26.58 failures so far: 0
+set  92 [extreme  ] eps=1e-03 delta=1e-06 r2=1e-06 mu_v/a=15188 Rq=1001 bN=0.3162 failures so far: 0
+set  93 [malaria  ] eps=1e-01 delta=0.00046 r2=0.0023 mu_v/a=33.985 Rq=14.94 bN=9.085 failures so far: 0
+set  94 [delta0   ] eps=1e+00 delta=0 r2=0.026 mu_v/a=51.497 Rq=35.59 bN=4.559 failures so far: 0
+set  95 [r20      ] eps=1e+01 delta=0.26 r2=0 mu_v/a=23.83 Rq=1.097 bN=12.39 failures so far: 0
+set  96 [delta0r20] eps=1e-12 delta=0 r2=0 mu_v/a=68.978 Rq=30.73 bN=0.17 failures so far: 0
+set  97 [bN_near_2] eps=1e-06 delta=0.2 r2=0.18 mu_v/a=1.6732 Rq=1.082 bN=2 failures so far: 0
+set  98 [generic  ] eps=1e-03 delta=1.4 r2=0.17 mu_v/a=7.6056 Rq=1.074 bN=0.9738 failures so far: 0
+set  99 [extreme  ] eps=1e-01 delta=1e-06 r2=1e+02 mu_v/a=1.7335 Rq=1.003 bN=0.03162 failures so far: 0
+set 100 [malaria  ] eps=1e+00 delta=0.00028 r2=0.0026 mu_v/a=5.2058 Rq=1.024 bN=1.133 failures so far: 0
+set 101 [delta0   ] eps=1e+01 delta=0 r2=0.0044 mu_v/a=21.665 Rq=1.186 bN=7.28 failures so far: 0
+set 102 [r20      ] eps=1e-12 delta=0.16 r2=0 mu_v/a=1.7573 Rq=1.141 bN=0.001583 failures so far: 0
+set 103 [delta0r20] eps=1e-06 delta=0 r2=0 mu_v/a=13.351 Rq=3.454 bN=202.4 failures so far: 0
+set 104 [bN_near_2] eps=1e-03 delta=0.025 r2=0.13 mu_v/a=1.6802 Rq=1.023 bN=2 failures so far: 0
+set 105 [generic  ] eps=1e-01 delta=0.24 r2=0.066 mu_v/a=4.374 Rq=1 bN=105.3 failures so far: 0
+set 106 [extreme  ] eps=1e+00 delta=0 r2=1e+02 mu_v/a=1151.3 Rq=1001 bN=1e-05 failures so far: 0
+set 107 [malaria  ] eps=1e+01 delta=0.0018 r2=0.0037 mu_v/a=32.46 Rq=1.013 bN=2.21 failures so far: 0
+set 108 [delta0   ] eps=1e-12 delta=0 r2=0.028 mu_v/a=1.6965 Rq=1.19 bN=0.8252 failures so far: 0
+set 109 [r20      ] eps=1e-06 delta=0.088 r2=0 mu_v/a=11.449 Rq=5.046 bN=0.4398 failures so far: 0
+set 110 [delta0r20] eps=1e-03 delta=0 r2=0 mu_v/a=5.6879 Rq=1.404 bN=22.75 failures so far: 0
+set 111 [bN_near_2] eps=1e-01 delta=0.45 r2=0.056 mu_v/a=3.3407 Rq=1.367 bN=2 failures so far: 0
+set 112 [generic  ] eps=1e+00 delta=0.0013 r2=0.85 mu_v/a=3.5791 Rq=1.054 bN=8.919 failures so far: 0
+set 113 [extreme  ] eps=1e+01 delta=0 r2=1e+02 mu_v/a=22336 Rq=1001 bN=100 failures so far: 0
+set 114 [malaria  ] eps=1e-12 delta=0.0025 r2=0.0064 mu_v/a=113.41 Rq=31.81 bN=0.4159 failures so far: 0
+set 115 [delta0   ] eps=1e-06 delta=0 r2=3.8 mu_v/a=61.518 Rq=4.825 bN=4194 failures so far: 0
+set 116 [r20      ] eps=1e-03 delta=0.0019 r2=0 mu_v/a=1.8648 Rq=1.091 bN=9.73 failures so far: 0
+set 117 [delta0r20] eps=1e-01 delta=0 r2=0 mu_v/a=2.2649 Rq=1.001 bN=22.7 failures so far: 0
+set 118 [bN_near_2] eps=1e+00 delta=0.012 r2=0.47 mu_v/a=3.2152 Rq=1.02 bN=2 failures so far: 0
+set 119 [generic  ] eps=1e+01 delta=0.13 r2=3.5 mu_v/a=477.73 Rq=19.64 bN=107.9 failures so far: 0
+set 120 [extreme  ] eps=1e-12 delta=0 r2=1e+02 mu_v/a=1.7649 Rq=1 bN=1e-05 failures so far: 0
+set 121 [malaria  ] eps=1e-06 delta=0.00021 r2=0.0087 mu_v/a=2.3989 Rq=1.185 bN=0.1931 failures so far: 0
+set 122 [delta0   ] eps=1e-03 delta=0 r2=0.042 mu_v/a=3.3699 Rq=1.098 bN=78.04 failures so far: 0
+set 123 [r20      ] eps=1e-01 delta=0.28 r2=0 mu_v/a=780.64 Rq=10.21 bN=4.713e+04 failures so far: 0
+set 124 [delta0r20] eps=1e+00 delta=0 r2=0 mu_v/a=9.2305 Rq=1.02 bN=0.007421 failures so far: 0
+set 125 [bN_near_2] eps=1e+01 delta=0.16 r2=0.55 mu_v/a=29.182 Rq=2.408 bN=2 failures so far: 0
+set 126 [generic  ] eps=1e-12 delta=0.0028 r2=0.0083 mu_v/a=2.0507 Rq=1.004 bN=22.35 failures so far: 0
+set 127 [extreme  ] eps=1e-06 delta=0 r2=1e+02 mu_v/a=575.65 Rq=1001 bN=0.01 failures so far: 0
+set 128 [malaria  ] eps=1e-03 delta=0.00011 r2=0.012 mu_v/a=2.2488 Rq=1.041 bN=27.12 failures so far: 0
+set 129 [delta0   ] eps=1e-01 delta=0 r2=3.7 mu_v/a=1.7628 Rq=1.043 bN=2.174 failures so far: 0
+set 130 [r20      ] eps=1e+00 delta=0.0086 r2=0 mu_v/a=185.83 Rq=1.14 bN=1.752e+05 failures so far: 0
+set 131 [delta0r20] eps=1e+01 delta=0 r2=0 mu_v/a=156.87 Rq=1.566 bN=1748 failures so far: 0
+set 132 [bN_near_2] eps=1e-12 delta=0.22 r2=0.88 mu_v/a=1.6889 Rq=1.145 bN=2 failures so far: 0
+set 133 [generic  ] eps=1e-06 delta=0.0016 r2=0.13 mu_v/a=1.7651 Rq=1.008 bN=0.002673 failures so far: 0
+set 134 [extreme  ] eps=1e-03 delta=1e-06 r2=0 mu_v/a=34473 Rq=1001 bN=3.162e+04 failures so far: 0
+set 135 [malaria  ] eps=1e-01 delta=0.00066 r2=0.0056 mu_v/a=2.5321 Rq=1.014 bN=1.377 failures so far: 0
+set 136 [delta0   ] eps=1e+00 delta=0 r2=0.75 mu_v/a=5.1465 Rq=2.711 bN=1.731 failures so far: 0
+set 137 [r20      ] eps=1e+01 delta=0.17 r2=0 mu_v/a=50.037 Rq=1.341 bN=0.2668 failures so far: 0
+set 138 [delta0r20] eps=1e-12 delta=0 r2=0 mu_v/a=42.665 Rq=1.147 bN=3.548e+04 failures so far: 0
+set 139 [bN_near_2] eps=1e-06 delta=0.25 r2=0.041 mu_v/a=1.7574 Rq=1.192 bN=2 failures so far: 0
+
+TOTALS: {'sets': 140, 'delta0_sets': 47, 'r2zero_sets': 47, 'phi_bound': 499680, 'pd': 499680, 'eta': 499680, 'vdot': 112800, 'Ge': 48020, 'uS2': 499680}
+FAILURES: 0
+
+real	2m50.078s
+user	0m0.015s
+sys	0m0.000s

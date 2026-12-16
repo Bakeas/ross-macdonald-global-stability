@@ -1,0 +1,39 @@
+{
+  "title": "Global stability of the endemic equilibrium of a Ross-Macdonald model with waning immunity and disease-induced death when mosquitoes are fast: note, code and Lean file",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "description": "<p>We study the Ross-Macdonald host-vector model with SIRS dynamics in the hosts, SI dynamics in the mosquitoes, loss of immunity and disease-induced host death. Global stability of its endemic equilibrium was left open by Djaoue, Richard, Perasso and Damakoa (arXiv:2603.15201). We prove global asymptotic stability whenever R0^2 &gt; 1 and mu_v/a &ge; 1 + R0^2 (2/27 + Lambda), with an explicit constant Lambda, so that all sufficiently fast mosquitoes are covered. This is a partial result: the general case remains open.</p><p>The release contains the note (LaTeX and PDF), exact symbolic and rational checks, numerical scans, and a Lean 4 file that checks the algebraic core of the proof. Not refereed and not checked by a specialist.</p>",
+  "creators": [
+    {
+      "name": "Bakeas, Vasileios",
+      "orcid": "0009-0002-9714-9372",
+      "affiliation": "Department of Mechanical Engineering, University of Thessaly, Volos, Greece"
+    }
+  ],
+  "access_right": "open",
+  "license": "mit",
+  "keywords": [
+    "Ross-Macdonald model",
+    "malaria",
+    "waning immunity",
+    "disease-induced death",
+    "global stability",
+    "Lyapunov function",
+    "quasi-steady state",
+    "SIRS-SI",
+    "Lean 4"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2603.15201",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.15388/NA.16.1.14115",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "This work was planned and directed by the author and carried out with substantial help from AI models (Claude, Anthropic), as described in the section Use of AI of the note. Not refereed and not checked by a specialist. Text (main.tex, main.pdf) is under CC BY 4.0; code is under MIT."
+}
