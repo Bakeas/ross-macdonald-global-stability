@@ -1,0 +1,16 @@
+malaria delta=1e-5     369842 states, max dV/dt -2.31e-09;  simulations: max relative distance to E* 3.5e-11;  controls refused 5 of 5  => ok
+malaria delta=1e-4     658690 states, max dV/dt -1.17e-08;  simulations: max relative distance to E* 1.0e-10;  controls refused 5 of 5  => ok
+malaria delta=1e-3     968135 states, max dV/dt -3.36e-09;  simulations: max relative distance to E* 2.9e-11;  controls refused 5 of 5  => ok
+random 1               350744 states, max dV/dt -6.83e-10;  simulations: max relative distance to E* 2.8e-05;  controls refused 5 of 5  => ok
+random 2               1082687 states, max dV/dt -4.89e-09;  simulations: max relative distance to E* 5.7e-11;  controls refused 5 of 5  => ok
+random 3               901919 states, max dV/dt -1.25e-09;  simulations: max relative distance to E* 9.6e-11;  controls refused 5 of 5  => ok
+P1 X*/Z*=0.1           1194073 states, max dV/dt -1.09e-06;  simulations: max relative distance to E* 4.1e-11;  controls refused 5 of 5  => ok
+P1 X*/Z*=1             1263514 states, max dV/dt -8.96e-08;  simulations: max relative distance to E* 2.5e-11;  controls refused 5 of 5  => ok
+P1 X*/Z*=10            1268804 states, max dV/dt -4.16e-09;  simulations: max relative distance to E* 5.2e-11;  controls refused 5 of 5  => ok
+P2 X*/Z*=0.1           1247236 states, max dV/dt -1.42e-06;  simulations: max relative distance to E* 2.8e-11;  controls refused 5 of 5  => ok
+P2 X*/Z*=1             1294113 states, max dV/dt -8.52e-08;  simulations: max relative distance to E* 2.1e-11;  controls refused 5 of 5  => ok
+P2 X*/Z*=10            1270070 states, max dV/dt -3.77e-09;  simulations: max relative distance to E* 3.7e-11;  controls refused 5 of 5  => ok
+P3 X*/Z*=0.1           994990 states, max dV/dt -6.51e-06;  simulations: max relative distance to E* 4.6e-11;  controls refused 5 of 5  => ok
+P3 X*/Z*=1             1041139 states, max dV/dt -3.67e-07;  simulations: max relative distance to E* 2.6e-11;  controls refused 5 of 5  => ok
+P3 X*/Z*=10            1015223 states, max dV/dt -9.92e-09;  simulations: max relative distance to E* 2.7e-11;  controls refused 5 of 5  => ok
+all tests passed: True

@@ -1,8 +1,8 @@
 {
   "title": "Global stability of the endemic equilibrium of a Ross-Macdonald model with waning immunity and disease-induced death when mosquitoes are fast: note, code and Lean file",
   "upload_type": "software",
-  "version": "1.0.0",
-  "description": "<p>We study the Ross-Macdonald host-vector model with SIRS dynamics in the hosts, SI dynamics in the mosquitoes, loss of immunity and disease-induced host death. Global stability of its endemic equilibrium was left open by Djaoue, Richard, Perasso and Damakoa (arXiv:2603.15201). We prove global asymptotic stability whenever R0^2 &gt; 1 and mu_v/a &ge; 1 + R0^2 (2/27 + Lambda), with an explicit constant Lambda, so that all sufficiently fast mosquitoes are covered. This is a partial result: the general case remains open.</p><p>The release contains the note (LaTeX and PDF), exact symbolic and rational checks, numerical scans, and a Lean 4 file that checks the algebraic core of the proof. Not refereed and not checked by a specialist.</p>",
+  "version": "1.1.0",
+  "description": "<p>We study the Ross-Macdonald host-vector model with SIRS dynamics in the hosts, SI dynamics in the mosquitoes, loss of immunity and disease-induced host death. Global stability of its endemic equilibrium was left open by Djaoue, Richard, Perasso and Damakoa (arXiv:2603.15201). We prove global asymptotic stability whenever R0^2 &gt; 1 and mu_v/a &ge; 1 + R0^2 (2/27 + Lambda), with an explicit constant Lambda, so that all sufficiently fast mosquitoes are covered. An appendix, new in version 1.1.0, gives a computer-assisted proof of global stability for fifteen explicit sets of host parameters, three of them realistic for malaria, and every mosquito death rate mu_v (with the mosquito population size and beta_h/mu_v fixed). These are partial results: the general case remains open.</p><p>The release contains the note (LaTeX and PDF), exact symbolic and rational checks, numerical scans, a Lean 4 file that checks the algebraic core of the main proof, and the programs, exact data and outputs of the computer-assisted proof. Not refereed and not checked by a specialist.</p>",
   "creators": [
     {
       "name": "Bakeas, Vasileios",
@@ -21,7 +21,8 @@
     "Lyapunov function",
     "quasi-steady state",
     "SIRS-SI",
-    "Lean 4"
+    "Lean 4",
+    "computer-assisted proof"
   ],
   "related_identifiers": [
     {
@@ -31,6 +32,11 @@
     },
     {
       "identifier": "10.15388/NA.16.1.14115",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.nonrwa.2026.104716",
       "relation": "references",
       "scheme": "doi"
     }

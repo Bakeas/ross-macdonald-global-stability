@@ -29,9 +29,9 @@ Ross--Macdonald model with waning immunity and disease-induced death when mosqui
 \address{Department of Mechanical Engineering, University of Thessaly, Volos, Greece}
 \email{bakeasb@gmail.com}
 \urladdr{https://orcid.org/0009-0002-9714-9372}
-\thanks{This note has not been refereed.}
+\thanks{This note has not been refereed. Version 1.1.0 adds Appendix~\ref{app:cert} to version 1.0.0 (\href{https://doi.org/10.5281/zenodo.25263941}{doi:10.5281/zenodo.25263941}); the main theorem and its proof are unchanged.}
 
-\date{December 16, 2026}
+\date{December 16, 2026. Version 1.1.0}
 
 \subjclass[2020]{34D23, 92D30}
 \keywords{Ross--Macdonald model, malaria, waning immunity, global stability, Lyapunov function, quasi-steady state}
@@ -48,8 +48,10 @@ hosts leave the infectious class, and $\Lambda$ is an explicit constant built fr
 quantities. When the mosquito time scale is varied with the other dimensionless quantities fixed, the condition
 holds for all sufficiently fast mosquitoes. The disease-induced death rate and the rate of loss of immunity may be zero. The Lyapunov function is the
 function of Lahrouz, Omari and Kiouach for the SIRS model with saturated incidence, plus a quadratic penalty on the
-distance of the mosquitoes from their quasi-steady state. This is a partial result: the general case remains open. When the
-disease-induced death rate is positive, the algebraic core of the proof is checked in Lean~4.
+distance of the mosquitoes from their quasi-steady state. When the disease-induced death rate is positive, the algebraic
+core of the proof is checked in Lean~4. An appendix, new in this version, gives a computer-assisted proof of global stability
+for fifteen explicit sets of host parameters, three of them realistic for malaria, and \emph{every} mosquito
+death rate, with the mosquito population size and $\beta_h/\mu_v$ fixed. These are partial results: the general case remains open.
 \end{abstract}
 
 \maketitle
@@ -92,7 +94,11 @@ comparable to, or longer than, the host infectious period (Remark~\ref{rem:simpl
 malaria-like parameter sets in our numerical scan (Section~\ref{sec:scope}). Global stability of $E^*$ for all
 parameters remains open.
 
-The proof uses a single Lyapunov function. It is the Lyapunov function of Lahrouz, Omari and Kiouach \cite{LOK} for
+Appendix~\ref{app:cert} adds a complementary, computer-assisted result (Theorem~\ref{thm:cert}). For fifteen explicit
+vectors of the remaining parameters, among them three realistic malaria sets, it proves global stability for every mosquito
+death rate $\mv>0$, with $M$ and $\bh/\mv$ fixed, and for all nearby vectors (Corollary~\ref{cor:open}).
+
+The proof of Theorem~\ref{thm:main} uses a single Lyapunov function. It is the Lyapunov function of Lahrouz, Omari and Kiouach \cite{LOK} for
 the SIRS model with saturated incidence, written in our variables, plus $\tfrac c2\varphi^2$. Here $\varphi$ measures
 how far the infected mosquitoes per infected host, $Z/I$, are from their quasi-steady value $bM/(1+bI)$. All cross
 terms are handled by exact identities. The inequalities used are elementary bounds valid on an absorbing region and
@@ -146,13 +152,18 @@ constant host and vector totals, and a computer-certified parameter box.
 \item PR~399 (MTarekM): global stability for $\delta=0$ by the geometric method of Li and Muldowney \cite{LM},
 under an explicit condition on the rates.
 \item PR~402 (MTarekM): for $\delta\ge0$, a Lyapunov function with Volterra terms and quadratic terms in the total host
-population and in $R$, which reduces global stability to a one-variable condition; and computer-assisted certificates of
+population and in $R$, which reduces global stability to a one-variable condition that does not contain the mosquito
+parameters; and computer-assisted certificates of
 global stability for individual parameter sets with $\delta>0$, including three with realistic malaria values, and for
-one small parameter box. These malaria sets are outside the reach of our theorem.
+one small parameter box. These malaria sets are outside the reach of Theorem~\ref{thm:main}. Where the one-variable
+condition fails, it uses a larger function with a shifted Volterra term in $R$ and a four-dimensional certificate.
 \item PR~697 (ThePrecipice): for $\delta=0$, a second choice of coordinates for the Li--Muldowney method with a
 rigorous condition, and numerical evidence that a term measuring the distance from the vector quasi-steady state
 repairs a fast-vector case.
 \end{itemize}
+The results of M.~Tarek (MTarekM) are collected, with code and Lean files, in a draft paper \cite{Tarek} in his public
+fork of the repository. We found it after version 1.0.0 of this note. Section~\ref{sec:relation} compares it with Appendix~\ref{app:cert}.
+
 Pull requests 38, 79, 251 and 553 contain formal Lean statements of the problem, or of its local version, without
 proofs. The present note gives an explicit function of the kind named in PR~220, with a complete proof under condition
 \eqref{eq:star} below, for $\delta\ge0$.
@@ -520,14 +531,16 @@ $\mv/a\approx8.5$, compared with $10.8$ in \eqref{eq:star}. This is a grid compu
 \subsection{Limits}
 By Remark~\ref{rem:simple}(i), the theorem never applies when $\mv/a<1+0.574\,\Rq$, that is, when the mean mosquito
 life span $1/\mv$ exceeds $(1/a)/(1+0.574\,\Rq)$, where $1/a$ is the mean time a host spends in the infectious class. The comparable-rates and malaria-like
-rows of Table~\ref{tab:cov} show that most of the sampled parameter sets outside the fast regime are not covered. Global stability of
+rows of Table~\ref{tab:cov} show that most of the sampled parameter sets outside the fast regime are not covered. Appendix~\ref{app:cert}
+covers some host parameters for every mosquito speed. Global stability of
 $E^*$ for all parameters with $\Rq>1$ remains open.
 
 %======================================================================
 \section{Verification}
 %======================================================================
 
-The proof above is complete on paper. We also checked it by computer, as follows.
+The proof of Theorem~\ref{thm:main} is complete on paper. We also checked it by computer, as follows. (For
+Theorem~\ref{thm:cert} the computer is part of the proof; see Appendix~\ref{app:cert}.)
 
 \emph{Exact symbolic checks} (SymPy, all parameters symbolic). The first script
 (\texttt{check\_\allowbreak paper\_\allowbreak identities.py}) compares the algebraic identities of Sections~\ref{sec:model}--\ref{sec:proof} as they are printed here, with the derivatives
@@ -573,6 +586,14 @@ version of the theorem, worked out the technical steps of each stage, reviewed e
 second machine. A worker instance (Claude Code) re-derived the proof step by step, strengthened the theorem, and wrote
 the other scripts, the Lean file and the first draft of this text.
 
+For Appendix~\ref{app:cert} (version 1.1.0), the worker searched for Lyapunov functions outside the fast regime, wrote a
+first certifier and obtained certificates at seven parameter points, each for a single mosquito speed. The orchestrator
+checked them with a second, separately written program, then found the function \eqref{eq:Vall}, whose derivative does not depend
+on the mosquito speed, wrote the programs in the folder \texttt{certificates} and the text of the appendix, and ran these programs on its own machine.
+
+The author checked the reference list: he opened the links, saw that they work, and checked that the references are
+correct.
+
 The author is an engineering student and not a specialist in mathematical epidemiology or dynamical systems. No
 specialist has checked the arguments or the code yet. Every step of the proof is written out above so that it can be
 checked, and corrections are very welcome.
@@ -584,9 +605,290 @@ checked, and corrections are very welcome.
 All scripts, their outputs and the Lean file are available at
 \url{https://github.com/Bakeas/ross-macdonald-global-stability}: the
 symbolic checks, the exact rational tests, the adversarial search, the coverage scan with the example, and
-\texttt{RossMacdonaldFast.lean}. The outputs were produced with Python~3.14, SymPy~1.14, NumPy~2.5 and SciPy~1.18,
-except the output of \texttt{check\_paper\_identities.py}, which comes from the second machine (Python~3.13, SymPy~1.14). Code is
+\texttt{RossMacdonaldFast.lean}. The programs, the exact data and the outputs of Appendix~\ref{app:cert} are in the folder
+\texttt{certificates}. The outputs were produced with Python~3.14, SymPy~1.14, NumPy~2.5 and SciPy~1.18,
+except the output of \texttt{check\_paper\_identities.py}, which comes from the second machine (Python~3.13, SymPy~1.14), and the outputs in \texttt{certificates}, which come from the
+orchestrator's machine (Python~3.13, NumPy~2.5 and SciPy~1.18). Code is
 released under the MIT licence and text under CC BY~4.0.
+
+\appendix
+%======================================================================
+\section{Computer-assisted certificates for every mosquito speed}\label{app:cert}
+%======================================================================
+
+\emph{This appendix is new in version 1.1.0.} Theorem~\ref{thm:main} holds for all host parameters, but only for fast
+mosquitoes. Here we prove a complementary statement: the host parameters, $M$ and $b=\bh/\mv$ are fixed to explicit
+numbers, and the mosquito death rate $\mv$ is arbitrary. This is the scaling of Corollary~\ref{cor:fast}. The key
+inequality is proved by a computer program, in exact rational arithmetic and in floating-point arithmetic with outward
+rounding. The notation of this appendix is independent of Section~\ref{sec:proof}.
+
+\subsection{Scaled system and result}
+Measure time in units of $1/\mu$, hosts in units of $\Lh/\mu$ and mosquitoes in units of $M=\Lv/\mv$. Keeping the same
+letters for the scaled variables, \eqref{eq:model} becomes
+\begin{equation}\label{eq:scaled}
+\begin{aligned}
+S'&=1-BZS-S+\rho_2R, &\qquad X'&=m\,(1-X-\hat bXI),\\
+I'&=BZS-\hat aI, & Z'&=m\,(\hat bXI-Z),\\
+R'&=\rho_1I-\hat gR,
+\end{aligned}
+\end{equation}
+where $\hat a=1+d+\rho_1$, $\hat g=1+\rho_2$, $m=\mv/\mu$ is the scaled mosquito speed, and the vector
+\[
+p=(d,\rho_1,\rho_2,B,\hat b)=\Bigl(\frac\delta\mu,\ \frac{r_1}\mu,\ \frac{r_2}\mu,\ \frac{\beta M}\mu,\ \frac{\bh}{\mv}\,\frac{\Lh}{\mu}\Bigr)
+\]
+contains everything else. Then $\Rq=B\hat b/\hat a$, and $E^*=(S^*,I^*,R^*,X^*,Z^*)$ is given by Lemma~\ref{lem:eq}; it
+depends on $p$ only, not on $m$.
+
+\begin{theorem}[computer-assisted]\label{thm:cert}
+Let $p$ be one of the fifteen vectors of Table~\ref{tab:hosts}. Then, for \emph{every} $m>0$, the endemic equilibrium of
+\eqref{eq:scaled} is globally asymptotically stable with respect to all initial values in $[0,\infty)^5$ with
+$I(0)+Z(0)>0$.
+\end{theorem}
+
+\begin{corollary}\label{cor:open}
+Each vector $p_0$ of Table~\ref{tab:hosts} has an open neighbourhood $U\subset\R^5$ such that the conclusion of
+Theorem~\ref{thm:cert} holds for every $p\in U$ and every $m>0$. (The size of $U$ is not quantified.)
+\end{corollary}
+
+The first three vectors are one realistic malaria set with three values of the disease-induced death rate: host life
+expectancy $60$ years, recovery in $30$ days, immunity lasting $365$ days, and $\delta=10^{-5},10^{-4},10^{-3}$ per
+day. With the mosquito life span of $14$ days used for this set in PR~402, $\mv/a$ is about $2.1$, far below what
+\eqref{eq:star} requires.
+
+\subsection{The Lyapunov function}
+Put $\ell(x)=x-1-\ln x$, $N=S+I+R$, $N^*=S^*+I^*+R^*$ and
+\[
+u_1=\frac{N}{N^*}-1,\qquad u_2=\frac{R}{R^*}-1,\qquad u_3=\frac{I}{I^*}-1 .
+\]
+On $\{(S,I,R,Z):\ S,I>0,\ R\ge0,\ 0<Z<1\}$ let, with $X$ standing for $1-Z$,
+\begin{equation}\label{eq:Vall}
+V=\sum_{1\le k\le l\le3}c_{kl}\,u_ku_l+v_I\,\ell\Bigl(\frac I{I^*}\Bigr)+v_S\,\ell\Bigl(\frac S{S^*}\Bigr)
++v_N\,\ell\Bigl(\frac N{N^*}\Bigr)+\frac{v_M}{m}\Bigl[X^*\ell\Bigl(\frac X{X^*}\Bigr)+Z^*\ell\Bigl(\frac Z{Z^*}\Bigr)\Bigr].
+\end{equation}
+The ten coefficients depend on $p$ but not on $m$. They are binary floating-point numbers, hence exact rational numbers,
+and are stored exactly in the data file \texttt{certified\_hosts.json}; Table~\ref{tab:coef} prints them for one vector.
+
+Let $F_S,F_I,F_R,F_Z$ be the right-hand sides of \eqref{eq:scaled} with $X=1-Z$, let $F_N=F_S+F_I+F_R$, and let
+$D=\nabla V\cdot(F_S,F_I,F_R,F_Z)$. Since $(X^*/X-Z^*/Z)=(Z-Z^*)/(XZ)$ when $X=1-Z$ and $X^*=1-Z^*$, the bracket in
+\eqref{eq:Vall} contributes
+\[
+\frac{v_M}{m}\Bigl(\frac{X^*}X-\frac{Z^*}Z\Bigr)F_Z=v_M\,\frac{(\hat bXI-Z)(Z-Z^*)}{XZ},
+\]
+and no other term of $V$ depends on $Z$. \emph{So $D$ does not contain $m$.} This property of the classical pair of
+logarithmic terms is what allows one certificate for all mosquito speeds. It is not new: the condition of PR~402 does not
+contain the mosquito parameters for the same reason.
+
+\subsection{The absorbing region}
+Let $Z_0=1$ and, for $k\ge0$, $I_{k+1}=BZ_k/(BZ_k+\hat a)$ and $Z_{k+1}=\hat bI_{k+1}/(\hat bI_{k+1}+1)$. Put
+$I_{\max}=I_{400}$, $Z_{\max}=Z_{400}<1$, $S_{\min}=1/(1+BZ_{\max})$, $R_{\max}=\rho_1I_{\max}/\hat g$ and
+$N_{\min}=\max\{1/(1+d),\,1-dI_{\max}\}$. Let $\mathcal K$ be the set of $(S,I,R,Z)$ with
+\[
+S\ge S_{\min}',\quad 0\le I\le I_{\max}',\quad 0\le R\le R_{\max}',\quad 0\le Z\le Z_{\max}',\quad N_{\min}'\le S+I+R\le1',
+\]
+where a prime means that an upper bound is multiplied by $1+10^{-8}$ and a lower bound by $1-10^{-8}$. For all vectors of
+Table~\ref{tab:hosts}, $Z_{\max}'<1$. The set $\mathcal K$ does not depend on $m$.
+
+\begin{lemma}\label{lem:region}
+Let $m>0$ and let a solution of \eqref{eq:scaled} start in $[0,\infty)^5$ with $I(0)+Z(0)>0$. Then $S,I,R,X,Z>0$ for
+$t>0$, and there are $T>0$ and $0<\varrho_-<\varrho_+$ with $(S,I,R,Z)(t)\in\mathcal K$ and
+$\varrho_-\le Z(t)/I(t)\le\varrho_+$ for all $t\ge T$.
+\end{lemma}
+
+\begin{proof}
+Positivity is shown as in Remark~\ref{rem:simple}(iv). Put $\tau=X+Z-1$. Then $\tau'=-m\tau$, so $\tau\to0$, and
+$X=1-Z+\tau$. We use two comparison facts. If $y'\le A-Cy$ with $C>0$ for large $t$, then $\limsup y\le A/C$. If $y>0$ and
+$y'\le A+Cy-Gy^2$ with $A,G>0$ for large $t$, then $\limsup y$ is at most the positive root of $A+Cy-Gy^2$. Below, $e>0$ is
+arbitrarily small and $t$ is large, depending on $e$; at the end of each step $e\to0$.
+
+Since $N'=1-N-dI\le1-N$, $\limsup N\le1$. Since $Z\le1+\tau$, $\limsup Z\le Z_0$. If $\limsup Z\le Z_k$, then
+$I'\le B(Z_k+e)(1+e-I)-\hat aI$ gives $\limsup I\le I_{k+1}$, and then
+$Z'\le m\bigl(\hat b(1+e-Z)(I_{k+1}+e)-Z\bigr)$ gives $\limsup Z\le Z_{k+1}$. So $\limsup I\le I_{\max}$ and
+$\limsup Z\le Z_{\max}$. Next, $S'\ge1-(1+B(Z_{\max}+e))S$ gives $\liminf S\ge S_{\min}$;
+$R'\le\rho_1(I_{\max}+e)-\hat gR$ gives $\limsup R\le R_{\max}$; and $N'\ge1-(1+d)N$ (as $I\le N$) and
+$N'\ge1-N-d(I_{\max}+e)$ give $\liminf N\ge N_{\min}$. Every limit superior is strictly smaller than the primed bound and
+every limit inferior is strictly larger, so the solution is in $\mathcal K$ for large $t$.
+
+For $\varrho=Z/I$ and $\xi=I/Z$ we have the exact identities
+\[
+\varrho'=m\hat bX+(\hat a-m)\varrho-BS\varrho^2,\qquad \xi'=BS+(m-\hat a)\xi-m\hat bX\xi^2 .
+\]
+For large $t$, $S$ lies between $S_{\min}/2$ and $2$, and $X=1-Z+\tau$ lies between $(1-Z_{\max})/2$ and $2$. The second
+comparison fact bounds $\varrho$ and $\xi$ from above.
+\end{proof}
+
+\subsection{What the computer proves}\label{sec:certificate}
+The program \texttt{certify\_all\_speeds.py} proves the following for each vector $p$ of Table~\ref{tab:hosts}:
+\begin{itemize}
+\item[(C1)] $D<0$ at every point of $\mathcal K$ with $I,Z>0$ except $E^*$, and the Hessian of $D$ at $E^*$ is negative
+definite;
+\item[(C2)] the Hessian of $V-\frac{v_M}m[\dots]$ with respect to $(S,I,R)$ is positive definite at $E^*$;
+\item[(C3)] $v_I,v_S,v_M>0$ and $v_N\ge0$.
+\end{itemize}
+(C2) is Sylvester's criterion in exact rational arithmetic, and (C3) is read off. For (C1) consider
+\[
+P_1(S,I,R,\varrho)=S\varrho XN\,D\big|_{Z=\varrho I}\quad(0\le\varrho\le\kappa),\qquad
+P_2(S,Z,R,\xi)=S\xi XN\,D\big|_{I=\xi Z}\quad(0\le\xi\le1/\kappa),
+\]
+with a rational number $\kappa\ne Z^*/I^*$. Both are polynomials with rational coefficients. They are computed exactly,
+from $D$, with a small class for polynomials over $\mathbb Q$. Where $I,Z>0$, they have the sign of $D$. The program proves
+that $P_1$ and $P_2$ are negative on the \emph{closed} sets $\mathcal A_1$ and $\mathcal A_2$ which the conditions of
+$\mathcal K$ define in these coordinates, including the faces $\varrho=0$, $\xi=0$, $I=0$ and $Z=0$, except at $E^*$.
+
+\emph{Near $E^*$.} Let $P$ be the one of $P_1,P_2$ whose domain contains $E^*$, let $x^*$ be $E^*$ in its coordinates, and
+let $x=x^*+Tz$ with an invertible rational matrix $T$. The program checks exactly that $P(x^*)=0$ and $\nabla P(x^*)=0$. It expands the Hessian
+of $z\mapsto P(x^*+Tz)$ exactly and finds a rational $r>0$ such that, for $|z|_\infty\le r$, this matrix is strictly
+diagonally dominant with negative diagonal; each entry is bounded by its value at $0$ plus the sum of the absolute
+values of its other coefficients times the powers of $r$. Hence $P$ is strictly concave on the convex set
+$|T^{-1}(x-x^*)|_\infty\le r$, and $P<0$ there except at $x^*$.
+
+\emph{Elsewhere.} On a box, a polynomial is a convex combination of its Bernstein coefficients, so it is at most the
+largest one. The program computes the Bernstein coefficients on a few root boxes exactly and rounds them up. Then it
+halves boxes by de Casteljau's algorithm, which only forms averages $(x+y)/2$; every average is rounded up, so every
+stored number is an upper bound of the exact coefficient. A box is dropped only if its largest coefficient is negative,
+or if it lies outside $\mathcal K$, or if it lies inside the set treated near $E^*$. The last two tests use outward
+rounding. The proof for $p$ is complete when no box is left. Table~\ref{tab:hosts} lists the number of boxes; all
+fifteen proofs together take about half a minute.
+
+\subsection{Proof of Theorem~\ref{thm:cert}}\label{sec:certproof}
+Let $m>0$, take a solution as in Lemma~\ref{lem:region}, write $y=(S,I,R,Z)$, and let $t\ge T$. Let $\mathcal K_m$ be
+the set of points of $\mathcal K$ with $I,Z>0$ and $\varrho_-\le Z/I\le\varrho_+$.
+
+\emph{Boundedness of $V$.} $S,I,R$ do not depend on $X$, and $Z'=F_Z(y)+m\hat b\tau I$. Hence
+\[
+\frac{d}{dt}V(y(t))=D(y)+m\hat b\,\tau I\,\frac{\partial V}{\partial Z}(y)
+=D(y)+v_M\hat b\,\tau\Bigl(\frac{X^*I}{1-Z}-\frac{Z^*I}{Z}\Bigr).
+\]
+On $\mathcal K_m$ we have $1-Z\ge1-Z_{\max}'>0$ and $I/Z\le1/\varrho_-$, so the last term is at most $C|\tau|$. By (C1),
+$D\le0$, and $\int_T^\infty|\tau|\,dt<\infty$. So $V(y(t))\le\bar V$ for some constant $\bar V$.
+
+\emph{Persistence.} The quadratic part of $V$ is bounded below on $\mathcal K$, say by $-Q$, and by (C3) the other terms
+are nonnegative. So $v_I\,\ell(I/I^*)\le\bar V+Q$, and there is $\eta>0$ with $I(t)\ge\eta$ for $t\ge T$. Thus $y(t)$ stays
+in the compact set $\mathcal K_{m,\eta}=\mathcal K_m\cap\{I\ge\eta\}$.
+
+\emph{Attraction.} On $\mathcal K_{m,\eta}$ the function $-D$ is continuous, and by (C1) it is positive except at $E^*$. $V$ is bounded on
+$\mathcal K_{m,\eta}$, so integrating the identity above gives $\int_T^\infty(-D(y(t)))\,dt<\infty$. The derivative of
+$y$ is bounded, so $D(y(t))$ has a bounded derivative, and $D(y(t))\to0$ by the argument at the end of
+Section~\ref{sec:proof}. Every limit point of $y(t)$ lies in $\mathcal K_{m,\eta}$ and is a zero of $D$, so it is
+$E^*$. Hence $y(t)\to(S^*,I^*,R^*,Z^*)$ and $X=1-Z+\tau\to X^*$.
+
+\emph{Stability.} Let $J$ be the Jacobian of $F=(F_S,F_I,F_R,F_Z)$ and $\mathcal H$ the Hessian of $V$ at $E^*$. Since
+$F$ and $\nabla V$ vanish at $E^*$, the Hessian of $D$ there is $\mathcal HJ+J^{\mathsf T}\mathcal H$, which is negative
+definite by (C1). The matrix $\mathcal H$ is block diagonal, with the matrix of (C2) and the positive number
+$\frac{v_M}m(\frac1{X^*}+\frac1{Z^*})$ as blocks, so it is positive definite. Hence $J$ is Hurwitz
+\cite[Ch.~4]{Khalil}. In the coordinates $(y,\tau)$ the Jacobian of \eqref{eq:scaled} at $E^*$ is block triangular with
+diagonal blocks $J$ and $-m$, so it is Hurwitz too, and $E^*$ is locally asymptotically stable \cite[Ch.~4]{Khalil}. With attraction,
+this proves Theorem~\ref{thm:cert}. \qed
+
+\subsection{Proof of Corollary~\ref{cor:open}}
+Keep the coefficients $c_{kl},v_I,v_S,v_N,v_M$ and the number $\kappa$ of $p_0$. For $p$ near $p_0$ we have $\Rq>1$, and
+$E^*$, the coefficients of $P_1$ and $P_2$, and the bounds that define $\mathcal A_1$ and $\mathcal A_2$ depend
+continuously on $p$. (C3) does not depend on $p$, and (C2) holds near $p_0$ by continuity. Suppose that there were
+$p_n\to p_0$ and, for a fixed $i\in\{1,2\}$, points $x_n\in\mathcal A_i(p_n)$ different from $E^*(p_n)$ with
+$P_i(x_n;p_n)\ge0$. The $x_n$ are bounded, so we may assume $x_n\to x$. Then $x\in\mathcal A_i(p_0)$ and
+$P_i(x;p_0)\ge0$, so $x$ is $E^*(p_0)$ and $P_i$ is the polynomial $P$ of Section~\ref{sec:certificate}. But $P$ and its
+gradient vanish at $E^*(p_n)$, and its Hessian at $E^*(p_0)$ is negative definite. By Taylor's formula there are
+$k,r>0$ with $P(y;p_n)\le-k|y-E^*(p_n)|^2$ for $|y-E^*(p_n)|\le r$ and all large $n$. This contradicts $P(x_n;p_n)\ge0$.
+So (C1) holds for all $p$ near $p_0$, and the proof of Theorem~\ref{thm:cert} applies. \qed
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+ & $d$ & $\rho_1$ & $\rho_2$ & $B$ & $\hat b$ & $\Rq$ & $X^*/Z^*$ & \eqref{eq:star} & boxes \\
+\midrule
+malaria, $10^{-5}$ & 0.219 & 730 & 60 & 32850 & 4.2 & 188.7 & 3.16 & 383 & 3600 \\
+malaria, $10^{-4}$ & 2.19 & 730 & 60 & 32850 & 4.2 & 188.2 & 3.63 & 409 & 1890 \\
+malaria, $10^{-3}$ & 21.9 & 730 & 60 & 32850 & 4.2 & 183.3 & 8.35 & 596 & 1340 \\
+random 1 & 0.51046348 & 1561.0849 & 75.079725 & 2296.8636 & 1.3604556 & 2 & 33.4 & 4.82 & 11320 \\
+random 2 & 29.8594 & 116.648 & 12.1015 & 988.262 & 3.5451773 & 23.75 & 11.8 & 76.4 & 1288 \\
+random 3 & 12.338508 & 2747.838 & 335.06366 & 4701.8269 & 4.7605729 & 8.106 & 5.3 & 18.5 & 1032 \\
+P1 & 1366.9302 & 5951.6424 & 36513.688 & 4206.6509 & 13700.072 & 7874 & 0.1 & $4.0\cdot10^{6}$ & 7450 \\
+P1 & 1366.9302 & 5951.6424 & 36513.688 & 7648.4562 & 1370.0072 & 1432 & 1 & $2.7\cdot10^{5}$ & 5714 \\
+P1 & 1366.9302 & 5951.6424 & 36513.688 & 42066.509 & 137.00072 & 787.4 & 10 & $6.1\cdot10^{4}$ & 7554 \\
+P2 & 734.69388 & 6067.0272 & 8095.2381 & 72650.419 & 7365.4624 & 78700 & 0.1 & $3.4\cdot10^{7}$ & 2370 \\
+P2 & 734.69388 & 6067.0272 & 8095.2381 & 132091.67 & 736.54624 & 14300 & 1 & $2.0\cdot10^{6}$ & 1148 \\
+P2 & 734.69388 & 6067.0272 & 8095.2381 & 726504.19 & 73.654624 & 7866 & 10 & $3.6\cdot10^{5}$ & 2419 \\
+P3 & 117.5 & 1131.5 & 53500 & 132.21154 & 1289.2115 & 136.4 & 0.1 & 3312 & 3923 \\
+P3 & 117.5 & 1131.5 & 53500 & 240.38462 & 128.92115 & 24.79 & 1 & 248 & 3870 \\
+P3 & 117.5 & 1131.5 & 53500 & 1322.1154 & 12.892115 & 13.64 & 10 & 84.6 & 6256 \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\caption{The vectors $p$ of Theorem~\ref{thm:cert}. The entries of $p$ are exact decimal numbers; $\Rq$ and $X^*/Z^*$ are
+rounded. The column \eqref{eq:star} gives the smallest $\mv/a$ for which Theorem~\ref{thm:main} applies to the same $p$;
+Theorem~\ref{thm:cert} has no condition on $\mv$. ``Malaria'' is the set described in the text, with $\delta$ per day.
+``Random'' are three malaria-like sets from a random scan. ``P1'', ``P2'', ``P3'' are built from the three ``failing
+points'' of PR~402, which fix the host quantities, each with three values of $X^*/Z^*$.}\label{tab:hosts}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{llll}
+\toprule
+$c_{11}$ & \texttt{0.10977908527188313} & $c_{33}$ & \texttt{-1.9481133189179594e-05} \\
+$c_{12}$ & \texttt{-0.0078868830364644156} & $v_I$ & \texttt{4.9417474150358426e-05} \\
+$c_{13}$ & \texttt{-3.4632897534011519e-05} & $v_S$ & \texttt{3.7817075786373522e-05} \\
+$c_{22}$ & \texttt{0.0054433965530203505} & $v_N$ & \texttt{0.005643401903875969} \\
+$c_{23}$ & \texttt{-0.00011426593460893155} & $v_M$ & \texttt{1} \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\caption{Coefficients of \eqref{eq:Vall} for the malaria vector with $\delta=10^{-3}$ per day. Each printed number
+identifies one binary floating-point number, which is the exact coefficient. ($c_{33}<0$ is allowed: (C2) concerns the
+whole host part of $V$.)}\label{tab:coef}
+\end{table}
+
+\subsection{How the functions were found, checks and limits}
+\emph{Search.} How the coefficients were found plays no role in the proof. A linear program fitted them to sampled states
+(\texttt{find\_coefficients.py}); when the certifier failed, states from the remaining boxes were added and the program was
+solved again. An earlier search used the term $\ell(Z/Z^*)$ and products with $Z-Z^*$ instead of the pair in
+\eqref{eq:Vall}. It gave certificates at seven parameter points, each for a single value of $\mv$, and failed at five
+other points. Up to rounding of the parameters, Theorem~\ref{thm:cert} covers all twelve points. In that earlier search, one function passed a
+linear program on samples and a local adversarial search, but a rigorous check then found a state of the region where its
+derivative is positive. Sampling alone is not reliable here; PR~402 reports the same experience.
+
+\emph{Random vectors (computer-assisted).} The same search was run on random vectors from the first two families of
+Table~\ref{tab:cov}, 50 with comparable rates and 50 malaria-like, rounded to six significant digits. It found a certified function
+for all of them. Each certificate proves the conclusions of Theorem~\ref{thm:cert} and Corollary~\ref{cor:open} for its
+vector; the data are in \texttt{random\_comparable.json} and \texttt{random\_malaria.json}. (Condition~\eqref{eq:star} holds for $2.7\%$ and $11.3\%$
+of the sets of these families in Table~\ref{tab:cov}.) This says nothing about vectors that were not tried. In a much wider family,
+which includes $\delta=0$ and $\Rq$ close to $1$, the same search often failed; we do not know whether functions of this form exist there.
+
+\emph{Checks.} \texttt{check\_all\_speeds.py} is a separate program with its own formulas. For every vector and for
+$m\in\{10^{-3},1,30,10^3,10^6\}$ it differentiates $V$ numerically along \eqref{eq:scaled} with $X=1-Z$ at random states of
+$\mathcal K$, and it solves the five-dimensional system \eqref{eq:scaled} from extreme initial values. All
+derivatives were negative and all solutions approached $E^*$. It also changes coefficients on purpose, so that the
+derivative becomes positive somewhere; the certifier refused all these functions. These are tests, not part of the proof.
+
+\emph{Limits.} The result covers explicit vectors, with neighbourhoods of unknown size. The
+coefficients were found for each vector separately, and we have no formula for them. Global stability for all parameters
+remains open. The program has not been checked by a specialist.
+
+\subsection{Relation to PR 402 and to the draft of M. Tarek}\label{sec:relation}
+Certificates at given parameters were introduced for this problem in PR~402, and they are also part of the draft
+\cite{Tarek}. The function \eqref{eq:Vall} is close to the one used there: the logarithmic terms of $S,I,X,Z$ and
+the quadratic terms in $N$ and $R$ appear in both. Here the weights of $\ell(S/S^*)$, $\ell(I/I^*)$ and of the mosquito
+pair are independent, the quadratic form also contains $I$, and the term $\ell(N/N^*)$ is added; the shifted logarithmic
+term in $R$ of \cite{Tarek} is not used. The certifier is new. We compare the results as follows.
+\begin{itemize}
+\item \emph{Malaria, $\delta=10^{-5}$ and $10^{-4}$ per day.} PR~402 certified these sets by its one-variable condition. That condition
+does not contain the mosquito parameters, so it already gives every mosquito speed. Our certificates are independent
+confirmations.
+\item \emph{Malaria, $\delta=10^{-3}$ per day.} PR~402 and \cite{Tarek} state global stability for this set, by a
+four-dimensional certificate. In the public code of \cite{Tarek} this certificate is computed for $X^*=Z^*$, while the
+stated malaria set has $X^*/Z^*\approx8.35$. In our numerical tests their function also works at the stated value. If we
+read the code correctly, Table~\ref{tab:hosts} gives the first rigorous certificate at the stated mosquito
+values.
+\item \emph{P1.} The vector with $X^*/Z^*=1$ is, up to rounding, the point of Theorem~7 of PR~402; our certificate is an
+independent confirmation. The other two vectors are new, as far as we know.
+\item \emph{P2 and P3.} PR~402 reports no certificate at P2 and one on a truncated region at P3. Our six
+certificates are new, as far as we know.
+\item \emph{Random 1--3.} These sets were not considered in PR~402. A floating-point evaluation with our own code suggests
+that its one-variable condition holds there.
+\end{itemize}
 
 \begin{thebibliography}{99}
 
@@ -598,7 +900,7 @@ Infectious Disease Modelling \textbf{4} (2019), 115--123. doi:10.1016/j.idm.2019
 \bibitem{DRPD}
 S.~Djaoue, Q.~Richard, A.~Perasso and I.~Damakoa,
 \emph{Global stability in an age-structured SIRS malaria transmission model},
-preprint, arXiv:2603.15201 (2026).
+Nonlinear Anal.\ Real World Appl.\ \textbf{94} (2027), 104716. doi:10.1016/j.nonrwa.2026.104716. arXiv:2603.15201.
 
 \bibitem{GH}
 lefttosolve-bio/left-to-solve-biology, GitHub repository, pull requests 38, 79, 214, 217, 220, 251, 381, 399, 402, 553 and 697,
@@ -632,6 +934,11 @@ Math.\ Biosci.\ Eng.\ \textbf{16} (2019), no.~5, 4314--4338. doi:10.3934/mbe.201
 M.~O.~Souza,
 \emph{Multiscale analysis for a vector-borne epidemic model},
 J.\ Math.\ Biol.\ \textbf{68} (2014), no.~5, 1269--1293. doi:10.1007/s00285-013-0666-6. arXiv:1108.1999.
+
+\bibitem{Tarek}
+{\raggedright M.~Tarek, \emph{Global stability in a Ross--Macdonald malaria model with waning immunity: analytic theorems, Lyapunov
+reductions and validated computer-assisted certificates}, draft, December 2026, with code; branch \texttt{rm-paper} of
+\url{https://github.com/MTarekM/left-to-solve-biology/tree/rm-paper} (accessed December 16, 2026).\par}
 
 \end{thebibliography}
 

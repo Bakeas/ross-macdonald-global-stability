@@ -1,0 +1,16 @@
+malaria delta=1e-5     (C1) True  (C2) True  (C3) True  boxes 3600  r 9.78e-05  => PROVED
+malaria delta=1e-4     (C1) True  (C2) True  (C3) True  boxes 1890  r 0.000391  => PROVED
+malaria delta=1e-3     (C1) True  (C2) True  (C3) True  boxes 1340  r 0.00044  => PROVED
+random 1               (C1) True  (C2) True  (C3) True  boxes 11320  r 0.00139  => PROVED
+random 2               (C1) True  (C2) True  (C3) True  boxes 1288  r 0.000977  => PROVED
+random 3               (C1) True  (C2) True  (C3) True  boxes 1032  r 0.00439  => PROVED
+P1 X*/Z*=0.1           (C1) True  (C2) True  (C3) True  boxes 7450  r 1.91e-06  => PROVED
+P1 X*/Z*=1             (C1) True  (C2) True  (C3) True  boxes 5714  r 2.41e-06  => PROVED
+P1 X*/Z*=10            (C1) True  (C2) True  (C3) True  boxes 7554  r 1.91e-06  => PROVED
+P2 X*/Z*=0.1           (C1) True  (C2) True  (C3) True  boxes 2370  r 1.21e-06  => PROVED
+P2 X*/Z*=1             (C1) True  (C2) True  (C3) True  boxes 1148  r 1.21e-06  => PROVED
+P2 X*/Z*=10            (C1) True  (C2) True  (C3) True  boxes 2419  r 9.54e-07  => PROVED
+P3 X*/Z*=0.1           (C1) True  (C2) True  (C3) True  boxes 3923  r 0.000391  => PROVED
+P3 X*/Z*=1             (C1) True  (C2) True  (C3) True  boxes 3870  r 0.000391  => PROVED
+P3 X*/Z*=10            (C1) True  (C2) True  (C3) True  boxes 6256  r 0.000196  => PROVED
+proved: 15 of 15
