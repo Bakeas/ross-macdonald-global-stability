@@ -3,6 +3,7 @@ message: "If you use this work, please cite it as below."
 type: software
 title: "Global stability of the endemic equilibrium of a Ross-Macdonald model with waning immunity and disease-induced death when mosquitoes are fast: note, code and Lean file"
 version: 1.0.0
+doi: 10.5281/zenodo.25263941
 date-released: 2026-12-16
 license: MIT
 repository-code: "https://github.com/Bakeas/ross-macdonald-global-stability"
