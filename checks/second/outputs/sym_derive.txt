@@ -1,0 +1,27 @@
+equilibrium residuals zero: [True, True, True, True, True]
+--- (0.1) ---
+Gamma = zeta Sig/(1+rho2): True
+eta/U = Gamma/Sig: True
+U/Gamma = d rho2/Sig: True
+eta/Gamma^2 = d rho2/Sig^2: True
+eta/gamma = U/(d+rho1): True
+1-theta = (d*rho2 + d + rho1 + rho2 + 1)/((rho2 + 1)*(d + rho1 + 1))
+--- (0.2) ---
+u' = -u - U Y: True
+Y' = (1+rho2)(i - r): True
+zeta (i - r) = e - Gamma Y: True
+--- (0.3) ---
+i as function of (s,u,Y): zeta*i = 1+u+zeta-gamma Y - s: True
+u at S=I=R=0 equals -(1+Gamma): True
+coefficients of u in (S,I,R) are positive: [-(rho2 + 1)/(Is*d*rho2 + Is*d + Is*rho1 + Is*rho2 + Is - rho2 - 1), -(rho2 + 1)/(Is*d*rho2 + Is*d + Is*rho1 + Is*rho2 + Is - rho2 - 1), -(d + rho1)*(rho2 + 1)/(rho1*(Is*d*rho2 + Is*d + Is*rho1 + Is*rho2 + Is - rho2 - 1))]
+--- (2.1): derivative of V with generic A(u), B(u,Y) ---
+log part, 4-dim: dV = -ah[...] + theta ah Y(1-1/s): True
+tau-remainder = ah i (X*/(1-Z) - Z*/Z) (exact, linear in tau): True
+host part: d/dt = theta ah [-(alpha + eta B_u)(Y+u/U) + b(e - Gamma Y)]: True
+--- (2.2) ---
+C(s) = (1-sqrt s)^2 (1+2 sqrt s)/s: True
+--- natural-coordinate field used by the numerical attack (attack_lib.py) ---
+s' : True
+i' : True
+r' : True
+v' (X = 1 - Z): True

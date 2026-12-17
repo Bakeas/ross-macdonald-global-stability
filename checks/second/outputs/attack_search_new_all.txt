@@ -1,0 +1,17 @@
+states evaluated: 153256015  undecided in float: 725118  re-checked in mpmath: 6110
+variant=new sets=4731 states/set~40000 time=374s
+sets with a float violation (D > 1e-12 sum|terms|): 0
+sets with an mpmath-confirmed violation (D >= 0 away from E*): 0
+worst 12 sets (largest D/sum|terms| in mpmath at the best state):
+  d=0.01 r1=1e+08 r2=1e-05 Rt=1e+08 X*=1 theta=1e-05 Gam=1e+08 U=1e-07  ratio_mp=-2.858e-19 D_mp=-1.727e+12 state(s,i,r,v)=(15616600.0, 84382600.0, 0.0, 20008.5)
+  d=1e-05 r1=1e+08 r2=1 Rt=1e+08 X*=1 theta=0.5 Gam=1e+08 U=1e-05  ratio_mp=-3.891e-19 D_mp=-4.248e+12 state(s,i,r,v)=(91664600.0, 2434440.0, 0.0346648, 107.068)
+  d=0.01 r1=1e+08 r2=1e-08 Rt=1e+08 X*=1 theta=1e-08 Gam=1e+08 U=1e-10  ratio_mp=-1.013e-18 D_mp=-4.812e+12 state(s,i,r,v)=(7980340.0, 42125600.0, 0.498941, 14457.3)
+  d=1e-08 r1=100 r2=1e+05 Rt=1e+08 X*=1 theta=0.99 Gam=1e+08 U=0.999  ratio_mp=-1.055e-17 D_mp=-9.172e+16 state(s,i,r,v)=(8205310.0, 0.664761, 3.26329, 19521300.0)
+  d=4.7e-08 r1=9.12e+07 r2=0.0781 Rt=8.36389e+06 X*=0.9999 theta=0.0725 Gam=8.36e+06 U=3.37e-10  ratio_mp=-3.304e-17 D_mp=-2.952e+11 state(s,i,r,v)=(2444070.0, 1541160.0, 0.689571, 988.896)
+  d=0.01 r1=1e+08 r2=0.01 Rt=1e+08 X*=1 theta=0.0099 Gam=1e+08 U=0.0001  ratio_mp=-3.386e-17 D_mp=-9.874e+21 state(s,i,r,v)=(164784000.0, 421.449, 0.0, 88497200.0)
+  d=1e-08 r1=1e+08 r2=1e-08 Rt=1e+08 X*=1 theta=1e-08 Gam=1e+08 U=1e-16  ratio_mp=-1.75e-16 D_mp=-1.835e+23 state(s,i,r,v)=(2922920.0, 97039800.0, 0.0004261, 51779.0)
+  d=1e-08 r1=1e+05 r2=1e-08 Rt=1e+08 X*=1 theta=1e-08 Gam=1e+08 U=1e-13  ratio_mp=-2.077e-16 D_mp=-1.638e+11 state(s,i,r,v)=(90718800.0, 9281.31, 8.37557e-10, 1.08065)
+  d=1e-05 r1=1e+05 r2=100 Rt=1e+08 X*=1 theta=0.99 Gam=1e+08 U=0.999  ratio_mp=-2.341e-16 D_mp=-2.831e+18 state(s,i,r,v)=(7284740.0, 21.45, 1.0, 83079400.0)
+  d=100 r1=1e+05 r2=1e-05 Rt=1e+08 X*=1 theta=9.99e-06 Gam=1e+08 U=0.999  ratio_mp=-5.434e-16 D_mp=-1.769e+15 state(s,i,r,v)=(20025500.0, 55282.8, 0.0, 30635500.0)
+  d=1e-08 r1=1e+08 r2=1e-05 Rt=1000 X*=1 theta=1e-05 Gam=999 U=9.99e-19  ratio_mp=-5.626e-16 D_mp=-5.376e+16 state(s,i,r,v)=(348.053, 65259500.0, 0.0, 85664000.0)
+  d=1 r1=1e+08 r2=100 Rt=1e+08 X*=1 theta=0.99 Gam=1e+08 U=100  ratio_mp=-6.898e-16 D_mp=-3.672e+13 state(s,i,r,v)=(55967.7, 989626.0, 0.0, 10603.8)

@@ -1,3 +1,4 @@
 sympy>=1.14
 numpy
 scipy
+mpmath

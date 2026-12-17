@@ -1,0 +1,7 @@
+1. derivative of V against finite differences of its definition, 300 states (I 50, II 26, III 65, IVa 59, IVb 100): largest relative difference 1.4e-09
+2. search, 3000 parameter sets, 12455418 states: D > 0 at 0 states; largest D/scale -1.6e-06
+3. control, Gamma/L replaced by 2 Gamma/L in N: D > 0 found for 46 of 1000 parameter sets
+3. control, T(u) replaced by T(u)/2: D > 0 found for 89 of 1000 parameter sets
+4. D at m = 1e-3 and m = 1e5: largest relative difference 5.0e-16
+5. simulations, 96 runs (also with d = 0, rho1 = 0, rho2 = 0): largest distance to E* at the end 3.6e-08
+all tests passed: True

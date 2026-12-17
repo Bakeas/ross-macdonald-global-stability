@@ -1,0 +1,13 @@
+states evaluated: 266221  undecided in float: 32  re-checked in mpmath: 14
+variant=new sets=8 states/set~40000 time=5s
+sets with a float violation (D > 1e-12 sum|terms|): 0
+sets with an mpmath-confirmed violation (D >= 0 away from E*): 0
+worst 12 sets (largest D/sum|terms| in mpmath at the best state):
+  d=1e+05 r1=1e+05 r2=2e+05 Rt=1000 X*=1 theta=0.5 Gam=0.02 U=999  ratio_mp=-2.033e-11 D_mp=-5.906e+12 state(s,i,r,v)=(345973000.0, 12057100000.0, 1.64126e-08, 980204000.0)
+  d=1e+06 r1=1e+06 r2=2e+06 Rt=1000 X*=1 theta=0.5 Gam=0.002 U=999  ratio_mp=-4.102e-11 D_mp=-1.266e+12 state(s,i,r,v)=(487975000.0, 170661000000.0, 0.712535, 7729540.0)
+  d=1e+05 r1=1e+05 r2=2e+05 Rt=1000 X*=1 theta=0.5 Gam=0.02 U=999  ratio_mp=-9.783e-11 D_mp=-2.073e+11 state(s,i,r,v)=(480391000.0, 19363800000.0, 1.0, 5149590.0)
+  d=1e+06 r1=1e+06 r2=2e+06 Rt=1000 X*=1 theta=0.5 Gam=0.002 U=999  ratio_mp=-9.798e-11 D_mp=-1.405e+12 state(s,i,r,v)=(387193000.0, 99391600000.0, 0.00757188, 4528950.0)
+  d=1e+05 r1=1e+05 r2=2e+05 Rt=1000 X*=0.9999 theta=0.5 Gam=0.02 U=999  ratio_mp=-2.503e-08 D_mp=-6.379e+26 state(s,i,r,v)=(2.97597e+24, 5.49121e+16, 0.0, 10000.0)
+  d=1e+06 r1=1e+06 r2=2e+06 Rt=1000 X*=0.9999 theta=0.5 Gam=0.002 U=999  ratio_mp=-3.545e-08 D_mp=-1.048e+12 state(s,i,r,v)=(419423000.0, 176007000.0, 66.7046, 8614.59)
+  d=1e+05 r1=1e+05 r2=2e+05 Rt=1000 X*=0.5 theta=0.5 Gam=0.02 U=999  ratio_mp=-0.0001339 D_mp=-2.091e+11 state(s,i,r,v)=(912409000.0, 60352.3, 92243.6, 1.99862)
+  d=1e+06 r1=1e+06 r2=2e+06 Rt=1000 X*=0.5 theta=0.5 Gam=0.002 U=999  ratio_mp=-0.0001378 D_mp=-8.819e+11 state(s,i,r,v)=(391766000.0, 39544.0, 4.10212e-06, 1.99787)

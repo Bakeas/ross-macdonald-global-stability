@@ -1,0 +1,5 @@
+OK   (a) rho1 = 0: log part
+OK   (a) rho1 = 0: R' = -(1+rho2) R
+OK   (c) rho2 = 0: log part (no R)
+OK   (b) d = 0: u' = -u
+OK   (b) d = 0: derivative identity with F0

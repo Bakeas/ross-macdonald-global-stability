@@ -1,0 +1,85 @@
+True  R = beta beta_h L_h L_v/(mu mu_v^2 a)
+True  Lemma 3.1, equation 1 at E*
+True  Lemma 3.1, equation 2 at E*
+True  Lemma 3.1, equation 3 at E*
+True  Lemma 3.1, equation 4 at E*
+True  Lemma 3.1, equation 5 at E*
+True  scaled system, S
+True  scaled system, I
+True  scaled system, R
+True  scaled system, X
+True  scaled system, Z
+True  R = B b/a
+True  equilibrium of the scaled system, S
+True  equilibrium of the scaled system, I
+True  equilibrium of the scaled system, R
+True  equilibrium of the scaled system, Z
+True  u = (P - P*)/S*
+True  (5) Gamma
+True  (5) eta/U
+True  (5) U/Gamma
+True  (5) eta/Gamma^2
+True  (5) eta/gamma
+True  (7) s'
+True  (7) i'
+True  (7) Y'
+True  v' = m (x i - v)
+True  Lemma 4.1(1): u' = -u - U Y
+True  Lemma 4.1(1): zeta (i - 1 - Y) = e - Gamma Y
+True  Lemma 4.1(2): zeta i = 1 + u + zeta - gamma Y - s
+True  Lemma 4.1(2): u = -(1 + Gamma) at S = I = R = 0
+True  (14) derivative of V
+True  dV/dZ, and the term with tau in (26)
+True     m b tau I dV/dZ = a tau i (X*/(1-Z) - Z*/Z)
+True  Phi for u >= 0: L^2 (u/L - ln(1+u/L))
+True  Phi for u <= 0
+True  (12) I, Psi_u
+True  (12) I, Psi_Y (2 - r^2 = 1 - u/k^2)
+True  (12) II, Psi_u
+True  (12) II, Psi_Y
+True  (12) III, Psi_u
+True  (12) III, Psi_Y
+True  II = III at Y = T
+True  (12) IVb, integrand
+True  (12) IVa, integrand
+True  N agrees at u = 0
+True  piece I, first formula of (15)
+True  piece I, second formula of (15)
+True  piece I, last line
+True  piece II, eta T^2/(1+u) = epsilon (1+u)
+True  piece II, 2(1+u)Sigma/(Sigma-1) = 2(1+u)(1+1/(Sigma-1))
+True  piece III, bracket
+True  piece III, eta T
+True  C(s)
+True  (19)
+True  (20)
+True  G1 at sigma = k r: coefficient of r^2
+True  G1 at sigma = k r: value at r = 0
+True  G1 at sigma = k r: value at r = 1
+True  G1 at sigma = 0
+True     its discriminant
+True     6 L k^2 - (3g^2-g+2)^2
+True     vertex - 1
+True     value at r = 1
+True  f(sigma) = h/sigma at r = sigma/k
+True  f(k)
+True  G2 at sigma = tau
+True  G2 at sigma = 0
+True     value at w = 1
+True     vertex: w - 1 has the sign of 4g^2 - 3g - 1 = (g-1)(4g+1)
+True     discriminant
+True  H at w = 1
+True  H at w = 1 + (sigma^2 - k^2)/L
+True  (21)
+True  (22)
+True  6 sigma^2 - phi = (1 - sigma)(1 + 2 sigma)
+True  c
+True  last bracket
+True  Lemma 7.2, (Z/I)'
+True  Lemma 7.2, (I/Z)'
+True  (28)
+True  (29)
+True  u' = -u for d = 0
+True  (30)
+True  F_0 for Y >= 0
+all checks passed: True

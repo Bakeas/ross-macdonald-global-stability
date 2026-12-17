@@ -4,7 +4,7 @@
 \usepackage{booktabs}
 \usepackage[hidelinks]{hyperref}
 
-\hypersetup{pdfauthor={Vasileios Bakeas},pdftitle={Global stability of the endemic equilibrium of a Ross-Macdonald model with waning immunity and disease-induced death: fast mosquitoes and malaria-like parameters}}
+\hypersetup{pdfauthor={Vasileios Bakeas},pdftitle={Global stability of the endemic equilibrium of a Ross-Macdonald model with waning immunity and disease-induced death}}
 \emergencystretch=2.5em
 
 \newtheorem{theorem}{Theorem}[section]
@@ -21,37 +21,32 @@
 \newcommand{\bh}{\beta_h}
 \newcommand{\mv}{\mu_v}
 \newcommand{\Om}{\Omega}
+\newcommand{\ah}{\hat a}
 
 \title[Ross--Macdonald model with waning immunity]{Global stability of the endemic equilibrium of a
-Ross--Macdonald model with waning immunity and disease-induced death: fast mosquitoes and malaria-like parameters}
+Ross--Macdonald model with waning immunity and disease-induced death}
 
 \author{Vasileios Bakeas}
 \address{Department of Mechanical Engineering, University of Thessaly, Volos, Greece}
 \email{bakeasb@gmail.com}
 \urladdr{https://orcid.org/0009-0002-9714-9372}
-\thanks{This note has not been refereed. Version 1.0.0 (\href{https://doi.org/10.5281/zenodo.25263941}{doi:10.5281/zenodo.25263941}) contains Theorem~\ref{thm:main}. Version 1.1.0 (\href{https://doi.org/10.5281/zenodo.25286997}{doi:10.5281/zenodo.25286997}) added Appendix~\ref{app:cert}. Version 2.0.0 adds Appendix~\ref{app:region} and changes the title; the earlier theorems and their proofs are unchanged, apart from small clarifications in Appendix~\ref{app:cert}}
+\thanks{This note has not been refereed. Earlier versions contain partial results and other proofs; they are described in Section~\ref{sec:earlier}: version 1.0.0 (\href{https://doi.org/10.5281/zenodo.25263941}{doi:10.5281/zenodo.25263941}), version 1.1.0 (\href{https://doi.org/10.5281/zenodo.25286997}{doi:10.5281/zenodo.25286997}) and version 2.0.0 (\href{https://doi.org/10.5281/zenodo.25312296}{doi:10.5281/zenodo.25312296})}
 
-\date{December 17, 2026. Version 2.0.0}
+\date{December 17, 2026. Version 3.0.0}
 
 \subjclass[2020]{34D23, 92D30}
-\keywords{Ross--Macdonald model, malaria, waning immunity, global stability, Lyapunov function, quasi-steady state, interval arithmetic, computer-assisted proof}
+\keywords{Ross--Macdonald model, malaria, waning immunity, disease-induced death, global stability, Lyapunov function, Lean}
 
 \begin{document}
 
 \begin{abstract}
 We study the Ross--Macdonald host--vector model with SIRS dynamics in the hosts, SI dynamics in the mosquitoes, loss
 of immunity and disease-induced host death. Global stability of its endemic equilibrium was left open by Djaoue,
-Richard, Perasso and Damakoa. We prove three partial results.
-(1)~The endemic equilibrium is globally asymptotically stable whenever $\mathcal R_0^2>1$ and
-$\mu_v/a\ge 1+\mathcal R_0^2\,(2/27+\Lambda)$, where $\mu_v$ is the mosquito death rate, $a$ is the rate at which
-hosts leave the infectious class, and $\Lambda$ is explicit. This covers all sufficiently fast mosquitoes. The proof is on paper, and the disease-induced death
-rate and the rate of loss of immunity may be zero.
-(2)~New in this version: the endemic equilibrium is globally asymptotically stable for \emph{all} mosquito parameters with $1<\mathcal R_0^2\le100$, if the host parameters
-satisfy four explicit inequalities. These hold, for example, when the host life expectancy is $50$--$80$ years, recovery takes $14$--$200$ days, immunity lasts from $90$ days to $10$ years,
-and the disease-induced death rate is $10^{-5}$--$10^{-3}$ per day. The Lyapunov function is given by one formula, and its derivative does not contain the mosquito death rate. The proof is computer-assisted: one inequality
-is proved by interval arithmetic.
-(3)~Computer-assisted certificates cover fifteen explicit parameter vectors, thirteen of them outside the region of~(2), again for every mosquito death rate.
-The general case remains open.
+Richard, Perasso and Damakoa. We prove that the endemic equilibrium is globally asymptotically stable for all parameters with
+$\mathcal R_0>1$. There is no restriction on the mosquito death rate, on the size of $\mathcal R_0$ or on the host rates; the rates of disease-induced death, recovery and loss of immunity may also be
+zero. The proof uses an explicit Lyapunov function. Besides the classical logarithmic terms it contains a function of two
+variables, the number of hosts that are not immune and the number of immune hosts. The proof is on paper and does not depend on a computer. The inequality on which
+it rests, and the formula for the derivative of the Lyapunov function, have also been checked by the proof assistant Lean. Earlier versions of this note contained partial results.
 \end{abstract}
 
 \maketitle
@@ -76,45 +71,34 @@ the transmission coefficients from mosquitoes to hosts and from hosts to mosquit
 \cite{DRPD}. For it they prove uniqueness of the endemic equilibrium $E^*$ when the basic reproduction number exceeds
 one and local stability for $r_2=0$. Global stability of the endemic equilibrium is suggested there by numerical
 simulations, but not proved. The question
-is also posted as an open problem on the Left to Solve platform \cite{LTS}.
+is also posted as an open problem on the Left to Solve platform \cite{LTS}. We answer it.
 
-Our first result, Theorem~\ref{thm:main}, gives an explicit sufficient condition for global asymptotic stability of
-$E^*$ in the interior of the positive orthant:
+Let
 \[
-\frac{\mv}{a}\ \ge\ 1+\Rq\Bigl(\frac{2}{27}+\Lambda\Bigr),
+\Rq=\frac{\beta\,\bh\,\Lh\,\Lv}{\mu\,\mv^2\,(\mu+\delta+r_1)} .
 \]
-where $a=\mu+\delta+r_1$, $\Rq=\mathcal R_0^2$, and $\Lambda$ depends only on four dimensionless quantities
-(see \eqref{eq:Lambda}). The right-hand side involves the mosquito parameters only through dimensionless quantities that
-do not change when the mosquito time scale alone is varied (Corollary~\ref{cor:fast}). Hence, if the mosquito life
-span is shortened in this way, every sufficiently fast mosquito population is covered. Disease-induced death ($\delta\ge0$) and waning immunity
-($r_2\ge0$) are both allowed, and both may vanish.
+Then $\Rq=\mathcal R_0^2$, where $\mathcal R_0$ is the spectral radius of the next-generation matrix.
 
-This theorem covers fast mosquitoes only. The condition fails when the mosquito life span is
-comparable to, or longer than, the host infectious period (Remark~\ref{rem:simple}(i)), and it fails for most of the
-malaria-like parameter sets in our numerical scan (Section~\ref{sec:scope}).
+\begin{theorem}\label{thm:main}
+Let $\Lh,\Lv,\beta,\bh,\mu,\mv>0$ and $\delta,r_1,r_2\ge0$, and let $\Rq>1$. Then \eqref{eq:model} has exactly one equilibrium $E^*$ with
+$I>0$, and $E^*$ is globally asymptotically stable: it is Lyapunov stable, and every solution of \eqref{eq:model} with initial value in $[0,\infty)^5$ and
+$I(0)+Z(0)>0$ converges to $E^*$.
+\end{theorem}
 
-Our second result, Theorem~\ref{thm:region} in Appendix~\ref{app:region}, is new in version 2.0.0. It has no condition on the speed of the mosquitoes. Let $\delta,r_2>0$ and $\Rq>1$. Then $E^*$
-is globally asymptotically stable if
-\[
-\frac N{S^*}\le100,\quad r_2\le325\mu,\quad \frac{\delta r_2}{\mu(\mu+r_2)}\le29.3,\quad \frac{\delta+r_1}{\mu+r_2}\ge0.2796,\quad
-\frac{\delta r_2}{\mu(\mu+\delta+r_1+r_2)}\le21.37 .
-\]
-The first inequality holds whenever $\Rq\le100$. The other four contain only host parameters, and they hold on ranges that include malaria-like values
-(Corollary~\ref{cor:ranges}). The Lyapunov function is explicit, with no coefficients to be found by a search. One inequality in three state variables and three
-parameters is proved by a computer program with rounding control; the rest of the proof is on paper.
+In particular, \eqref{eq:model} has no periodic solution with $I+Z>0$ other than $E^*$: with constant parameters, loss of immunity alone cannot produce
+recurrent epidemics in this model. The theorem concerns the ordinary differential system \eqref{eq:model}. The age-structured model of \cite{DRPD}, of which
+\eqref{eq:model} is a special case, is not treated here.
 
-Our third result is Theorem~\ref{thm:cert} in Appendix~\ref{app:cert}, also computer-assisted and unchanged since version 1.1.0. For fifteen explicit
-vectors of the remaining parameters it proves global stability for every mosquito
-death rate $\mv>0$, with $M$ and $\bh/\mv$ fixed, and for all nearby vectors (Corollary~\ref{cor:open}). Thirteen of these vectors are not covered by Theorem~\ref{thm:region}.
+\emph{The difficulty and the idea.} If $r_2=0$, the classical function with logarithmic (Volterra) terms in $S,I,X,Z$ works. If $r_2>0$, its derivative contains the
+term $r_2(R-R^*)(1-S^*/S)$, which has no sign. The quantity $P=S+I+(1+\delta/r_1)R$ satisfies a linear equation in which
+$S$ and $I$ enter only through $P$. So one can add to the classical function any function $\Psi$ of $P$ and $R$, and its derivative contains no mosquito variable. We give an explicit $\Psi$ for which
+the total derivative is negative. In version 2.0.0 of this note, $\Psi$ was a sum of a function of $P$ and a function of $R$; we showed there that such a sum
+cannot work for all parameters with that method. The new point is that $\Psi$ does not split. After the mosquito variables have been removed by the inequality between arithmetic and geometric means, one inequality in three host variables remains
+(Proposition~\ref{prop:key}). We prove it by hand in five cases.
 
-\emph{All three results are partial.} Global stability of $E^*$ for all parameters remains open. Appendix~\ref{app:region} also shows that the second method cannot
-settle it in its present form (Proposition~\ref{prop:obst}).
-
-The proof of Theorem~\ref{thm:main} uses a single Lyapunov function. It is the Lyapunov function of Lahrouz, Omari and Kiouach \cite{LOK} for
-the SIRS model with saturated incidence, written in our variables, plus $\tfrac c2\varphi^2$. Here $\varphi$ measures
-how far the infected mosquitoes per infected host, $Z/I$, are from their quasi-steady value $bM/(1+bI)$. All cross
-terms are handled by exact identities. The inequalities used are elementary bounds valid on an absorbing region and
-Young's inequality.
+\emph{How it was checked.} The author is not a specialist, the work was done with AI tools (Section~\ref{sec:ai}), and no specialist has checked it yet. Therefore we formalised the
+core of the proof in Lean~4: Proposition~\ref{prop:key} in all five cases, and the formula for the derivative of the Lyapunov function. Section~\ref{sec:verif} says exactly what
+has and what has not been formalised.
 
 %======================================================================
 \section{Related work}\label{sec:related}
@@ -124,488 +108,549 @@ Young's inequality.
 equilibrium of an SIRS model with saturated incidence, $\beta SI/(1+aI)$ in their notation, waning immunity and
 disease-induced death.
 If the mosquitoes in \eqref{eq:model} are put at their quasi-steady state $Z=bMI/(1+bI)$ (notation of
-Section~\ref{sec:model}), the host equations become exactly their model, with incidence $KSI/(1+bI)$. The function
-$V_0$ in \eqref{eq:V0} below (with $A=K/\delta$) is their Lyapunov function, written in our notation; \emph{it is
-theirs, not ours}. Our
-contribution is to show that the term $\tfrac c2\varphi^2$ turns it into a Lyapunov function for the full
-five-dimensional host--vector system when mosquitoes are fast.
+Section~\ref{sec:model}), the host equations become exactly their model.
 
-\emph{Fast vectors.} Souza \cite{Souza} studies an SIR--SI model with constant (normalised) populations, without
+\emph{Host--vector models.} Souza \cite{Souza} studies an SIR--SI model with constant (normalised) populations, without
 waning immunity and without disease-induced death. He proves global stability of the equilibria of the full model
-with a Volterra-type function, and uses multiscale asymptotic analysis to derive and study reduced host-only models
-when the vector time scale is fast. Brauer \cite{Brauer} considers epidemic (no host demography) SIR--SI models and
-uses the quasi-steady state of the vectors to obtain final size relations. Rashkov, Venturino, Aguiar, Stollenwerk
-and Kooi \cite{RVASK} study SIR and SIS host models coupled with SI vectors. Using geometric singular perturbation
-theory, they derive the slow manifold as an asymptotic expansion; for the SIS host model the quasi-steady state yields
-a saturated incidence. Their global stability theorem (Theorem~2 there) concerns a planar subsystem in which the
-susceptible host population is frozen as a parameter. Both Brauer \cite{Brauer} and Rashkov et al.\ \cite{RVASK}
-treat fast vectors; neither model has an immune class that loses immunity, and neither has disease-induced death.
-General singular perturbation theory relates the full and the reduced dynamics when the time-scale ratio is small;
-we do not use it. Our threshold is explicit, and our Lyapunov function is global in the initial values. Apart from the
-unrefereed GitHub contributions described below, we know of no work that proves global stability of $E^*$ for
-\eqref{eq:model} with $r_2>0$ and $\delta>0$. We also know of no global-stability result for finite but fast vectors in a
-host--vector model with both waning immunity and disease-induced death.
+with a Volterra-type function, and studies the fast-vector limit. Brauer \cite{Brauer} and Rashkov, Venturino, Aguiar, Stollenwerk
+and Kooi \cite{RVASK} treat fast vectors; neither model has an immune class that loses immunity, and neither has disease-induced death.
+Apart from the unrefereed contributions described next, we know of no work that proves global stability of $E^*$ for
+\eqref{eq:model} with $r_2>0$ and $\delta>0$.
 
 \subsection*{Work on the same problem on GitHub}
 Several contributors have posted partial results on this problem as pull requests to the repository
 \texttt{lefttosolve-bio/left-to-solve-biology} \cite{GH}. They are unrefereed. We credit them here, as they stood on
-December 16, 2026.
+December 17, 2026.
 \begin{itemize}
 \item PR~220 (Sy-Zhang): Lean proofs that $E^*$ is unique and that every eigenvalue of the Jacobian at $E^*$ has
 negative real part, for all parameters; a paper proof of global stability for $\delta=0$ and all parameters; and global
-stability for $\delta>0$ on an explicit box of parameters with comparable rates, via a Lyapunov function whose matrix
-inequalities are checked in exact arithmetic. The note reports that this criterion fails when vectors are fast. It names a function built on the reduced system with the vector at its quasi-steady state, corrected for the
-fast variable, as a natural candidate, and says that it had not found one.
-\item PR~214 (MTarekM): for $\delta=0$, a Volterra-type candidate with an $(R-R^*)^2$ term, counterexamples
-showing that it does not work for all parameters, and a two-weight candidate supported numerically.
-\item PR~217 (MTarekM): local asymptotic stability of $E^*$ for every $r_2>0$ and $\delta\ge0$.
-\item PR~381 (MTarekM): global stability for $\delta=0$ on an explicit parameter region, for the limiting system with
-constant host and vector totals, and a computer-certified parameter box.
-\item PR~399 (MTarekM): global stability for $\delta=0$ by the geometric method of Li and Muldowney \cite{LM},
-under an explicit condition on the rates.
+stability for $\delta>0$ on an explicit box of parameters with comparable rates. The quantity $P=S+I+(1+\delta/r_1)R$ and its
+equation, which we use, are from this contribution.
+\item PR~214, 217, 381 and 399 (MTarekM): for $\delta=0$, Volterra-type candidates with an $(R-R^*)^2$ term, counterexamples and global stability on explicit parameter
+regions, also by the geometric method of Li and Muldowney \cite{LM}; and local stability of $E^*$ for every $r_2>0$ and $\delta\ge0$.
 \item PR~402 (MTarekM): for $\delta\ge0$, a Lyapunov function with Volterra terms and quadratic terms in the total host
 population and in $R$, which reduces global stability to a one-variable condition that does not contain the mosquito
-parameters; and computer-assisted certificates of
-global stability for individual parameter sets with $\delta>0$, including three with realistic malaria values, and for
-one small parameter box. These malaria sets are outside the reach of Theorem~\ref{thm:main}. Where the one-variable
-condition fails, it uses a larger function with a shifted Volterra term in $R$ and a four-dimensional certificate.
-\item PR~697 (ThePrecipice): for $\delta=0$, a second choice of coordinates for the Li--Muldowney method with a
-rigorous condition, and numerical evidence that a term measuring the distance from the vector quasi-steady state
-repairs a fast-vector case.
+parameters; and computer-assisted certificates for individual parameter sets with $\delta>0$ and for
+one small parameter box.
+\item PR~697 (ThePrecipice): for $\delta=0$, a second choice of coordinates for the Li--Muldowney method.
 \end{itemize}
-The results of M.~Tarek (MTarekM) are collected, with code and Lean files, in a draft paper \cite{Tarek} in his public
-fork of the repository. We found it after version 1.0.0 of this note. Section~\ref{sec:relation} compares it with Appendix~\ref{app:cert}.
+The results of M.~Tarek (MTarekM) are collected in a draft paper \cite{Tarek} in his public
+fork of the repository. The logarithmic part of our function \eqref{eq:V} is the one used in PR~402. Pull requests 38, 79, 251 and 553 contain formal Lean statements of the problem, or of its local version, without
+proofs. The function $\Psi$ of Section~\ref{sec:V} and Proposition~\ref{prop:key} are new, as far as we know.
 
-Pull requests 38, 79, 251 and 553 contain formal Lean statements of the problem, or of its local version, without
-proofs. Theorem~\ref{thm:main} gives an explicit function of the kind named in PR~220, with a complete proof under condition
-\eqref{eq:star} below, for $\delta\ge0$. Appendix~\ref{app:region} uses the quantity $S+I+(1+\delta/r_1)R$ of PR~220, and its last section compares the result with PR~220 and PR~402.
+\subsection*{Earlier versions of this note}\label{sec:earlier}
+Versions 1.0.0, 1.1.0 and 2.0.0 prove global stability (i)~for fast mosquitoes, under an explicit lower bound on $\mv/(\mu+\delta+r_1)$; (ii)~for fifteen explicit
+host parameter vectors and every mosquito death rate, by computer-assisted certificates; and (iii)~for host parameters in an explicit region that contains malaria-like ranges with $\Rq\le100$, with
+one inequality proved by interval arithmetic. Theorem~\ref{thm:main} contains all these results, so they are not repeated here. Their proofs use other Lyapunov functions
+and remain available in the archived versions.
 
 %======================================================================
-\section{Model, notation and the endemic equilibrium}\label{sec:model}
+\section{The model and its scaled form}\label{sec:model}
 %======================================================================
 
-Throughout, $\Lh,\Lv,\beta,\bh,\mu,\mv,r_1>0$ and $\delta,r_2\ge0$. Put
-\begin{gather*}
-a=\mu+\delta+r_1,\quad g=\mu+r_2,\quad N=\frac{\Lh}{\mu},\quad M=\frac{\Lv}{\mv},\quad b=\frac{\bh}{\mv},\quad
-K=\beta bM,\quad D=K+ab,\\
-\sigma=\frac{\delta}{\mu}+\frac{r_1}{g},\qquad F=D+K\sigma,\qquad \Rq=\frac{KN}{a}=\frac{\beta\bh NM}{a\mv}.
-\end{gather*}
-Here $\Rq=\mathcal R_0^2$, where $\mathcal R_0$ is the spectral radius of the next-generation matrix. The quantity
-$bI=\bh I/\mv$ is the mean number of infecting contacts that one mosquito makes during its lifetime when $I$ hosts are
-infectious.
-
-Let $\Om=(0,\infty)^5$. If $I>0$ then $I'\ge -aI$ and $Z'\ge-\mv Z$, and on the faces $S=0$, $R=0$, $X=0$ the
-corresponding derivative is positive. Hence $\Om$ is forward invariant. Since $(S+I+R)'\le \Lh-\mu(S+I+R)$ and
-$(X+Z)'=\Lv-\mv(X+Z)$, solutions starting in $\Om$ are bounded and exist for all $t\ge0$.
+Put $a=\mu+\delta+r_1$, $N=\Lh/\mu$, $M=\Lv/\mv$, $b=\bh/\mv$, $K=\beta bM$ and $\kappa=\frac\delta\mu+\frac{r_1}{\mu+r_2}$, so $\Rq=KN/a$.
 
 \begin{lemma}\label{lem:eq}
-System \eqref{eq:model} has an equilibrium in $\Om$ if and only if $\Rq>1$. It is then unique, $E^*=(S^*,I^*,R^*,X^*,Z^*)$
+System \eqref{eq:model} has an equilibrium with $I>0$ if and only if $\Rq>1$. It is then unique, $E^*=(S^*,I^*,R^*,X^*,Z^*)$
 with
 \[
-I^*=\frac{a(\Rq-1)}{ab+K(1+\sigma)},\quad KS^*=a(1+bI^*),\quad R^*=\frac{r_1I^*}{g},\quad Z^*=\frac{bMI^*}{1+bI^*},
+I^*=\frac{a(\Rq-1)}{ab+K(1+\kappa)},\quad KS^*=a(1+bI^*),\quad R^*=\frac{r_1I^*}{\mu+r_2},\quad Z^*=\frac{bMI^*}{1+bI^*},
 \quad X^*=M-Z^*.
 \]
 \end{lemma}
 
 \begin{proof}
-At an equilibrium, $X+Z=M$ and $R=r_1I/g$. From $Z'=0$ we get $b(M-Z)I=Z$, so $Z=bMI/(1+bI)$. Then $I'=0$ with $I>0$
+At an equilibrium, $X+Z=M$ and $R=r_1I/(\mu+r_2)$. From $Z'=0$ we get $b(M-Z)I=Z$, so $Z=bMI/(1+bI)$. Then $I'=0$ with $I>0$
 gives $KS=a(1+bI)$. Adding the host equations gives $\Lh=\mu(S+I+R)+\delta I$. Substituting $S$ and $R$ and
-multiplying by $K/\mu$ gives $KN-a=I\,(ab+K(1+\sigma))$. This has a positive solution if and only if
-$KN>a$, and the solution is unique. Conversely, these formulas define an equilibrium in $\Om$.
+multiplying by $K/\mu$ gives $KN-a=I\,(ab+K(1+\kappa))$. This has a positive solution if and only if
+$KN>a$, and the solution is unique. Conversely, these formulas define an equilibrium.
+\end{proof}
+
+Measure time in units of $1/\mu$, hosts in units of $\Lh/\mu$ and mosquitoes in units of $\Lv/\mv$. With the same
+letters for the scaled variables, \eqref{eq:model} becomes
+\begin{equation}\label{eq:scaled}
+\begin{aligned}
+S'&=1-BZS-S+\rho_2R, &\qquad X'&=m\,(1-X-\hat bXI),\\
+I'&=BZS-\ah I, & Z'&=m\,(\hat bXI-Z),\\
+R'&=\rho_1I-(1+\rho_2)R,
+\end{aligned}
+\end{equation}
+where
+\[
+d=\frac\delta\mu,\quad \rho_1=\frac{r_1}\mu,\quad\rho_2=\frac{r_2}\mu,\quad m=\frac{\mv}\mu,\quad \ah=1+d+\rho_1,\quad B=\frac{\beta M}\mu,\quad
+\hat b=\frac{\bh}{\mv}\,\frac{\Lh}\mu .
+\]
+Then $\Rq=B\hat b/\ah$. From now on $E^*=(S^*,I^*,R^*,X^*,Z^*)$ is the equilibrium of \eqref{eq:scaled}. It satisfies
+\begin{equation}\label{eq:eqrel}
+BZ^*S^*=\ah I^*,\quad \rho_1I^*=(1+\rho_2)R^*,\quad \hat bX^*I^*=Z^*,\quad X^*+Z^*=1,\quad S^*+\ah I^*-\rho_2R^*=1 .
+\end{equation}
+
+Let $\Om=(0,\infty)^5$. Solutions of \eqref{eq:scaled} with initial value in $[0,\infty)^5$ stay there and exist for all $t\ge0$, because $(S+I+R)'\le1-(S+I+R)$ and
+$(X+Z)'=m(1-(X+Z))$. If $I(0)+Z(0)>0$ and $\rho_1>0$, then the solution lies in $\Om$ for $t>0$: $S$ and $X$ become positive at once, then $I'\ge BZS-\ah I$ and $Z'\ge m(\hat bXI-Z)$ make $I$ and $Z$ positive, and then $R$.
+(If $\rho_1=0$, the same holds for $S,I,X,Z$.)
+
+In Sections~\ref{sec:coord}--\ref{sec:proof} we assume $d,\rho_1,\rho_2>0$. The other cases are easier and are treated in Section~\ref{sec:boundary}.
+
+%======================================================================
+\section{Coordinates}\label{sec:coord}
+%======================================================================
+
+Put $s=S/S^*$, $i=I/I^*$, $v=Z/Z^*$, $x=(1-Z)/X^*$, $Y=R/R^*-1$, and
+\begin{equation}\label{eq:not}
+\begin{gathered}
+\zeta=\frac{I^*}{S^*},\quad \chi=\frac{d+\rho_1}{1+\rho_2},\quad \gamma=\chi\zeta,\quad\Gamma=(1+\chi)\zeta=\gamma+\zeta,\quad
+\Sigma=1+d+\rho_1+\rho_2,\\
+U=\frac{d\rho_2\,\zeta}{1+\rho_2},\quad \eta=\frac{U\zeta}{1+\rho_2},\quad \theta=\frac{\rho_1\rho_2}{(1+\rho_2)\ah}\in(0,1),\quad \omega=\frac1{\ah\zeta},\\
+u=(s-1)+\zeta\,(i-1+\chi Y),\qquad e=u-(s-1).
+\end{gathered}
+\end{equation}
+Here $u=(P-P^*)/S^*$ with $P=S+I+(1+\frac d{\rho_1})R$ and $P^*$ its value at $E^*$: both sides are affine in $(S,I,R)$, vanish at $E^*$ and have the same coefficients.
+The following relations follow directly from the definitions:
+\begin{equation}\label{eq:rel}
+\Gamma=\frac{\zeta\Sigma}{1+\rho_2},\qquad \frac\eta U=\frac\Gamma\Sigma,\qquad \frac U\Gamma=\frac{d\rho_2}\Sigma,\qquad
+\frac\eta{\Gamma^2}=\frac{d\rho_2}{\Sigma^2},\qquad \frac\eta\gamma=\frac U{d+\rho_1}<\zeta .
+\end{equation}
+
+\begin{lemma}\label{lem:coord}
+\begin{enumerate}
+\item Along \eqref{eq:scaled}, $u'=-u-UY$ and $Y'=(1+\rho_2)(i-1-Y)$. Moreover $\zeta\,(i-1-Y)=e-\Gamma Y$.
+\item If $S>0$ and $I,R\ge0$, then
+\begin{equation}\label{eq:con}
+Y\ge-1,\qquad 0<s\le1+u+\zeta-\gamma Y,\qquad u>-(1+\Gamma).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Dividing \eqref{eq:scaled} by the equilibrium values and using \eqref{eq:eqrel} gives
+\begin{equation}\label{eq:field}
+s'=1-s+\ah\zeta\,(1-vs+\theta Y),\qquad i'=\ah(vs-i),\qquad Y'=(1+\rho_2)(i-1-Y).
+\end{equation}
+Since $\zeta\chi(1+\rho_2)=\zeta(d+\rho_1)$, we get $u'=1-s-\ah\zeta(i-1)+\ah\zeta\theta Y+\zeta(d+\rho_1)(i-1-Y)$. The coefficient of $i-1$ is $-\zeta$. The coefficient of $Y$ is
+$-\zeta\,(d+\rho_1-\frac{\rho_1\rho_2}{1+\rho_2})=-\zeta\chi-U$. So $u'=-u-UY$. The last formula is
+$\zeta(i-1-Y)=\zeta(i-1+\chi Y)-(1+\chi)\zeta Y$.
+(2) By the definition of $u$, $\zeta i=1+u+\zeta-\gamma Y-s$, so the second condition is $I\ge0$. The coefficients of $S,I,R$ in $u$ are positive, and $u=-1-\zeta-\gamma=-(1+\Gamma)$ at $S=I=R=0$.
 \end{proof}
 
 %======================================================================
-\section{Main result for fast mosquitoes}
+\section{The Lyapunov function}\label{sec:V}
 %======================================================================
 
-Define $\psi:(0,\infty)\to[1,\infty)$ by
-\begin{equation}\label{eq:psi}
-\psi(x)=1\ \ (x\le2),\qquad \psi(x)=\frac{4(1+x)^3}{27x^2}\ \ (x\ge2),
-\end{equation}
-which is continuous and nondecreasing (the second expression equals $1$ at $x=2$, and its logarithmic derivative
-$3/(1+x)-2/x$ is positive for $x>2$), and
-\begin{equation}\label{eq:Lambda}
-\Lambda=\frac12\sqrt{\psi(bN)\,\frac{F}{D}}=\frac12\sqrt{\psi(bN)\Bigl(1+\frac{K}{D}\Bigl(\frac{\delta}{\mu}+\frac{r_1}{\mu+r_2}\Bigr)\Bigr)}.
-\end{equation}
-
-\begin{theorem}\label{thm:main}
-Let $\Lh,\Lv,\beta,\bh,\mu,\mv,r_1>0$, $\delta\ge0$, $r_2\ge0$, $\Rq>1$, and assume
-\begin{equation}\label{eq:star}
-\frac{\mv}{a}\ \ge\ 1+\Rq\Bigl(\frac{2}{27}+\Lambda\Bigr).\tag{$\star$}
-\end{equation}
-Then $E^*$ is globally asymptotically stable in $\Om$: it is Lyapunov stable, and every solution of
-\eqref{eq:model} with initial value in $\Om$ converges to $E^*$.
-\end{theorem}
-
-The right-hand side of \eqref{eq:star} depends only on $\Rq$, $bN$, $K/D=K/(K+ab)$, $\delta/\mu$ and $r_1/g$. This
-gives the precise meaning of ``fast mosquitoes''.
-
-\begin{corollary}[fast mosquitoes]\label{cor:fast}
-Fix $\mu,r_1>0$, $\delta,r_2\ge0$, $\Lh,\beta>0$, and $b,M>0$ with $\Rq=\beta bMN/a>1$. For $\mv>0$ put $\bh=b\mv$ and
-$\Lv=\mv M$. Then $E^*$ is globally asymptotically stable in $\Om$ for every
-$\mv\ge a\,(1+\Rq(2/27+\Lambda))$.
-\end{corollary}
-
-In this scaling the mosquito life span $1/\mv$ shrinks, while the mosquito population size $M$ and the lifetime
-infection factor $b$ stay fixed. Then $N,K,D,F,\Rq$ and $\Lambda$ do not change. If instead $\bh$ and $\Lv$ were
-kept fixed while $\mv\to\infty$, then $\Rq\to0$ and there would be no endemic equilibrium.
-
-\begin{remark}\label{rem:simple}
-(i) Since $\psi\ge1$ and $F\ge D$, we have $\Lambda\ge\frac12$. Hence \eqref{eq:star} never holds when
-$\mv/a<1+0.574\,\Rq$. (ii) If $bN\le2$, then $K/D<1$ gives $\Lambda\le\frac12\sqrt{1+\delta/\mu+r_1/g}$. (iii) The
-case $\delta=0$ (no disease death) and the case $r_2=0$ (SIR hosts) are included. The proof treats $\delta=0$
-separately (Lemma~\ref{lem:eta}(2)); $r_2>0$ is not used anywhere. (iv) The conclusion extends to initial values in
-the closed orthant with $I(0)+Z(0)>0$: such solutions lie in $\Om$ for every $t>0$. Indeed $S$ and $X$ become positive
-at once, then $I'\ge\beta ZS-aI$ and $Z'\ge\bh XI-\mv Z$ make $I$ and $Z$ positive, and then $R$.
-\end{remark}
-
-%======================================================================
-\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
-%======================================================================
-
-From now on assume the hypotheses of Theorem~\ref{thm:main}. Put $x=\mv/a$. Condition \eqref{eq:star} gives
-$x>1$, that is $\mv>a$, so
+Put $\ell(z)=z-1-\ln z$ for $z>0$ and
 \[
-H=\frac{\bh M}{\mv-a}=\frac{b\mv M}{\mv-a}>bM
+g=\sqrt\Gamma,\qquad L=1+g,\qquad k=\sqrt{1+\Gamma}=\sqrt{1+g^2} .
 \]
-is well defined.
+For $u\ge0$ let $w=w(u)=1+\frac uL\ge1$. For $-k^2<u\le0$ let $r=r(u)=\sqrt{1+u/k^2}\in(0,1]$, so that
+\begin{equation}\label{eq:ur}
+u=L(w-1)\quad(u\ge0),\qquad u=-k^2(1-r^2)\quad(u\le0).
+\end{equation}
+Let $\Phi$ be the function with $\Phi(0)=0$ and derivative
+\begin{equation}\label{eq:alpha}
+\Phi'(u)=\alpha(u)=\frac uw\quad(u\ge0),\qquad \alpha(u)=-2k^2(1-r)\quad(u\le0),
+\end{equation}
+and let
+\[
+T(u)=\frac{2\,(1+u)\,\Sigma}{\Gamma\,(\Sigma-1)}\quad(u\ge0),\qquad
+N(u,z)=\begin{cases} w\bigl(1-\frac23z\bigr)+\frac\Gamma L\,z, & u\ge0,\\[2pt] 1-z+\frac r3\,z+\frac\Gamma L\,z, & u\le0.\end{cases}
+\]
+The function $\Psi(u,Y)$, for $u>-k^2$ and $Y\ge-1$, is defined in five closed pieces:
+\begin{equation}\label{eq:Psi}
+\Psi(u,Y)=\begin{cases}
+\frac12\bigl(1-\frac u{k^2}\bigr)Y^2 & \text{in (I):\quad } u\le0,\ Y\ge0,\\[3pt]
+\frac12Y^2-\frac12T(u)^2\bigl(1-\frac1{w^2}\bigr) & \text{in (II):\quad } u\ge0,\ Y\ge T(u),\\[3pt]
+\dfrac{Y^2}{2w^2} & \text{in (III):\quad } u\ge0,\ 0\le Y\le T(u),\\[6pt]
+\displaystyle\int_0^{-Y}\frac{z\,dz}{N(u,z)} & \text{in (IVa):\ } u\le0,\ Y\le0,\ \text{ and in (IVb):\ } u\ge0,\ Y\le0.
+\end{cases}
+\end{equation}
+The Lyapunov function, defined for $S,I,R>0$ and $0<Z<1$, is
+\begin{equation}\label{eq:V}
+V=\ell(i)+\frac1\zeta\,\ell(s)+\frac{\ah X^*}{m\,Z^*}\bigl[X^*\ell(x)+Z^*\ell(v)\bigr]
++\theta\ah\Bigl[\frac{\Phi(u)}U+\frac{\zeta}{1+\rho_2}\,\Psi(u,Y)\Bigr].
+\end{equation}
 
-\subsection{Variables and exact identities}
-On $\Om_I=\{I>0\}\subset\R^5$ put
-\begin{gather*}
-W=S+I+R-(S^*+I^*+R^*),\quad Y=R-R^*,\quad z=I-I^*,\quad \tau=X+Z-M,\quad u=1+bI,\\
-\rho=\frac ZI,\quad \varphi=\rho-\frac{bM}{u},\quad h=\rho-\frac{b^2MI}{u^2},\quad q=\frac{I'}{I}=\beta S\rho-a.
-\end{gather*}
-The map $(S,I,R,X,Z)\mapsto(W,Y,z,\varphi,\tau)$ is a bijection of $\Om_I$ onto its image, with inverse
-$I=I^*+z$, $R=R^*+Y$, $S=S^*+W-Y-z$, $Z=(\varphi+bM/u)I$, $X=M+\tau-Z$. All five variables vanish exactly at $E^*$.
+\begin{lemma}\label{lem:V}
+The formulas in \eqref{eq:alpha} and \eqref{eq:Psi} agree where two pieces meet, so $V$ is continuous. In each closed piece the formula for $V$ is the restriction of a $C^1$ function that is defined in a neighbourhood of
+that piece. Moreover $V\ge0$, and $V=0$ only at $E^*$.
+\end{lemma}
 
-\begin{lemma}\label{lem:id}
-Along solutions in $\Om_I$, for all $\delta,r_2\ge0$:
+\begin{proof}
+At $u=0$ we have $w=r=1$ and $\alpha=0$. So (I), (III) and, for $Y\ge T(0)$, (II) all give $\frac12Y^2$, and $N$ has the same value from both sides. At $Y=0$ all formulas give $0$. At $Y=T(u)$, (II) gives $\frac12T^2/w^2$, as (III) does.
+For $0\le z\le1$ we have $N>0$: $N\ge\frac w3$ for $u\ge0$, and $N\geq(1-z)+\frac r3z>0$ for $u\le0$. So $N>0$ also for $(u,z)$ near these values, and the integral is $C^1$ in $(u,Y)$ there. The other formulas are smooth
+near their pieces. The function $\alpha$ has the sign of $u$, so $\Phi\ge0$ with equality only at $u=0$. Also $\Psi\ge0$ with equality only at $Y=0$; in (II), $\Psi\ge\frac12T^2/w^2>0$. Finally $\ell\ge0$ with equality only at $1$. So $V=0$ forces $i=s=v=1$ and $Y=0$.
+\end{proof}
+
+With $y=-Y$ in the last two lines, the partial derivatives in the five pieces are
+\begin{equation}\label{eq:dPsi}
+\begin{array}{lll}
+\text{(I)} & \Psi_u=-\dfrac{Y^2}{2k^2}, & \Psi_Y=(2-r^2)\,Y,\\[8pt]
+\text{(II)} & \Psi_u=-\dfrac{T^2}{1+u}\Bigl(1-\dfrac1{w^2}\Bigr)-\dfrac{T^2}{Lw^3}, & \Psi_Y=Y,\\[8pt]
+\text{(III)} & \Psi_u=-\dfrac{Y^2}{Lw^3}, & \Psi_Y=\dfrac Y{w^2},\\[8pt]
+\text{(IVa)} & \Psi_u=-\displaystyle\int_0^y\frac{z^2\,dz}{6k^2r\,N(u,z)^2}, & \Psi_Y=-\dfrac y{N(u,y)},\\[8pt]
+\text{(IVb)} & \Psi_u=-\displaystyle\int_0^y\frac{z(1-\frac23z)\,dz}{L\,N(u,z)^2}, & \Psi_Y=-\dfrac y{N(u,y)}.
+\end{array}
+\end{equation}
+The gradient of $V$ jumps across $u=0$ and across $Y=T(u)$. This does no harm (Lemma~\ref{lem:chain}). On each piece $j$ let $V_j$ be the $C^1$ function of Lemma~\ref{lem:V}, and let
+$D_j$ be its derivative along the first three equations of \eqref{eq:scaled} and $Z'=m(\hat b(1-Z)I-Z)$.
+
+\begin{lemma}\label{lem:D}
+Let $C(s)=2\sqrt s+\frac1s-3$ and, with the formulas of piece $j$,
+\begin{equation}\label{eq:F}
+F_j=\frac{C(s)}\theta-Y\Bigl(1-\frac1s\Bigr)+\bigl(\alpha+\eta\Psi_u\bigr)\Bigl(Y+\frac uU\Bigr)-\Psi_Y\,(e-\Gamma Y).
+\end{equation}
+Then
+\begin{equation}\label{eq:D}
+D_j=-\ah\theta F_j-\ah\Bigl(\frac{vs}i+\frac iv-2\sqrt s\Bigr)-\ah\omega\,\frac{(s-1)^2}s-\ah\,\frac{Z^*}{X^*}\,\frac{(v-1)^2}x .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+With $X=1-Z$ we have $v'=m(xi-v)$, because $\hat bX^*I^*=Z^*$. Divide all contributions by $\ah$ and use \eqref{eq:field}. The term $\ell(i)$ gives $vs-i-\frac{vs}i+1$. The term $\frac1\zeta\ell(s)$ gives
+$(1-\frac1s)(1-vs+\theta Y)-\omega\frac{(s-1)^2}s$. The mosquito terms give
+$X^*(\frac1x-\frac1v)(xi-v)=i-\frac iv+\frac{1-v}x$, because $X^*x=1-Z^*v$; moreover
+$\frac{1-v}x=1-v-\frac{Z^*}{X^*}\frac{(v-1)^2}x$. The sum of these three is
+\[
+3-\frac1s-\frac{vs}i-\frac iv-\omega\frac{(s-1)^2}s-\frac{Z^*}{X^*}\frac{(v-1)^2}x+\theta Y\Bigl(1-\frac1s\Bigr).
+\]
+By Lemma~\ref{lem:coord}(1) the last group gives
+$\theta\bigl[-\bigl(\alpha+\frac{\zeta U}{1+\rho_2}\Psi_u\bigr)\bigl(Y+\frac uU\bigr)+\Psi_Y\,(e-\Gamma Y)\bigr]$, and $\eta=\frac{\zeta U}{1+\rho_2}$. Adding everything gives \eqref{eq:D}.
+\end{proof}
+
+The mosquito death rate $m$ does not appear in \eqref{eq:D}. Since $\frac{vs}i+\frac iv\ge2\sqrt s$, the last three terms of \eqref{eq:D} are nonpositive. So everything depends on the sign of $F_j$.
+
+%======================================================================
+\section{The key inequality}\label{sec:key}
+%======================================================================
+
+\begin{proposition}\label{prop:key}
+Let $d,\rho_1,\rho_2,\zeta>0$. Let $(s,u,Y)$ satisfy \eqref{eq:con} and lie in the closed piece $j$. Then $F_j>0$, except at $(s,u,Y)=(1,0,0)$, where $F_j=0$.
+\end{proposition}
+
+The mosquitoes have disappeared, and the conditions \eqref{eq:con} are the only restriction on the state. We use
+\[
+C(s)=\frac{(1-\sqrt s)^2(1+2\sqrt s)}s\ge0,\qquad 0<\theta<1 .
+\]
+If $Y=0$, then $\Psi_u=\Psi_Y=0$ in every piece, so $F_j=\frac{C(s)}\theta+\frac{\alpha u}U$, and the claim holds. From now on $Y\ne0$.
+
+\subsection{\texorpdfstring{Piece (I): $u\le0$, $Y>0$}{Piece (I): u<=0, Y>0}}
+Here $\alpha\le0$ and $\Psi_u\le0$, so $(\alpha+\eta\Psi_u)\frac uU\ge0$. Put $q=2-r^2\in[1,2)$. By \eqref{eq:ur}, $1+u=1-k^2(1-r^2)$. Dropping $C/\theta$ and $(\alpha+\eta\Psi_u)\frac uU$ we get
+\[
+\frac{F}Y\ \ge\ E(s)+q\Gamma Y-\frac{\eta Y^2}{2k^2},\qquad E(s)=\frac1s+qs-1-q+k^2\bigl[q(1-r^2)-2(1-r)\bigr].
+\]
+
+\emph{The terms with $Y$.} By \eqref{eq:con}, $\gamma Y<1+u+\zeta=k^2r^2-\gamma<k^2$, and $\frac\eta\gamma<\zeta$ by \eqref{eq:rel}. So $\frac{\eta Y^2}{2k^2}<\frac12\zeta Y<q\Gamma Y$.
+
+\emph{Proof of $E(s)\ge0$.} Put $p=1-r\in[0,1)$. Then $q-1=2p-p^2$ and
+\begin{equation}\label{eq:Iid}
+q(1-r^2)-2(1-r)=p^2(1-p)(3-p),\qquad q-2(1-r)=r(2-r).
+\end{equation}
+Case $k^2r^2\ge\frac1{\sqrt q}$. Since $\frac1s+qs\ge2\sqrt q$, we have $E\ge-(\sqrt q-1)^2+k^2p^2(1-p)(3-p)$. Here $(\sqrt q-1)^2\le\frac14(q-1)^2\le p^2$, and
+$k^2(1-p)(3-p)\ge\frac{3-p}{(1-p)\sqrt q}\ge\frac3{\sqrt2}>1$. So $E\ge0$.
+
+Case $k^2r^2<\frac1{\sqrt q}$. By \eqref{eq:con}, $s\le1+u+\zeta\le k^2r^2=:s_0$, and $\frac1s+qs$ decreases on $(0,\frac1{\sqrt q}]$. Hence, by \eqref{eq:Iid},
+\[
+E\ge\frac1{s_0}+qk^2r^2-1-q+k^2\bigl[q(1-r^2)-2(1-r)\bigr]=\frac1{s_0}-1-q+k^2r(2-r)=\frac1{s_0}+s_0\,\frac{2-r}r-3+r^2 .
+\]
+This is at least $2\sqrt{\frac{2-r}r}-3+r^2$. Since $\frac{2-r}r=\frac{1+p}{1-p}\ge(1+p)^2$, we get $E\ge2(1+p)-3+(1-p)^2=p^2\ge0$. So $F>0$.
+
+\subsection{\texorpdfstring{Piece (II): $u\ge0$, $Y\ge T(u)$}{Piece (II): u>=0, Y>= T(u)}}
+Since $\frac{1+u}{Lw}=\frac{1+u}{L+u}\le1$, we have $|\Psi_u|\le\frac{T^2}{1+u}$. Put $\epsilon=\frac{4d\rho_2}{(\Sigma-1)^2}$. Then $\epsilon\le1$, because
+$\Sigma-1\ge d+\rho_2\ge2\sqrt{d\rho_2}$. By \eqref{eq:rel}, $\frac{\eta T^2}{1+u}=\epsilon(1+u)$. The condition $Y\ge T$ gives $1+u\le\Gamma Y\,\frac{\Sigma-1}{2\Sigma}$, so, again by \eqref{eq:rel},
+\[
+\epsilon(1+u)\frac uU\le\frac{4d\rho_2}{(\Sigma-1)^2}\cdot\frac{\Sigma-1}{2\Sigma}\cdot\frac\Gamma U\,uY=\frac{2uY}{\Sigma-1}.
+\]
+Dropping $C/\theta$ and $\frac{\alpha u}U\ge0$, and using $e-\Gamma Y=1+u-s-\Gamma Y$,
+\[
+\frac FY\ \ge\ \frac1s+s-1+\alpha+\Gamma Y-(1+u)-\epsilon(1+u)-\frac{2u}{\Sigma-1}.
+\]
+Now $\frac1s+s\ge2$ and $\Gamma Y\ge\Gamma T=2(1+u)\bigl(1+\frac1{\Sigma-1}\bigr)$. So $\frac FY\ge1+\alpha+(1+u)(1-\epsilon)+\frac2{\Sigma-1}>0$.
+
+\subsection{\texorpdfstring{Piece (III): $u\ge0$, $0<Y\le T(u)$}{Piece (III): u>=0, 0<Y<= T(u)}}
+By $\frac1s+\frac s{w^2}\ge\frac2w$ and after dropping $C/\theta$ and $\frac{\alpha u}U$,
+\[
+\frac FY\ \ge\ \Bigl[\frac2w-1+\frac uw-\frac{1+u}{w^2}\Bigr]+\frac{\Gamma Y}{w^2}-\frac{\eta Y}{Lw^3}\Bigl(Y+\frac uU\Bigr).
+\]
+Since $u=L(w-1)$, the first bracket equals $\frac{(L-1)(w-1)^2}{w^2}\ge0$. For the last term we use \eqref{eq:rel} twice. First, $\eta Y\le\eta T=\frac{2\Gamma(1+u)d\rho_2}{\Sigma(\Sigma-1)}\le\Gamma(1+u)\frac{\Sigma-1}{2\Sigma}$ and
+$1+u\le L+u=Lw$, so $\frac{\eta Y^2}{Lw^3}\le\frac{\Gamma Y}{w^2}\cdot\frac12\bigl(1-\frac1\Sigma\bigr)$. Second, $\frac{\eta Yu}{ULw^3}=\frac{\Gamma}{\Sigma}\cdot\frac{Yu}{Lw^3}\le\frac{\Gamma Y}{w^2}\cdot\frac1\Sigma$, because $u\le Lw$. Together the
+last term is at most $\frac{\Gamma Y}{w^2}\cdot\frac12\bigl(1+\frac1\Sigma\bigr)<\frac{\Gamma Y}{w^2}$. So $F>0$.
+
+\subsection{Pieces (IVa) and (IVb): reduction to two explicit inequalities}
+Let $Y=-y$ with $0<y\le1$, and $\beta_1=\frac y{N(u,y)}=-\Psi_Y>0$. By \eqref{eq:con}, $s\le1+u+\zeta+\gamma y\le1+u+\Gamma$.
+
+\emph{Piece (IVa), $u\le0$.} Here $\alpha\le0$, $\Psi_u\le0$ and $Y+\frac uU\le-y<0$. So $(\alpha+\eta\Psi_u)(Y+\frac uU)\ge|\alpha|y=2k^2(1-r)y$. With $1+u=k^2r^2-g^2$ and $\theta<1$ we get $F\ge F_a$, where
+\begin{equation}\label{eq:Fa}
+F_a=C(s)-y\Bigl(\frac1s-1\Bigr)+2k^2(1-r)y+\beta_1\bigl(k^2r^2-g^2+g^2y-s\bigr),\qquad \beta_1=\frac y{1-y+\frac r3y+\frac{g^2}Ly},
+\end{equation}
+and $0<s\le k^2r^2$.
+
+\emph{Piece (IVb), $u\ge0$.} Let $J=-\Psi_u\ge0$. Since $\alpha=\frac uw$, the third term of $F$ is $(\frac uw-\eta J)(\frac uU-y)$. We claim that it is at least $-\frac{uy}w$. If $\frac uU<y$, this is clear, because $\eta J(y-\frac uU)\ge0$. If $\frac uU\ge y$, it is enough that
+$\eta J\le\frac uw$. Now $1-\frac23z\le\frac{N(u,z)}w$, and $z/N(u,z)$ increases with $z$, so
+\begin{equation}\label{eq:J}
+J\le\frac1{Lw}\int_0^y\frac{z\,dz}{N(u,z)}\le\frac{y\beta_1}{Lw}.
+\end{equation}
+With $\eta=\frac{\Gamma U}\Sigma$, $Uy\le u$ and $\beta_1\le\frac L\Gamma$ this gives $\eta J\le\frac u{\Sigma w}<\frac uw$ (note $u>0$ here). So $F\ge F_b$, where
+\begin{equation}\label{eq:Fb}
+F_b=C(s)-y\Bigl(\frac1s-1\Bigr)-\frac{uy}w+\beta_1\bigl(1+u+g^2y-s\bigr),\qquad \beta_1=\frac y{w(1-\frac23y)+\frac{g^2}Ly},\qquad u=L(w-1),
+\end{equation}
+and $0<s\le1+u+g^2$.
+
+\emph{Quadratic polynomials in $y$.} Only $g>0$, $y\in(0,1]$, $s$ and $r\in(0,1]$ (or $w\ge1$) are left. Put $\sigma=\sqrt s$. Then
 \begin{align}
-W'&=-\mu W-\delta z,\qquad Y'=r_1z-gY,\qquad \tau'=-\mv\tau, \label{eq:id2}\\
-q&=\beta S\varphi+\frac{K(W-Y)-Dz}{u}, \label{eq:id3}\\
-\rho'&=\bh X-\mv\rho-\rho q, \label{eq:rho}\\
-\varphi'&=-\mv u\varphi-hq+\bh\tau. \label{eq:id4}
+3L\,N(u,y)\,\sigma^2F_a&=a_0(1-y)^2+a_1y(1-y)+\sigma^2G_1\,y^2,\label{eq:Qa}\\
+3Lw\,N(u,y)\,\sigma^2F_b&=b_0(1-y)^2+b_1y(1-y)+\sigma^2G_2\,y^2,\label{eq:Qb}
 \end{align}
-\end{lemma}
+where
+\begin{align*}
+a_0&=3L(1-\sigma)^2(1+2\sigma),\qquad b_0=3Lw^2(1-\sigma)^2(1+2\sigma),\\
+a_1&=(1-\sigma)^2\bigl[(1+2\sigma)(Lr+3g^2)-3L\sigma^2\bigr]+3Lk^2(1-r)^2\sigma^2,\\
+G_1&=6g^4(1-r)+g^3r(r+2)+g^2(r^2-4r+6\sigma)+L(r-\sigma)(r+3\sigma),\\
+b_1&=w(1-\sigma)H,\qquad H=(1-\sigma)(1+2\sigma)(4Lw+3g^2)-3L(1+\sigma)(w-\sigma^2),\\
+G_2&=(3g^2+Lw)\bigl(2w(\sigma-1)-L(w-1)\bigr)+3Lw\bigl(\tau^2-\sigma^2\bigr),\qquad \tau^2=1+g^2+L(w-1).
+\end{align*}
+Both identities follow by expansion. The constraints are $0<\sigma\le kr$ in (IVa) and $0<\sigma\le\tau$ in (IVb).
 
-\begin{proof}
-\eqref{eq:id2}: $(S+I+R)'=\Lh-\mu(S+I+R)-\delta I$ and $\Lh=\mu(S^*+I^*+R^*)+\delta I^*$. Also $r_1I^*=gR^*$, and
-$(X+Z)'=\Lv-\mv(X+Z)$ with $\Lv=\mv M$. \eqref{eq:id3}: $q=\beta S\varphi+(KS-au)/u$, and $S-S^*=W-Y-z$,
-$KS^*=a(1+bI^*)$, $au=a(1+bI^*)+abz$ give $KS-au=K(W-Y)-Dz$. \eqref{eq:rho}: $\rho'=Z'/I-\rho q$. \eqref{eq:id4}:
-$(bM/u)'=-b^2MIq/u^2$, so $\varphi'=\rho'+b^2MIq/u^2=\bh X-\mv\rho-hq$. Insert $X=M+\tau-\rho I$ and use $\bh=b\mv$:
-$\bh M-\bh\rho I-\mv\rho=\mv(bM-u\rho)=-\mv u\varphi$.
-\end{proof}
+\subsection{\texorpdfstring{Piece (IVa): $a_1\ge0$ and $G_1>0$}{Piece (IVa): a1>=0 and G1>0}}
+We use $L\le\sqrt2\,k$ and $L(k-1)=\frac{Lg^2}{k+1}\le\sqrt2\,g^2$.
 
-\subsection{The absorbing region}
-For $e\ge0$ put $N_e=N+e$, $u_e=1+bN_e$, $H_e=\bh(M+e)/(\mv-a)+e$, $\Psi_e=N_e^2\,\psi(bN_e)$, and
+\emph{Proof of $G_1>0$.} As a function of $\sigma$ on $[0,kr]$, $G_1$ is concave, so it is enough to look at the ends.
+
+At $\sigma=kr$, $G_1$ is a quadratic polynomial in $r$ with leading coefficient $-2Lk(k-1)\le0$. So it is concave in $r\in[0,1]$. At $r=0$ it is $6g^4$. At $r=1$ it is
+$g^2\bigl[2g-4+6k-\frac{2Lk}{k+1}\bigr]\ge g^2(6k-6)>0$, since $\frac k{k+1}<1$.
+
+At $\sigma=0$, $G_1=Lk^2r^2+(2g^3-4g^2-6g^4)r+6g^4$. For $g\le1$ its discriminant in $r$ is negative, because
 \[
-G_e=\{(S,I,R,X,Z)\in\Om:\ S+I+R\le N_e,\ \ X+Z\le M+e,\ \ Z\le H_eI\}.
+6Lk^2-(3g^2-g+2)^2=2+10g-7g^2+12g^3-9g^4>0\qquad(0<g\le1).
 \]
-Note that $H_0=H$ and $\Psi_0=N^2\psi(bN)$.
+For $g\ge1$ its vertex is at $r\ge1$, because $3g^4-2g^3+g^2-g-1\ge0$. So the minimum on $[0,1]$ is at $r=1$, where $G_1=3g^3-3g^2+g+1>0$.
 
-\begin{lemma}\label{lem:trap}
-Let $e>0$.
-\begin{enumerate}
-\item $G_e$ is forward invariant.
-\item Every solution starting in $\Om$ enters $G_e$ at a finite time.
-\item $E^*$ is an interior point of $G_e$ (in $\R^5$). It lies on the boundary of $G_0$, since $X^*+Z^*=M$
-(and, if $\delta=0$, also $S^*+I^*+R^*=N$).
-\end{enumerate}
-\end{lemma}
+\emph{Proof of $a_1\ge0$.} It is enough that $h=(1+2\sigma)(Lr+3g^2)-3L\sigma^2\ge0$. If $\sigma\le1$, then $1+2\sigma\ge3\sigma$ and $L\sigma\le Lkr\le Lr+\sqrt2g^2$, so $h\ge3\sigma\cdot L\sigma-3L\sigma^2=0$. If $1<\sigma\le kr\le k$, then
+$r\ge\frac\sigma k$ and
+\[
+\frac h\sigma\ge f(\sigma)=\frac Lk+\frac{3g^2}\sigma+\frac{2L\sigma}k+6g^2-3L\sigma .
+\]
+The function $f$ decreases, and $f(k)=g^2\bigl[6+\frac3k-\frac{L(3k+1)}{k(k+1)}\bigr]>0$, because $\frac{L(3k+1)}{k(k+1)}\le\sqrt2\,\frac{3k+1}{k+1}<3\sqrt2<6$.
 
-\begin{proof}
-We use the comparison fact: if $y$ is $C^1$ and $y'\le m-ky$ on $[t_0,\infty)$ with $k>0$, then
-$y(t)\le m/k+(y(t_0)-m/k)e^{-k(t-t_0)}$, because $(e^{kt}(y-m/k))'\le0$.
+By \eqref{eq:Qa}, $F_a>0$ for $0<y\le1$.
 
-(1) The part of the boundary of $G_e$ inside $\Om$ consists of three faces, and on each of them the vector field
-points strictly into $G_e$. On $S+I+R=N_e$: $(S+I+R)'=\mu(N-S-I-R)-\delta I\le-\mu e<0$. On $X+Z=M+e$:
-$\tau'=-\mv e<0$. On $\rho=H_e$ (inside $G_e$, so $\tau\le e$): by \eqref{eq:rho}, $X=M+\tau-Z\le M+e$ and
-$q\ge-a$ give
-\begin{equation}\label{eq:rhoineq}
-\rho'\le\bh(M+e)-(\mv-a)\rho ,
+\subsection{\texorpdfstring{Piece (IVb): $G_2>0$, and $b_1\ge0$ or $b_1^2<4b_0\sigma^2G_2$}{Piece (IVb)}}
+\emph{Proof of $G_2>0$.} As a function of $\sigma$ on $[0,\tau]$, $G_2$ is concave, so again we look at the ends.
+
+At $\sigma=\tau$ we need $2w(\tau-1)>L(w-1)$, that is $\bigl(1+\frac{L(w-1)}{2w}\bigr)^2<\tau^2$, that is
+\[
+\frac{L^2(w-1)^2}{4w^2}-\frac{L(w-1)^2}w<g^2 .
+\]
+If $L\le4w$, the left side is $\le0$. If $L>4w\ge4$, then $g>3$ and the left side is less than $\frac{L^2}4=\frac{(1+g)^2}4<g^2$.
+
+At $\sigma=0$, $G_2=2gLw^2+(1-g-8g^2)w+3g^2L$. At $w=1$ this is $1+g-3g^2+3g^3>0$. For $g\le1$ the vertex in $w$ is at $w\le1$, so $G_2$ increases for $w\ge1$. For $g\ge1$ the discriminant in $w$ is negative, because
+\[
+24g^3L^2-(8g^2+g-1)^2=24g^5-16g^4+8g^3+15g^2+2g-1>0\qquad(g\ge1).
+\]
+
+\emph{The case $\sigma\ge1$: $b_1\ge0$.} We show $H\le0$. $H$ decreases in $w$, and $\sigma\le\tau$ means $w\ge1+\frac{\sigma^2-k^2}L$. If $\sigma\le k$, then $H$ is at most its value at $w=1$, which is
+\[
+(\sigma-1)\bigl[L(\sigma-1)(3\sigma+1)-3g^2(1+2\sigma)\bigr]\le0,
+\]
+because $L(\sigma-1)\le L(k-1)\le\sqrt2g^2$ and $\sqrt2(3\sigma+1)<3+6\sigma$. If $\sigma>k$, then $H$ is at most its value at $w=1+\frac{\sigma^2-k^2}L$, which is
+\[
+-(\sigma-1)(1+2\sigma)(4\sigma^2+4g-g^2)+3g(1+\sigma)(\sigma^2-1+g).
+\]
+For fixed $\sigma$ this is convex in $g$, and $0\le g\le\sqrt{\sigma^2-1}$. At $g=0$ it is negative. At $g=\sqrt{\sigma^2-1}$ we have $\sigma=k$, and it is $\le0$ by the previous case.
+
+\emph{The case $\sigma<1$.} Assume $H<0$; otherwise $b_1\ge0$. Put $n=w-1$, $p=1-\sigma$ and $\phi=8\sigma^2-\sigma-1$. Then
+\begin{align}
+-H&=Ln\phi-p\bigl[Lp(3\sigma+1)+3g^2(1+2\sigma)\bigr],\label{eq:mH}\\
+G_2&=2L(L-p)n^2+n\bigl[2L^2+Lp(3\sigma-1)-6g^2p\bigr]+3g^2(g+2\sigma-1)+Lp(1+3\sigma).\label{eq:G2n}
+\end{align}
+So $n>0$, $\phi>0$ (hence $\sigma>0.42$), and
+\begin{equation}\label{eq:Hbounds}
+0<-H\le Ln\phi,\qquad 3g^2p(1+2\sigma)<Ln\phi .
 \end{equation}
-which equals $-(\mv-a)e<0$ at $\rho=H_e$. Now suppose a solution starts in $G_e$ and leaves it. Let $t^*$ be the
-supremum of the times $t$ such that it stays in $G_e$ on $[0,t]$. At $t^*$ the solution is in $G_e$ (closed in
-$\Om$, and $\Om$ is invariant). Each defining inequality that is strict at $t^*$ stays strict for a short time, and
-each one that is an equality at $t^*$ becomes strict immediately after $t^*$ because its derivative is negative.
-This contradicts the definition of $t^*$.
+We need $b_1^2<4b_0\sigma^2G_2$, that is $H^2<12L(1+2\sigma)\sigma^2G_2$. By \eqref{eq:Hbounds} it is enough that
+\begin{equation}\label{eq:goal}
+Ln^2\phi^2<12(1+2\sigma)\sigma^2G_2 .
+\end{equation}
+The term of \eqref{eq:G2n} without $n$ is positive: if $g+2\sigma-1<0$, then $g<0.16$, $p>\frac12$, and $3g^2|g+2\sigma-1|<0.02<Lp(1+3\sigma)$. Also $L-p\ge\sigma$ and $3\sigma>1$.
 
-(2) By comparison, $S+I+R\le N+(S(0)+I(0)+R(0)-N)e^{-\mu t}$, and $\tau(t)=\tau(0)e^{-\mv t}$. So there is $t_1$
-with $S+I+R\le N_e$ and $\tau\le e$ for $t\ge t_1$. For $t\ge t_1$, \eqref{eq:rhoineq} holds, and comparison gives
-$\rho(t)\le (H_e-e)+\rho(t_1)e^{-(\mv-a)(t-t_1)}$, which is $\le H_e$ for $t$ large.
+If $\sigma\ge\frac23$, then $p\le\frac13$, the coefficient of $n$ is at least $2L^2-2g^2>0$, and $G_2>2L\sigma n^2$. Since $\phi\le6\sigma^2$, \eqref{eq:goal} follows from $36\sigma^4<24\sigma^3(1+2\sigma)$.
 
-(3) $S^*+I^*+R^*=N-\delta I^*/\mu\le N<N_e$, $X^*+Z^*=M<M+e$, and $\rho^*=bM/(1+bI^*)<bM<H<H_e$. The statement
-about $G_0$ is clear.
-\end{proof}
+If $0.42<\sigma<\frac23$, then the coefficient of $n$ is at least $2g^2-6g^2p=-6g^2pc$ with $c=\frac{3p-1}{3p}=\frac{2-3\sigma}{3(1-\sigma)}\le\frac12$. By \eqref{eq:Hbounds}, $6g^2p\,cn\le\frac{Ln^2\phi}{1+2\sigma}$. So $G_2>2Ln^2\bigl[\sigma-\frac\phi{2(1+2\sigma)}\bigr]$ and
+\[
+12(1+2\sigma)\sigma^2G_2>24Ln^2\sigma^2\Bigl[\sigma(1+2\sigma)-\frac\phi2\Bigr]=24Ln^2\sigma^2\Bigl[\frac12+\frac32\sigma-2\sigma^2\Bigr]\ge14.4\,Ln^2\sigma^2 ,
+\]
+while $\phi^2\le6\sigma^2\cdot1.9=11.4\,\sigma^2$. This proves \eqref{eq:goal}.
 
-Part (3) is the reason we work with $e>0$. The derivative estimate below holds on $G_e$, and Lyapunov stability
-needs it on a full neighbourhood of $E^*$, which $G_0$ is not.
+In all cases the right-hand side of \eqref{eq:Qb} is positive for $0<y\le1$: this is clear if $b_1\ge0$, and if $b_1<0$ it is greater than $\bigl(\sqrt{b_0}(1-y)-\sigma\sqrt{G_2}\,y\bigr)^2$ for $y<1$ and equal to $\sigma^2G_2>0$ for $y=1$. So $F_b>0$, and Proposition~\ref{prop:key} is proved. \qed
 
-\begin{lemma}\label{lem:bounds}
-Let $e\ge0$. On $G_e$:
-\begin{enumerate}
-\item $0<S$, $0<I$, $S+I\le N_e$ and $1\le u\le u_e$;
-\item $-bM(u-1)/u^2\le h\le H_e$ and $bM(u-1)/u^2\le bM/4<H_e$; hence $|h|\le H_e$;
-\item $uS^2\le\Psi_e$;
-\item $(u-1)/u^2\le\frac4{27}u$.
-\end{enumerate}
+%======================================================================
+\section{\texorpdfstring{Proof of Theorem~\ref{thm:main} for $\delta,r_1,r_2>0$}{Proof of the theorem for delta,r1,r2>0}}\label{sec:proof}
+%======================================================================
+
+We write $\mathbf x=(S,I,R,Z)$ and, from now on, $\tau=X+Z-1$, so $\tau'=-m\tau$ (this $\tau$ is not the one of Section~\ref{sec:key}). Let $G(\mathbf x)$ be the right-hand side of the equations for $S,I,R,Z$ in \eqref{eq:scaled} with $X=1-Z$. Along a solution of \eqref{eq:scaled},
+\begin{equation}\label{eq:pert}
+\mathbf x'=G(\mathbf x)+(0,0,0,m\hat b\tau I).
+\end{equation}
+The function $V$ is defined on the open convex set $\mathcal D=\{S,I,R>0,\ 0<Z<1\}$.
+
+\subsection{\texorpdfstring{The derivative of $V$ along solutions}{The derivative of V along solutions}}
+The boundaries of the pieces lie in the zero sets of $h_1=u$, $h_2=Y$ and $h_3=Y-T(u)$. These three functions are affine in $(S,I,R)$, and the closed pieces that contain a point are determined by the signs of $h_1,h_2,h_3$ there (negative, zero or positive).
+
+\begin{lemma}\label{lem:chain}
+Let $\mathbf x:[t_0,t_1]\to\mathcal D$ be $C^1$ and $\varphi(t)=V(\mathbf x(t))$. Then $\varphi$ is Lipschitz. Outside a countable set of times, $\varphi$ is differentiable and $\varphi'(t)=\nabla V_j(\mathbf x(t))\cdot\mathbf x'(t)$ for \emph{every}
+piece $j$ that contains $\mathbf x(t)$.
 \end{lemma}
 
 \begin{proof}
-(1) is clear. (2): $bI=u-1$, so $h=\rho-bM(u-1)/u^2$ with $0<\rho\le H_e$; also $u^2-4(u-1)=(u-2)^2\ge0$, and
-$H_e>bM$. (4): $4u^3-27(u-1)=(2u-3)^2(u+3)\ge0$. (3): Since $I\le N_e-S$, we have $uS^2\le f(S):=(1+b(N_e-S))S^2$ with
-$0\le S\le N_e$. If $bN_e\le2$, then $bS^2\le bN_eS\le2S$, so
-$N_e^2-f(S)=(N_e-S)(N_e+S-bS^2)\ge(N_e-S)^2\ge0$. If $bN_e>2$, put $w=1+bN_e$. Then
-$\frac{4w^3}{27b^2}-(w-bS)S^2=\frac{(3bS-2w)^2(3bS+w)}{27b^2}\ge0$, and $\frac{4w^3}{27b^2}=N_e^2\psi(bN_e)$.
+Let $\mathcal C\subset\mathcal D$ be a compact convex set that contains a neighbourhood of the curve. There is a constant $c$ with $|\nabla V_j|\le c$ on $\mathcal C\cap(\text{piece }j)$ for all $j$. On a segment in $\mathcal C$ each $h_\nu$ is affine, so it vanishes identically or at most once.
+So the segment splits into at most four closed segments, each contained in one piece. Hence $|V(\mathbf p)-V(\mathbf q)|\le c\,|\mathbf p-\mathbf q|$ on $\mathcal C$, and $\varphi$ is Lipschitz.
+
+Let $g_\nu(t)=h_\nu(\mathbf x(t))$. The exceptional set consists of the isolated zeros of $g_1,g_2,g_3$; it is countable. Let $t$ be another time. If $g_\nu(t)=0$, then $t$ is a limit of zeros of $g_\nu$, so $g_\nu'(t)=0$, that is, $\nabla h_\nu\cdot\mathbf x'(t)=0$. So on the line $\mathbf p(\epsilon)=\mathbf x(t)+\epsilon\,\mathbf x'(t)$
+all $h_\nu$ keep their signs for small $|\epsilon|$, and $\mathbf p(\epsilon)$ stays in every piece $j$ that contains $\mathbf x(t)$. Thus $V(\mathbf p(\epsilon))=V_j(\mathbf p(\epsilon))=V(\mathbf x(t))+\epsilon\,\nabla V_j(\mathbf x(t))\cdot\mathbf x'(t)+o(\epsilon)$ for each such $j$, and
+$|V(\mathbf x(t+\epsilon))-V(\mathbf p(\epsilon))|\le c\,|\mathbf x(t+\epsilon)-\mathbf p(\epsilon)|=o(\epsilon)$.
 \end{proof}
 
-\subsection{The Lyapunov function and the quadratic form}
-For $I>0$ let $J(I)=I-I^*-I^*\ln(I/I^*)+\frac b2(I-I^*)^2\ge0$. Then $J'(I)=1-I^*/I+b(I-I^*)=uz/I$, so
-$\frac{d}{dt}J(I)=uzq$. For $A>0$ define
+For $\mathbf x\in\mathcal D$ let
+\[
+W(\mathbf x)=\min\{-D_j(\mathbf x):\ \text{piece $j$ contains }\mathbf x\}.
+\]
+Every $\mathbf x\in\mathcal D$ satisfies \eqref{eq:con}. By \eqref{eq:D} and Proposition~\ref{prop:key}, $W>0$ on $\mathcal D$ except at $E^*$: if $F_j=0$, then $s=1$, $u=Y=0$ and hence $i=1$, and the last term of \eqref{eq:D} vanishes only for $v=1$. Moreover $W$ is lower semicontinuous, because the $D_j$ are
+continuous, the pieces are closed and there are only finitely many. So $W$ has a positive minimum on every compact subset of $\mathcal D$ that does not contain $E^*$.
+
+In $V$ only the mosquito terms contain $Z$, and $\frac{\partial V}{\partial Z}=\frac{\ah X^*}{mZ^*}\bigl(\frac{X^*}{1-Z}-\frac{Z^*}Z\bigr)$. With $\hat bX^*I^*=Z^*$, Lemma~\ref{lem:chain} and \eqref{eq:pert} give, outside a countable set of times,
+\begin{equation}\label{eq:Vdot}
+\frac d{dt}V(\mathbf x(t))=-W(\mathbf x(t))+\ah\,\tau\,i\,\Bigl(\frac{X^*}{1-Z}-\frac{Z^*}Z\Bigr).
+\end{equation}
+
+\subsection{The eventual region}
+\begin{lemma}\label{lem:region}
+Let $d,\rho_1,\rho_2\ge0$, and let a solution of \eqref{eq:scaled} start in $[0,\infty)^5$ with $I(0)+Z(0)>0$. There are $T_0>0$ and constants $S_->0$, $Z_+<1$ and $0<\varrho_-<\varrho_+$ such that for $t\ge T_0$
+\[
+S_-\le S,\qquad S+I+R\le2,\qquad Z\le Z_+,\qquad \tfrac12(1-Z_+)\le X\le2,\qquad \varrho_-\le Z/I\le\varrho_+ .
+\]
+\end{lemma}
+
+\begin{proof}
+We use two comparison facts. If $y'\le A-Cy$ with $C>0$ for large $t$, then $\limsup y\le A/C$. If $y>0$ and
+$y'\le A+Cy-Gy^2$ with $A,G>0$ for large $t$, then $\limsup y$ is at most the positive root of $A+Cy-Gy^2$. Let $\varepsilon>0$ be small and $t$ large.
+
+Since $(S+I+R)'\le1-(S+I+R)$, $\limsup(S+I+R)\le1$. Since $\tau\to0$, $Z\le1+\varepsilon$. From $S\le1+\varepsilon-I$ we get $I'\le B(1+\varepsilon)(1+\varepsilon-I)-\ah I$, so $\limsup I\le I_1=\frac B{B+\ah}$. Then $X=1-Z+\tau$ gives
+$Z'\le m\bigl(\hat b(1+\varepsilon-Z)(I_1+\varepsilon)-Z\bigr)$, so $\limsup Z\le\frac{\hat bI_1}{1+\hat bI_1}<1$. Choose $Z_+<1$ larger than this number. Next, $S'\ge1-(1+BZ_+)S$ gives $\liminf S\ge\frac1{1+BZ_+}$. The bounds for $X$ follow from $X=1-Z+\tau$.
+For $\varrho=Z/I$ and $\xi=I/Z$,
+\[
+\varrho'=m\hat bX+(\ah-m)\varrho-BS\varrho^2,\qquad \xi'=BS+(m-\ah)\xi-m\hat bX\xi^2 .
+\]
+For large $t$, $S$ and $X$ lie between positive constants, and the second comparison fact bounds $\varrho$ and $\xi$ from above.
+\end{proof}
+
+\subsection{Convergence and stability}\label{sec:end}
+Take a solution as in Lemma~\ref{lem:region}. For $t\ge T_0$, $\mathbf x(t)\in\mathcal D$. There $i\le2/I^*$, $1-Z\ge1-Z_+$ and $I/Z\le1/\varrho_-$, so the last term of \eqref{eq:Vdot} is at most $K_0|\tau(t)|=K_0|\tau(0)|e^{-mt}$ with a constant $K_0$. Integrating \eqref{eq:Vdot},
+\begin{equation}\label{eq:bound}
+V(\mathbf x(t))+\int_{T_0}^tW(\mathbf x(t'))\,dt'\ \le\ \bar V:=V(\mathbf x(T_0))+\frac{K_0|\tau(0)|}m\qquad(t\ge T_0).
+\end{equation}
+
+\emph{Persistence.} All terms of $V$ are nonnegative, so $\ell(I/I^*)\le\bar V$, and $I$ is bounded below by a positive constant. By Lemma~\ref{lem:region} the same holds for $Z$, and then for $R$, because $R'=\rho_1I-(1+\rho_2)R$. So for $t\ge T_1$, $\mathbf x(t)$ stays in a
+compact set $\mathcal C\subset\mathcal D$, where $|\mathbf x'|\le c$.
+
+\emph{Convergence.} Suppose that $\mathbf x(t)$ does not converge to $E^*$. Then there are $\varepsilon>0$ and times $t_n\ge T_1$ with $t_{n+1}\ge t_n+\frac\varepsilon c$ and $|\mathbf x(t_n)-E^*|\ge2\varepsilon$. On $[t_n,t_n+\frac\varepsilon c]$ the distance to $E^*$ is at least $\varepsilon$, so $W(\mathbf x(t))$ is at
+least a constant $c_\varepsilon>0$. Then $\int W=\infty$, which contradicts \eqref{eq:bound}. So $\mathbf x(t)\to E^*$, and $X=1-Z+\tau\to X^*$.
+
+\emph{Stability.} Let $\varepsilon>0$ be so small that the closed ball of radius $\varepsilon$ about $E^*$ in the coordinates $\mathbf x$ lies in $\mathcal D$. On this ball the last term of \eqref{eq:Vdot} is at most $K_1|\tau|$. Let $\kappa_\varepsilon>0$ be the minimum of $V$ on the sphere of radius $\varepsilon$. Choose
+$\epsilon_0\in(0,\varepsilon/2)$ such that $V(\mathbf x)+\frac{2K_1\epsilon_0}m<\kappa_\varepsilon$ if $|\mathbf x-E^*|\le\epsilon_0$. If the initial value has $|\mathbf x(0)-E^*|\le\epsilon_0$ and $|X(0)-X^*|\le\epsilon_0$, then $|\tau(0)|\le2\epsilon_0$, and as long as $\mathbf x(t)$ is in the ball, $V(\mathbf x(t))\le V(\mathbf x(0))+\frac{K_1|\tau(0)|}m<\kappa_\varepsilon$. So
+$\mathbf x(t)$ never reaches the sphere, and $|X(t)-X^*|\le|Z(t)-Z^*|+|\tau(t)|\le2\varepsilon$. This is Lyapunov stability. \qed
+
+%======================================================================
+\section{\texorpdfstring{The cases $r_2=0$, $r_1=0$ and $\delta=0$}{The cases r2=0, r1=0 and delta=0}}\label{sec:boundary}
+%======================================================================
+
+Let $V_0=\ell(i)+\frac1\zeta\ell(s)+\frac{\ah X^*}{mZ^*}\bigl[X^*\ell(x)+Z^*\ell(v)\bigr]$ and
+\[
+G_0=\frac1s+\frac{vs}i+\frac iv-3+\omega\,\frac{(s-1)^2}s+\frac{Z^*}{X^*}\,\frac{(v-1)^2}x .
+\]
+The first three terms of $G_0$ have product $1$, so $G_0\ge0$. If $G_0=0$, then $s=1$ (as $\omega>0$), $v=1$ and then $i=1$. We abbreviate $\Theta=\ah\tau i\bigl(\frac{X^*}{1-Z}-\frac{Z^*}Z\bigr)$. By the computation in the proof of Lemma~\ref{lem:D},
 \begin{equation}\label{eq:V0}
-V_0=\frac A2W^2+\frac{K}{2r_1}Y^2+J(I).
+\frac d{dt}V_0=-\ah G_0+\frac{\rho_2(R-R^*)}{I^*}\Bigl(1-\frac1s\Bigr)+\Theta ,
 \end{equation}
-For $\delta>0$ we take $A=K/\delta$. Then $V_0$ is, in our notation, the Lyapunov function of \cite{LOK}. For
-$\delta=0$, $A$ is chosen large in Lemma~\ref{lem:eta}. By \eqref{eq:id2} and \eqref{eq:id3}, the terms in $Yz$
-cancel and
-\begin{equation}\label{eq:id5}
-V_0'=-A\mu W^2-GY^2-Dz^2+(K-A\delta)Wz+u\beta Sz\varphi,\qquad G=\frac{Kg}{r_1}.
-\end{equation}
-Let $c>0$ and $V=V_0+\frac c2\varphi^2$. By \eqref{eq:id3}, \eqref{eq:id4} and \eqref{eq:id5},
-\begin{equation}\label{eq:Q}
--V'=Q_A-c\bh\varphi\tau,
-\end{equation}
-\begin{equation*}
-Q_A=Dz^2+A\mu W^2+GY^2+(c\mv u+ch\beta S)\varphi^2-(K-A\delta)Wz+\alpha\varphi(W-Y)-\gamma z\varphi,
-\end{equation*}
-where $\alpha=chK/u$ and $\gamma=chD/u+u\beta S$. For $\delta>0$ and $A=K/\delta$ the $Wz$ term vanishes, and
-completing the squares gives, with $P=A\mu=K\mu/\delta$,
-\begin{equation}\label{eq:sos}
-Q_A=D\Bigl(z-\frac{\gamma\varphi}{2D}\Bigr)^2+P\Bigl(W+\frac{\alpha\varphi}{2P}\Bigr)^2+G\Bigl(Y-\frac{\alpha\varphi}{2G}\Bigr)^2+\Phi\varphi^2,
-\end{equation}
-\begin{equation}\label{eq:Phi}
-\Phi=c\mv u+ch\beta S-\frac{\gamma^2}{4D}-\frac{\alpha^2}{4}\Bigl(\frac1P+\frac1G\Bigr)
-=c\mv u+\frac{ch\beta S}{2}-\frac{c^2h^2F}{4u^2}-\frac{u^2\beta^2S^2}{4D},
-\end{equation}
-using $1/P+1/G=\sigma/K$. The same formula for $\Phi$ (with $\sigma=r_1/g$) holds when $\delta=0$. In that case the $P$-square
-is absent and the $W$-terms are treated in Lemma~\ref{lem:eta}.
+for all $d,\rho_1,\rho_2\ge0$. (For $\rho_1>0$ the middle term is $\theta\ah Y(1-\frac1s)$.)
 
-\subsection{Positivity of $\Phi$ and the choice of $c$}
-For $e\ge0$ and $c>0$ let
-\begin{equation}\label{eq:kappa}
-\kappa_e(c)=c\mv-\frac2{27}c\beta bMN_e-\frac{c^2H_e^2F}{4}-\frac{\beta^2\Psi_e}{4D}.
-\end{equation}
+\subsection{\texorpdfstring{No loss of immunity: $\rho_2=0$, $\rho_1>0$, $d\geq0$}{No loss of immunity: rho2=0, rho1>0, d>=0}}
+The middle term of \eqref{eq:V0} vanishes, and $(S,I,X,Z)$ is a closed system. The argument of Section~\ref{sec:end} applies to $(S,I,Z)$ with $V_0$ and $\ah G_0$ in place of $V$ and $W$. So $(S,I,X,Z)\to(S^*,I^*,X^*,Z^*)$ and this equilibrium is stable. Then $(R-R^*)'=\rho_1(I-I^*)-(R-R^*)$ gives
+the same for $R$.
 
-\begin{lemma}\label{lem:Phi}
-On $G_e$, $\Phi\ge u\,\kappa_e(c)$.
+\subsection{\texorpdfstring{No recovery: $\rho_1=0$, $d,\rho_2\ge0$}{No recovery: rho1=0, d,rho2>=0}}
+Then $R^*=0$ and $R(t)=R(0)e^{-(1+\rho_2)t}$. On the set of Lemma~\ref{lem:region} the middle term of \eqref{eq:V0} is at most a constant times $R(t)$, which is integrable. So it can be treated like $\Theta$, and Section~\ref{sec:end} applies to $(S,I,Z)$ with $V_0$ and $\ah G_0$.
+
+\subsection{\texorpdfstring{No disease-induced death: $d=0$, $\rho_1,\rho_2>0$}{No disease-induced death: d=0, rho1,rho2>0}}
+Now $U=0$ and $u'=-u$ (the proof of Lemma~\ref{lem:coord} holds for $d=0$), so $u(t)=u(0)e^{-t}$. Put
+\[
+V_1=V_0+\frac{\theta\ah\zeta}{1+\rho_2}\,\Psi(0,Y),\qquad \psi(Y)=\Psi_Y(0,Y)=\begin{cases}Y,&Y\ge0,\\ Y/N(0,-Y),&Y\le0,\end{cases}
+\]
+with $N(0,z)=1-\frac23z+\frac\Gamma Lz\ge\frac13$ for $0\le z\le1$. The function $V_1$ is $C^1$. As in the proof of Lemma~\ref{lem:D}, with $\zeta(i-1-Y)=u-(s-1)-\Gamma Y$,
+\begin{gather}
+\frac d{dt}V_1=-W_1+\theta\ah\,\psi(Y)\,u+\Theta,\label{eq:V1}\\
+W_1=\ah\theta F_0+\ah\Bigl(\frac{vs}i+\frac iv-2\sqrt s\Bigr)+\ah\omega\frac{(s-1)^2}s+\ah\frac{Z^*}{X^*}\frac{(v-1)^2}x,\notag\\
+F_0(s,Y)=\frac{C(s)}\theta-Y\Bigl(1-\frac1s\Bigr)+\psi(Y)(s-1+\Gamma Y).\notag
+\end{gather}
+
+\begin{lemma}\label{lem:F0}
+There is $\varepsilon_1>0$ such that $F_0(s,Y)>0$ whenever $Y\ge-1$, $0<s\le1+\varepsilon_1+\zeta-\gamma Y$ and $(s,Y)\ne(1,0)$.
 \end{lemma}
 
 \begin{proof}
-A direct computation gives
-\[
-\Phi-u\kappa_e(c)=c\beta\Bigl(\frac{hS}2+\frac2{27}u\,bMN_e\Bigr)+\frac{c^2F}{4}\Bigl(uH_e^2-\frac{h^2}{u^2}\Bigr)
-+\frac{u\beta^2}{4D}\bigl(\Psi_e-uS^2\bigr).
-\]
-By Lemma~\ref{lem:bounds}, $hS\ge-bM\frac{u-1}{u^2}S\ge-bMN_e\frac{u-1}{u^2}\ge-\frac4{27}u\,bMN_e$; also
-$h^2/u^2\le h^2\le H_e^2\le uH_e^2$ and $uS^2\le\Psi_e$. So all three terms are nonnegative.
-\end{proof}
+For $Y\ge0$, $F_0=\frac{C(s)}\theta+Y\frac{(s-1)^2}s+\Gamma Y^2$, and no condition on $s$ is needed.
 
-\begin{lemma}\label{lem:c}
-Let $B_1=\mv-\frac2{27}a\Rq$ and $c=2B_1/(H^2F)$. Then $B_1>0$ and $\kappa_0(c)>0$. Hence there is $e_0>0$ with
-$\kappa_e(c)>0$ for $0\le e\le e_0$.
-\end{lemma}
-
-\begin{proof}
-Since $\beta bMN=KN=a\Rq$, we have $\kappa_0(c)=cB_1-c^2H^2F/4-\beta^2\Psi_0/(4D)=B_1^2/(H^2F)-\beta^2\Psi_0/(4D)$.
-With $x=\mv/a$ we have $B_1=a(x-2\Rq/27)$ and $\beta HN=a\Rq x/(x-1)$. Since $\Psi_0=N^2\psi(bN)$,
-$\kappa_0(c)>0$ is equivalent to $B_1>\beta HN\Lambda$, that is, to
-\[
-(x-\tfrac{2}{27}\Rq)(x-1)>\Rq\Lambda x.
-\]
-Let $y=x-1-\frac2{27}\Rq$. By \eqref{eq:star}, $y\ge\Rq\Lambda\ge0$, so $B_1=a(y+1)>0$ and
-$(x-\frac2{27}\Rq)(x-1)=xy+\frac2{27}\Rq\ge\Rq\Lambda x+\frac{2}{27}\Rq>\Rq\Lambda x$. The last claim follows because
-$e\mapsto\kappa_e(c)$ is continuous ($\psi$ is continuous).
-\end{proof}
-
-\subsection{A uniform bound}
-Fix $c$ as in Lemma~\ref{lem:c} and $e\in(0,e_0]$, and write $\kappa=\kappa_e(c)>0$. Put
-\[
-T=\frac{(cH_eD+u_e\beta N_e)^2}{4D}+\frac{c^2H_e^2K\sigma}{4},\qquad\theta=\frac{\kappa}{\kappa+2T}\in(0,1).
-\]
-On $G_e$, $|\gamma|\le cH_eD+u_e\beta N_e$ and $|\alpha|\le cH_eK$, so
-$\frac{\gamma^2}{4D}+\frac{\alpha^2}{4}\cdot\frac{\sigma}{K}\le T$. We use
-$(p-r)^2\ge\theta p^2-\frac{\theta}{1-\theta}r^2$, which holds because the difference of the two sides is
-$\bigl(\sqrt{1-\theta}\,p-r/\sqrt{1-\theta}\bigr)^2$, and $\frac{\theta}{1-\theta}=\frac{\kappa}{2T}$.
-
-\begin{lemma}\label{lem:eta}
-On $G_e$:
-\begin{enumerate}
-\item if $\delta>0$ and $A=K/\delta$: \ $Q_A\ge\theta(Dz^2+PW^2+GY^2)+\frac\kappa2\varphi^2$;
-\item if $\delta=0$ and $A\ge\max\bigl(\frac{2K^2}{\theta D\mu},\frac{4c^2H_e^2K^2}{\kappa\mu}\bigr)$: \
-$Q_A\ge\frac{\theta D}{2}z^2+\frac{A\mu}{2}W^2+\theta GY^2+\frac\kappa4\varphi^2$.
-\end{enumerate}
-In both cases there is $\eta>0$ with $Q_A\ge\eta\,(z^2+W^2+Y^2+\varphi^2)$ on $G_e$.
-\end{lemma}
-
-\begin{proof}
-(1) Apply the inequality above to the three squares in \eqref{eq:sos}. This gives
-$Q_A\ge\theta(Dz^2+PW^2+GY^2)+(\Phi-\frac{\kappa}{2T}T)\varphi^2$, and $\Phi\ge u\kappa\ge\kappa$ by
-Lemma~\ref{lem:Phi}.
-(2) Here $Q_A=A\mu W^2-W(Kz-\alpha\varphi)+\widetilde Q$ with
-$\widetilde Q=Dz^2+GY^2+(c\mv u+ch\beta S)\varphi^2-\alpha\varphi Y-\gamma z\varphi$. By Young's inequality and
-$(p-r)^2\le2p^2+2r^2$,
-$A\mu W^2-W(Kz-\alpha\varphi)\ge\frac{A\mu}2W^2-\frac{K^2z^2+\alpha^2\varphi^2}{A\mu}$. Completing squares in $z$ and $Y$
-gives $\widetilde Q=D(z-\frac{\gamma\varphi}{2D})^2+G(Y-\frac{\alpha\varphi}{2G})^2+\Phi\varphi^2$ with $\Phi$ as in
-\eqref{eq:Phi} for $\delta=0$, and as in (1), $\widetilde Q\ge\theta Dz^2+\theta GY^2+\frac\kappa2\varphi^2$. Finally
-$K^2/(A\mu)\le\theta D/2$ and $\alpha^2/(A\mu)\le c^2H_e^2K^2/(A\mu)\le\kappa/4$.
-\end{proof}
-
-\subsection{End of the proof}
-Fix $c$, $e$ and $A$ as above, and $\eta$ from Lemma~\ref{lem:eta}. Let $C=c^2\bh^2/(\eta\mv)$ and
-\[
-L=V_0+\frac c2\varphi^2+\frac C2\tau^2 ,
-\]
-a $C^1$ function on $\Om_I$. Each term is nonnegative, and $L=0$ exactly when $W=Y=z=\varphi=\tau=0$, that is,
-exactly at $E^*$. Write $|\xi|^2=z^2+W^2+Y^2+\varphi^2$. By \eqref{eq:Q}, \eqref{eq:id2}, Lemma~\ref{lem:eta} and
-$c\bh|\varphi\tau|\le\frac\eta2\varphi^2+\frac{c^2\bh^2}{2\eta}\tau^2$, we get on $G_e$
-\begin{equation}\label{eq:Ldot}
-L'\le-\eta|\xi|^2+c\bh|\varphi\tau|-C\mv\tau^2\le-\frac\eta2|\xi|^2-\frac{C\mv}2\tau^2.
+Let $Y=-y$ with $0<y\le1$ and $n_0=N(0,y)$. Then
+\begin{equation}\label{eq:F0}
+F_0=\frac{C(s)}\theta+y(s-1)\Bigl(\frac1s-\frac1{n_0}\Bigr)+\frac{\Gamma y^2}{n_0}.
 \end{equation}
+(i) If $\varepsilon_1$ is replaced by $0$, then $F_0>0$. Indeed $F_0\ge F_a$ with $r=1$ in \eqref{eq:Fa}, because $k^2-g^2=1$ and $\theta<1$; the constraint there is $s\le1+\Gamma$, which follows from $s\le1+\zeta+\gamma y$; and $F_a>0$ was proved in Section~\ref{sec:key} for
+every $g>0$.
+(ii) If $s<\frac{1-\theta}3$, then $F_0>0$ for all $y\in(0,1]$: we have $sC(s)\ge1-3s>\theta$ and $(s-1)(1-\frac s{n_0})\ge-1$, as $s\leq\frac13\le n_0$. So $sF_0>1-y\ge0$.
+(iii) Near $(1,0)$, $F_0=\frac3{4\theta}(s-1)^2+\Gamma y^2+O(|s-1|^3+y^3)$, so $F_0>0$ near $(1,0)$ except at this point.
 
-\emph{Stability.} By Lemma~\ref{lem:trap}(3), $U=\operatorname{int}G_e$ is an open neighbourhood of $E^*$. On $U$, $L$
-is $C^1$, $L(E^*)=0$, $L>0$ on $U\setminus\{E^*\}$, and $L'\le0$. By Lyapunov's stability theorem
-\cite[Ch.~4]{Khalil}, $E^*$ is stable.
+Suppose the lemma is false. Then there are $\varepsilon_n\to0$ and points $(s_n,Y_n)\neq(1,0)$ with $-1\le Y_n<0$, $0<s_n\le1+\varepsilon_n+\zeta-\gamma Y_n$ and $F_0(s_n,Y_n)\le0$. By (ii), $s_n\ge\frac{1-\theta}3$. A limit point $(\bar s,\bar Y)$ satisfies $\bar s\le1+\zeta-\gamma\bar Y$ and
+$F_0(\bar s,\bar Y)\le0$. By (i) (and $F_0=C/\theta$ for $Y=0$) it is $(1,0)$, which contradicts (iii).
+\end{proof}
 
-\emph{Attraction.} Let $\mathbf x(t)$ be a solution starting in $\Om$. By Lemma~\ref{lem:trap} there is a time $t_0$ with
-$\mathbf x(t)\in G_e$ for $t\ge t_0$. By \eqref{eq:Ldot}, $L(\mathbf x(t))$ is nonincreasing on $[t_0,\infty)$, and
-\[
-\int_{t_0}^\infty k(t)\,dt\le\frac{2L(\mathbf x(t_0))}{\min(\eta,C\mv)}<\infty,\qquad k=|\xi|^2+\tau^2 .
-\]
-On $G_e$ the quantities $S,I,R,X,Z,\rho$ are bounded (by $N_e$, $M+e$ and $H_e$), and so are
-$z$, $W$, $Y$, $\tau$, $\varphi$, $h$, $q$ and $u$.
-By \eqref{eq:id2}, \eqref{eq:id4} and $z'=I'=Iq$, the time derivatives of $z$, $W$, $Y$, $\tau$ and $\varphi$ are bounded
-too. Hence $|k'|\le\ell$ on $[t_0,\infty)$ for some constant $\ell>0$. A nonnegative function with finite integral and bounded derivative tends to
-$0$. Indeed, otherwise there are $\varepsilon>0$ and times $t_n\to\infty$, with $t_{n+1}>t_n+1$, such that
-$k(t_n)\ge\varepsilon$. Then $k\ge\varepsilon/2$ on $[t_n,t_n+\min(1,\varepsilon/(2\ell))]$ for each $n$, and the
-integral diverges. Hence $z,W,Y,\varphi,\tau\to0$. By the explicit inverse of the change of variables,
-$\mathbf x(t)\to E^*$. This proves Theorem~\ref{thm:main}. \qed
+By \eqref{eq:con}, $s\le1+u+\zeta-\gamma Y$. So, as soon as $|u(t)|\le\varepsilon_1$, Lemma~\ref{lem:F0} shows $W_1\ge0$, with equality only at $E^*$. The term $\theta\ah\psi(Y)u$ in \eqref{eq:V1} is bounded by a constant times $|u(0)|e^{-t}$ for $t\ge T_0$, so it is integrable and can be treated like $\Theta$. Section~\ref{sec:end} applies with
+$V_1$ and $W_1$ in place of $V$ and $W$ (for the stability part, $|u(0)|$ is small if the initial value is near $E^*$). This completes the proof of Theorem~\ref{thm:main}. \qed
 
 %======================================================================
-\section{What the theorem covers}\label{sec:scope}
+\section{Verification}\label{sec:verif}
 %======================================================================
 
-\subsection{An example}
-Time is in days. Take host life expectancy 50 years ($\mu=1/18250$), $\delta=10^{-3}$, a mean recovery time of 20 days
-($r_1=1/20$), a mean duration of immunity of 180 days ($r_2=1/180$), $N=1000$ ($\Lh=\mu N$), $\mv=1$, $M=5000$ ($\Lv=\mv M$),
-$\bh=10^{-3}$, and $\beta=4.08438\times10^{-5}$, chosen so that $\Rq=4$ ($\mathcal R_0=2$). Then $a=0.051055$,
-$bN=1$, $K/D=0.8$, $\delta/\mu=18.25$, $r_1/g=8.912$, $\Lambda=2.384$. The right-hand side of \eqref{eq:star} is
-$10.83$, and $\mv/a=19.59$, so Theorem~\ref{thm:main} applies. The endemic equilibrium is
-$E^*\approx(256.6,\ 26.40,\ 235.3,\ 4871.4,\ 128.6)$. Under the scaling of Corollary~\ref{cor:fast}, the theorem
-covers this example for mosquito life spans up to $1/(10.83\,a)\approx1.8$ days. As a consistency check
-(\emph{numerical only}), three numerical solutions from widely separated initial values approach $E^*$, with
-relative error below $10^{-10}$ at $t=3\times10^5$ days.
+The proof above is complete on paper. Because it has not been refereed, we also checked it by computer. These checks are not used in the proof.
 
-A mosquito life span of one or two days is much shorter than the values usually assumed for \emph{Anopheles}. The example
-shows what the theorem covers; it is not a claim about realistic malaria.
+\emph{Lean.} The file \texttt{RossMacdonaldAllParams.lean} (Lean~4, v4.37.0-rc2, Mathlib commit \texttt{0c200c9b54fe}) contains no
+\texttt{sorry}, and \texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. It was compiled on the author's PC. It proves:
+\begin{itemize}
+\item Proposition~\ref{prop:key}: $F_j>0$ on each of the five closed pieces, for all $d,\rho_1,\rho_2,\zeta>0$ and all $(s,u,Y)$ with \eqref{eq:con} except $(1,0,0)$. All inequalities of Section~\ref{sec:key} are included;
+\item the bounds $J\ge0$ and \eqref{eq:J} for the integral in pieces (IVa) and (IVb);
+\item the identity \eqref{eq:D}, as an algebraic identity between the vector field \eqref{eq:scaled} with $X=1-Z$ and arbitrary values of $\alpha,\Psi_u,\Psi_Y$;
+\item that $\alpha=\Phi'$, that the values in \eqref{eq:dPsi} are the partial derivatives of $\Psi$ in pieces (I), (II) and (III), and the formula for $\Psi_Y$ in piece (IV);
+\item part (i) of the proof of Lemma~\ref{lem:F0}.
+\end{itemize}
+\emph{Not formalised:} the formula for $\Psi_u$ in pieces (IVa) and (IVb) (differentiation under the integral sign), Lemma~\ref{lem:V}, and the arguments about solutions in Sections~\ref{sec:model},
+\ref{sec:proof} and~\ref{sec:boundary} (Lemma~\ref{lem:chain}, Lemma~\ref{lem:region}, convergence, stability, and the limit cases). For these parts the reader has to rely on the written proof.
 
-\subsection{Coverage (numerical only)}
-Table~\ref{tab:cov} reports floating-point scans, not proofs. We use three families of 150 random parameter sets
-each, all log-uniform, in units $\mu=N=M=1$, with $\beta M/(\bh N)\in[0.1,10]$:
-\emph{comparable rates} ($\delta,r_1,r_2,\mv\in[0.1,10]$, $\Rq\in[1.2,100]$);
-\emph{malaria-like, slow host demography} ($\mv\in[300,5000]$, $r_1\in[100,3000]$, $r_2\in[10,500]$,
-$\delta\in[0.1,30]$, $\Rq\in[1.6,100]$);
-\emph{fast} ($\delta,r_1,r_2\in[0.1,10]$, $\mv/a\in[3,1000]$, $\Rq\in[1.2,30]$).
-The column ``same $V$, $c$ tuned'' records whether the exact pointwise condition $\Phi>0$ holds on a finite grid of
-states for some $c$ in a finite list. This only estimates how much of the slack in \eqref{eq:star} comes from our
-estimates and how much is intrinsic to $V$. The column ``Theorem~\ref{thm:region}'' evaluates the hypotheses of that theorem.
+\emph{Exact symbolic checks} (SymPy). The program \texttt{check\_identities.py} compares the algebraic identities of Sections~\ref{sec:model}--\ref{sec:boundary}, as they are printed here, with
+expressions computed directly from \eqref{eq:model} and \eqref{eq:scaled} (84 checks). The programs \texttt{sym\_*.py} in the folder \texttt{checks/second} were written separately and check the same main identities. All checks passed.
 
-\begin{table}[h]
-\centering
-\begin{tabular}{lcccc}
-\toprule
-family & \eqref{eq:star} holds & same $V$, $c$ tuned (grid) & Theorem~\ref{thm:region} & \eqref{eq:star} or Theorem~\ref{thm:region} \\
-\midrule
-comparable rates & 2.7\% & 6.0\% & 84.0\% & 84.7\% \\
-malaria-like & 11.3\% & 14.7\% & 87.3\% & 88.7\% \\
-fast ($\mv/a\in[3,1000]$) & 84.0\% & 92.0\% & 88.7\% & 98.7\% \\
-\bottomrule
-\end{tabular}
-\medskip
-\caption{Fraction of random parameter sets covered (numerical only). The last two columns are new in version 2.0.0.}\label{tab:cov}
-\end{table}
-
-\begin{remark}[slack, numerical only]
-In the example above, the same $V$ with $c$ tuned on a grid satisfies the pointwise condition down to
-$\mv/a\approx8.5$, compared with $10.8$ in \eqref{eq:star}. This is a grid computation, not a proof.
-\end{remark}
-
-\subsection{Limits}
-By Remark~\ref{rem:simple}(i), Theorem~\ref{thm:main} never applies when $\mv/a<1+0.574\,\Rq$, that is, when the mean mosquito
-life span $1/\mv$ exceeds $(1/a)/(1+0.574\,\Rq)$, where $1/a$ is the mean time a host spends in the infectious class. The comparable-rates and malaria-like
-rows of Table~\ref{tab:cov} show that most of the sampled parameter sets outside the fast regime are not covered by it. Most of them are covered by Theorem~\ref{thm:region}; its own limits are discussed in Appendix~\ref{app:region}. Global stability of
-$E^*$ for all parameters with $\Rq>1$ remains open.
+\emph{Numerical tests.} Two separately written programs compute the derivative of $V$ along \eqref{eq:scaled} and look for states where it is not negative. One of them (\texttt{attack\_search.py}) does not use the formulas \eqref{eq:dPsi} and \eqref{eq:D}: it
+differentiates $V$ numerically from its definition. It was run on the author's PC for $4731$ parameter sets, with $d,\rho_1,\rho_2$ roughly between $10^{-8}$ and $10^8$, at $1.5\times10^8$ states. In $0.5\,\%$ of the states the sign could not be decided in double precision; a random sample of $6110$ of these was
+evaluated with $40$ digits. No state with a nonnegative derivative was found. The other program (\texttt{check\_theorem.py}) found none at $1.2\times10^7$ states of $3000$ random parameter sets.
+Near $E^*$, where double precision is not enough, the derivative was tested with $60$ digits. As positive controls, the same programs were run with $\Gamma/L$ replaced by $2\Gamma/L$ in $N$, and with $T$ replaced by $T/2$. Both changes produce states with a positive
+derivative, and both programs find them. The first program also finds such states for the function of version 2.0.0 at parameters outside its region. Finally, $166$ simulations of \eqref{eq:scaled} from extreme
+initial values, some of them with $d=0$, $\rho_1=0$ or $\rho_2=0$, all converged to $E^*$. These tests prove nothing, but they would probably have shown a mistake in the formulas.
 
 %======================================================================
-\section{Verification}
+\section{Use of AI}\label{sec:ai}
 %======================================================================
 
-The proof of Theorem~\ref{thm:main} is complete on paper. We also checked it by computer, as follows. (For
-Theorems~\ref{thm:cert} and~\ref{thm:region} the computer is part of the proof; see Appendices~\ref{app:cert} and~\ref{app:region}.)
+This work was carried out with substantial help from AI models (Claude, Anthropic). The author started the project, and planned and directed the work. He set its goal, had the status of the problem and the earlier
+work on it researched before any proof was attempted, organised the work in stages with separate AI sessions for research, orchestration and execution, asked for the results to be checked again before each new
+stage, decided at each stage whether and how to continue, and ran the computations on his own PC.
 
-\emph{Exact symbolic checks} (SymPy, all parameters symbolic). The first script
-(\texttt{check\_\allowbreak paper\_\allowbreak identities.py}) compares the algebraic identities of Sections~\ref{sec:model}--\ref{sec:proof} as they are printed here, with the derivatives
-computed directly from \eqref{eq:model} (52 checks). The second script
-(\texttt{sym\_check\_m2.py}) was written separately and earlier. It covers the same main identities and some auxiliary ones (40 checks). All checks passed.
-
-\emph{Exact rational tests} (\texttt{exact\_m2.py}). We used 140 random rational parameter sets satisfying \eqref{eq:star}
-(47 with $\delta=0$, 47 with $r_2=0$), up to four admissible values of $c$ for each, and states within the bounds of
-$G_0$, including extreme ones ($I$ from $10^{-30}N$ to $N$, $S$ down to $0$, $\rho$ from $0$ to its bound). Four
-inequalities were tested at about $5\times10^5$ triples (parameter set, $c$, state) each: $uS^2\le\Psi_0$;
-$\Phi\ge u\kappa_0(c)$; the positive definiteness of $Q_A$; and the bound of Lemma~\ref{lem:eta} with its right-hand side
-halved. In addition, $V'$ was computed directly from \eqref{eq:model} at $1.1\times10^5$ states with $X+Z=M$ and was
-always negative, and $\Phi\ge u\kappa_e(c)$ was tested at $4.8\times10^4$ points within the bounds of $G_e$ with $e>0$. There was no
-failure. These are tests, not part of the proof.
-
-\emph{Adversarial search} (\texttt{attack\_m2.py}). Local and global optimisers searched, in floating point, for
-parameters satisfying \eqref{eq:star} (including parameters at the threshold), values of $c$ with $\kappa_0(c)>0$, and
-states within the bounds of $G_0$ for which $Q_A$ is not positive definite or $V'\ge0$. This was done for $\delta>0$ and
-$\delta=0$, each with $r_2>0$ and $r_2=0$. The best candidates were re-checked in exact arithmetic, and none was a
-violation. As a control, when $\mv$ is allowed to fall below the threshold, by up to $90\%$, the same search finds
-violations.
-
-\emph{Lean.} The file \texttt{RossMacdonaldFast.lean} (Lean~4, v4.37.0-rc2, Mathlib commit \texttt{0c200c9b54fe})
-proves the following, with no \texttt{sorry}; \texttt{\#print axioms} reports only \texttt{propext},
-\texttt{Classical.choice} and \texttt{Quot.sound}:
-identities \eqref{eq:id3}, \eqref{eq:id4} (as identities between the chain-rule expressions) and \eqref{eq:id5};
-the derivative of $J$; the decomposition \eqref{eq:sos} and the positive definiteness of $Q_A$ when $\Phi>0$; the
-closed form \eqref{eq:Phi}; Lemma~\ref{lem:bounds}(3); Lemma~\ref{lem:Phi}; the algebra of Lemma~\ref{lem:c}; and,
-for $\delta>0$, the statement that \eqref{eq:star} gives a $c>0$ for which $Q_A$ is positive definite at every point
-satisfying the bounds of $G_0$. \emph{Not formalised:} the differential-equation part (Lemma~\ref{lem:trap},
-stability, convergence), the passage from $e=0$ to $e>0$, Lemma~\ref{lem:eta}, and the case $\delta=0$.
-
-%======================================================================
-\section{Use of AI}
-%======================================================================
-
-This work was carried out with substantial help from AI models (Claude, Anthropic). The author started the project, and
-planned and directed the work. He set its goal, had the status of the problem and the earlier work on it researched
-before any proof was attempted, organised the work in stages with separate AI sessions for research, orchestration and
-execution, asked for the results to be checked again before each new stage, decided at each stage whether and how to continue, and
-ran the computations on his own PC. An orchestrator instance (Claude Opus 5.5) proposed the Lyapunov function and a first
-version of the theorem, worked out the technical steps of each stage, reviewed every report, wrote its own check scripts and re-ran the scripts on a
-second machine. A worker instance (Claude Code) re-derived the proof step by step, strengthened the theorem, and wrote
-the other scripts, the Lean file and the first draft of this text.
-
-For Appendix~\ref{app:cert} (version 1.1.0), the worker searched for Lyapunov functions outside the fast regime, wrote a
-first certifier and obtained certificates at seven parameter points, each for a single mosquito speed. The orchestrator
-checked them with a second, separately written program, then found the function \eqref{eq:Vall}, whose derivative does not depend
-on the mosquito speed, wrote the programs in the folder \texttt{certificates} and the text of the appendix, and ran these programs on its own machine.
-
-For Appendix~\ref{app:region} (version 2.0.0), the orchestrator found the form \eqref{eq:VB} with two free functions, the function $\alpha$, and a first choice of $\beta_1$. The worker found
-that this choice fails at a corner of the parameter ranges, added the term with $c$, formulated the region \eqref{H1}--\eqref{H5}, wrote the proof and a first version of the program, ran it on the
-author's PC, and found Proposition~\ref{prop:obst}. The orchestrator re-derived the proof, found missing outward roundings (of the size of one unit in the last place) in
-the first program, wrote the corrected programs in the folder \texttt{region} and the text of the appendix, and ran these programs on its own machine. The region and the conclusion were the same.
+For the present proof, a worker instance (Claude Code) had shown for version 2.0.0 that a function $\Psi$ that is a sum of a function of $u$ and a function of $Y$ cannot work for all parameters, and had suggested a mixed term. An orchestrator instance
+(Claude Opus 5.5) then found the function \eqref{eq:Psi} and the proof of Proposition~\ref{prop:key}. The worker checked this proof line by line, wrote its own programs to attack it, formalised its core in Lean, and wrote full proofs of the steps in
+Sections~\ref{sec:proof} and~\ref{sec:boundary}. The orchestrator checked these proofs again and wrote the programs \texttt{check\_identities.py} and \texttt{check\_theorem.py} and this text.
 
 The author checked the reference list: he opened the links, saw that they work, and checked that the references are
 correct.
@@ -618,589 +663,10 @@ checked, and corrections are very welcome.
 \section{Data and code}
 %======================================================================
 
-All scripts, their outputs and the Lean file are available at
-\url{https://github.com/Bakeas/ross-macdonald-global-stability}: the
-symbolic checks, the exact rational tests, the adversarial search, the coverage scan with the example, and
-\texttt{RossMacdonaldFast.lean}. The programs, the exact data and the outputs of Appendix~\ref{app:cert} are in the folder
-\texttt{certificates}, and those of Appendix~\ref{app:region} in the folder \texttt{region}. The outputs were produced with Python~3.14, SymPy~1.14, NumPy~2.5 and SciPy~1.18,
-except the output of \texttt{check\_paper\_identities.py}, which comes from the second machine (Python~3.13, SymPy~1.14), and the outputs in \texttt{certificates} and \texttt{region}, which come from the
-orchestrator's machine (Python~3.13, NumPy~2.5, SciPy~1.18 and SymPy~1.14). Code is
+All files are available at \url{https://github.com/Bakeas/ross-macdonald-global-stability}. This version uses the Lean file \texttt{lean/RossMacdonaldAllParams.lean} and the folder \texttt{checks} with the programs of
+Section~\ref{sec:verif} and their outputs. The other folders (\texttt{scripts}, \texttt{outputs}, \texttt{region}, \texttt{certificates}) and \texttt{lean/RossMacdonaldFast.lean} belong to versions 1.0.0--2.0.0 and are not used here.
+The large search and two of its controls were run on the author's PC, the other programs in \texttt{checks} on the orchestrator's machine (Python~3.13, SymPy~1.14, NumPy~2.5, SciPy~1.18). Code is
 released under the MIT licence and text under CC BY~4.0.
-
-\appendix
-%======================================================================
-\section{Computer-assisted certificates for every mosquito speed}\label{app:cert}
-%======================================================================
-
-\emph{This appendix was added in version 1.1.0.} Theorem~\ref{thm:main} holds for all host parameters, but only for fast
-mosquitoes. Here we prove a complementary statement: the host parameters, $M$ and $b=\bh/\mv$ are fixed to explicit
-numbers, and the mosquito death rate $\mv$ is arbitrary. This is the scaling of Corollary~\ref{cor:fast}. The key
-inequality is proved by a computer program, in exact rational arithmetic and in floating-point arithmetic with outward
-rounding. The notation of this appendix is independent of Section~\ref{sec:proof}.
-
-\subsection{Scaled system and result}
-Measure time in units of $1/\mu$, hosts in units of $\Lh/\mu$ and mosquitoes in units of $M=\Lv/\mv$. Keeping the same
-letters for the scaled variables, \eqref{eq:model} becomes
-\begin{equation}\label{eq:scaled}
-\begin{aligned}
-S'&=1-BZS-S+\rho_2R, &\qquad X'&=m\,(1-X-\hat bXI),\\
-I'&=BZS-\hat aI, & Z'&=m\,(\hat bXI-Z),\\
-R'&=\rho_1I-\hat gR,
-\end{aligned}
-\end{equation}
-where $\hat a=1+d+\rho_1$, $\hat g=1+\rho_2$, $m=\mv/\mu$ is the scaled mosquito speed, and the vector
-\[
-p=(d,\rho_1,\rho_2,B,\hat b)=\Bigl(\frac\delta\mu,\ \frac{r_1}\mu,\ \frac{r_2}\mu,\ \frac{\beta M}\mu,\ \frac{\bh}{\mv}\,\frac{\Lh}{\mu}\Bigr)
-\]
-contains everything else. Then $\Rq=B\hat b/\hat a$, and $E^*=(S^*,I^*,R^*,X^*,Z^*)$ is given by Lemma~\ref{lem:eq}; it
-depends on $p$ only, not on $m$.
-
-\begin{theorem}[computer-assisted]\label{thm:cert}
-Let $p$ be one of the fifteen vectors of Table~\ref{tab:hosts}. Then, for \emph{every} $m>0$, the endemic equilibrium of
-\eqref{eq:scaled} is globally asymptotically stable with respect to all initial values in $[0,\infty)^5$ with
-$I(0)+Z(0)>0$.
-\end{theorem}
-
-\begin{corollary}\label{cor:open}
-Each vector $p_0$ of Table~\ref{tab:hosts} has an open neighbourhood $U\subset\R^5$ such that the conclusion of
-Theorem~\ref{thm:cert} holds for every $p\in U$ and every $m>0$. (The size of $U$ is not quantified.)
-\end{corollary}
-
-The first three vectors are one realistic malaria set with three values of the disease-induced death rate: host life
-expectancy $60$ years, recovery in $30$ days, immunity lasting $365$ days, and $\delta=10^{-5},10^{-4},10^{-3}$ per
-day. With the mosquito life span of $14$ days used for this set in PR~402, $\mv/a$ is about $2.1$, far below what
-\eqref{eq:star} requires.
-
-\subsection{The Lyapunov function}
-Put $\ell(x)=x-1-\ln x$, $N=S+I+R$, $N^*=S^*+I^*+R^*$ and
-\[
-u_1=\frac{N}{N^*}-1,\qquad u_2=\frac{R}{R^*}-1,\qquad u_3=\frac{I}{I^*}-1 .
-\]
-On $\{(S,I,R,Z):\ S,I>0,\ R\ge0,\ 0<Z<1\}$ let, with $X$ standing for $1-Z$,
-\begin{equation}\label{eq:Vall}
-V=\sum_{1\le k\le l\le3}c_{kl}\,u_ku_l+v_I\,\ell\Bigl(\frac I{I^*}\Bigr)+v_S\,\ell\Bigl(\frac S{S^*}\Bigr)
-+v_N\,\ell\Bigl(\frac N{N^*}\Bigr)+\frac{v_M}{m}\Bigl[X^*\ell\Bigl(\frac X{X^*}\Bigr)+Z^*\ell\Bigl(\frac Z{Z^*}\Bigr)\Bigr].
-\end{equation}
-The ten coefficients depend on $p$ but not on $m$. They are binary floating-point numbers, hence exact rational numbers,
-and are stored exactly in the data file \texttt{certified\_hosts.json}; Table~\ref{tab:coef} prints them for one vector.
-
-Let $F_S,F_I,F_R,F_Z$ be the right-hand sides of \eqref{eq:scaled} with $X=1-Z$, let $F_N=F_S+F_I+F_R$, and let
-$D=\nabla V\cdot(F_S,F_I,F_R,F_Z)$. Since $(X^*/X-Z^*/Z)=(Z-Z^*)/(XZ)$ when $X=1-Z$ and $X^*=1-Z^*$, the bracket in
-\eqref{eq:Vall} contributes
-\[
-\frac{v_M}{m}\Bigl(\frac{X^*}X-\frac{Z^*}Z\Bigr)F_Z=v_M\,\frac{(\hat bXI-Z)(Z-Z^*)}{XZ},
-\]
-and no other term of $V$ depends on $Z$. \emph{So $D$ does not contain $m$.} This property of the classical pair of
-logarithmic terms is what allows one certificate for all mosquito speeds. It is not new: the condition of PR~402 does not
-contain the mosquito parameters for the same reason.
-
-\subsection{The absorbing region}
-Let $Z_0=1$ and, for $k\ge0$, $I_{k+1}=BZ_k/(BZ_k+\hat a)$ and $Z_{k+1}=\hat bI_{k+1}/(\hat bI_{k+1}+1)$. Put
-$I_{\max}=I_{400}$, $Z_{\max}=Z_{400}<1$, $S_{\min}=1/(1+BZ_{\max})$, $R_{\max}=\rho_1I_{\max}/\hat g$ (the program uses the bound $R\le1+10^{-8}$ as well, which
-follows from $S+I+R\le1'$ below) and
-$N_{\min}=\max\{1/(1+d),\,1-dI_{\max}\}$. Let $\mathcal K$ be the set of $(S,I,R,Z)$ with
-\[
-S\ge S_{\min}',\quad 0\le I\le I_{\max}',\quad 0\le R\le R_{\max}',\quad 0\le Z\le Z_{\max}',\quad N_{\min}'\le S+I+R\le1',
-\]
-where a prime means that an upper bound is multiplied by $1+10^{-8}$ and a lower bound by $1-10^{-8}$. For all vectors of
-Table~\ref{tab:hosts}, $Z_{\max}'<1$. The set $\mathcal K$ does not depend on $m$.
-
-\begin{lemma}\label{lem:region}
-Let $m>0$ and let a solution of \eqref{eq:scaled} start in $[0,\infty)^5$ with $I(0)+Z(0)>0$. Then $S,I,R,X,Z>0$ for
-$t>0$, and there are $T>0$ and $0<\varrho_-<\varrho_+$ with $(S,I,R,Z)(t)\in\mathcal K$ and
-$\varrho_-\le Z(t)/I(t)\le\varrho_+$ for all $t\ge T$.
-\end{lemma}
-
-\begin{proof}
-Positivity is shown as in Remark~\ref{rem:simple}(iv). Put $\tau=X+Z-1$. Then $\tau'=-m\tau$, so $\tau\to0$, and
-$X=1-Z+\tau$. We use two comparison facts. If $y'\le A-Cy$ with $C>0$ for large $t$, then $\limsup y\le A/C$. If $y>0$ and
-$y'\le A+Cy-Gy^2$ with $A,G>0$ for large $t$, then $\limsup y$ is at most the positive root of $A+Cy-Gy^2$. Below, $e>0$ is
-arbitrarily small and $t$ is large, depending on $e$; at the end of each step $e\to0$.
-
-Since $N'=1-N-dI\le1-N$, $\limsup N\le1$. Since $Z\le1+\tau$, $\limsup Z\le Z_0$. If $\limsup Z\le Z_k$, then
-$I'\le B(Z_k+e)(1+e-I)-\hat aI$ gives $\limsup I\le I_{k+1}$, and then
-$Z'\le m\bigl(\hat b(1+e-Z)(I_{k+1}+e)-Z\bigr)$ gives $\limsup Z\le Z_{k+1}$. So $\limsup I\le I_{\max}$ and
-$\limsup Z\le Z_{\max}$. Next, $S'\ge1-(1+B(Z_{\max}+e))S$ gives $\liminf S\ge S_{\min}$;
-$R'\le\rho_1(I_{\max}+e)-\hat gR$ gives $\limsup R\le R_{\max}$; and $N'\ge1-(1+d)N$ (as $I\le N$) and
-$N'\ge1-N-d(I_{\max}+e)$ give $\liminf N\ge N_{\min}$. Every limit superior is strictly smaller than the primed bound and
-every limit inferior is strictly larger, so the solution is in $\mathcal K$ for large $t$.
-
-For $\varrho=Z/I$ and $\xi=I/Z$ we have the exact identities
-\[
-\varrho'=m\hat bX+(\hat a-m)\varrho-BS\varrho^2,\qquad \xi'=BS+(m-\hat a)\xi-m\hat bX\xi^2 .
-\]
-For large $t$, $S$ lies between $S_{\min}/2$ and $2$, and $X=1-Z+\tau$ lies between $(1-Z_{\max})/2$ and $2$. The second
-comparison fact bounds $\varrho$ and $\xi$ from above.
-\end{proof}
-
-\subsection{What the computer proves}\label{sec:certificate}
-The program \texttt{certify\_all\_speeds.py} proves the following for each vector $p$ of Table~\ref{tab:hosts}:
-\begin{itemize}
-\item[(C1)] $D<0$ at every point of $\mathcal K$ with $I,Z>0$ except $E^*$, and the Hessian of $D$ at $E^*$ is negative
-definite;
-\item[(C2)] the Hessian of $V-\frac{v_M}m[\dots]$ with respect to $(S,I,R)$ is positive definite at $E^*$;
-\item[(C3)] $v_I,v_S,v_M>0$ and $v_N\ge0$.
-\end{itemize}
-(C2) is Sylvester's criterion in exact rational arithmetic, and (C3) is read off. For (C1) consider
-\[
-P_1(S,I,R,\varrho)=S\varrho XN\,D\big|_{Z=\varrho I}\quad(0\le\varrho\le\kappa),\qquad
-P_2(S,Z,R,\xi)=S\xi XN\,D\big|_{I=\xi Z}\quad(0\le\xi\le1/\kappa),
-\]
-with a rational number $\kappa\ne Z^*/I^*$. Both are polynomials with rational coefficients. They are computed exactly,
-from $D$, with a small class for polynomials over $\mathbb Q$. Where $I,Z>0$, they have the sign of $D$. The program proves
-that $P_1$ and $P_2$ are negative on the \emph{closed} sets $\mathcal A_1$ and $\mathcal A_2$ which the conditions of
-$\mathcal K$ define in these coordinates, including the faces $\varrho=0$, $\xi=0$, $I=0$ and $Z=0$, except at $E^*$.
-
-\emph{Near $E^*$.} Let $P$ be the one of $P_1,P_2$ whose domain contains $E^*$, let $x^*$ be $E^*$ in its coordinates, and
-let $x=x^*+Tz$ with an invertible rational matrix $T$. The program checks exactly that $P(x^*)=0$ and $\nabla P(x^*)=0$. It expands the Hessian
-of $z\mapsto P(x^*+Tz)$ exactly and finds a rational $r>0$ such that, for $|z|_\infty\le r$, this matrix is strictly
-diagonally dominant with negative diagonal; each entry is bounded by its value at $0$ plus the sum of the absolute
-values of its other coefficients times the powers of $r$. Hence $P$ is strictly concave on the convex set
-$|T^{-1}(x-x^*)|_\infty\le r$, and $P<0$ there except at $x^*$. In these coordinates $P$ is $D$ times a positive function. Since $D$ and $\nabla D$ vanish at $E^*$
-and the change of coordinates is a local diffeomorphism there, the Hessian of $D$ at $E^*$ is negative definite too.
-
-\emph{Elsewhere.} On a box, a polynomial is a convex combination of its Bernstein coefficients, so it is at most the
-largest one. The program computes the Bernstein coefficients on a few root boxes exactly and rounds them up. Then it
-halves boxes by de Casteljau's algorithm, which only forms averages $(x+y)/2$; every average is rounded up, so every
-stored number is an upper bound of the exact coefficient. A box is dropped only if its largest coefficient is negative,
-or if it lies outside $\mathcal K$, or if it lies inside the set treated near $E^*$. The last two tests use outward
-rounding. The rounding is rigorous for IEEE double-precision arithmetic with rounding to nearest, without extended precision and without fused multiply--add, as NumPy performs it on
-x86-64 processors, and for the correctly rounded conversion of fractions to floating-point numbers in CPython. The proof for $p$ is complete when no box is left. Table~\ref{tab:hosts} lists the number of boxes; all
-fifteen proofs together take about half a minute.
-
-\subsection{Proof of Theorem~\ref{thm:cert}}\label{sec:certproof}
-Let $m>0$, take a solution as in Lemma~\ref{lem:region}, write $y=(S,I,R,Z)$, and let $t\ge T$. Let $\mathcal K_m$ be
-the set of points of $\mathcal K$ with $I,Z>0$ and $\varrho_-\le Z/I\le\varrho_+$.
-
-\emph{Boundedness of $V$.} $S,I,R$ do not depend on $X$, and $Z'=F_Z(y)+m\hat b\tau I$. Hence
-\[
-\frac{d}{dt}V(y(t))=D(y)+m\hat b\,\tau I\,\frac{\partial V}{\partial Z}(y)
-=D(y)+v_M\hat b\,\tau\Bigl(\frac{X^*I}{1-Z}-\frac{Z^*I}{Z}\Bigr).
-\]
-On $\mathcal K_m$ we have $1-Z\ge1-Z_{\max}'>0$ and $I/Z\le1/\varrho_-$, so the last term is at most $C|\tau|$. By (C1),
-$D\le0$, and $\int_T^\infty|\tau|\,dt<\infty$. So $V(y(t))\le\bar V$ for some constant $\bar V$.
-
-\emph{Persistence.} The quadratic part of $V$ is bounded below on $\mathcal K$, say by $-Q$, and by (C3) the other terms
-are nonnegative. So $v_I\,\ell(I/I^*)\le\bar V+Q$, and there is $\eta>0$ with $I(t)\ge\eta$ for $t\ge T$. Thus $y(t)$ stays
-in the compact set $\mathcal K_{m,\eta}=\mathcal K_m\cap\{I\ge\eta\}$.
-
-\emph{Attraction.} On $\mathcal K_{m,\eta}$ the function $-D$ is continuous, and by (C1) it is positive except at $E^*$. $V$ is bounded on
-$\mathcal K_{m,\eta}$, so integrating the identity above gives $\int_T^\infty(-D(y(t)))\,dt<\infty$. The derivative of
-$y$ is bounded, so $D(y(t))$ has a bounded derivative, and $D(y(t))\to0$ by the argument at the end of
-Section~\ref{sec:proof}. Every limit point of $y(t)$ lies in $\mathcal K_{m,\eta}$ and is a zero of $D$, so it is
-$E^*$. Hence $y(t)\to(S^*,I^*,R^*,Z^*)$ and $X=1-Z+\tau\to X^*$.
-
-\emph{Stability.} Let $J$ be the Jacobian of $F=(F_S,F_I,F_R,F_Z)$ and $\mathcal H$ the Hessian of $V$ at $E^*$. Since
-$F$ and $\nabla V$ vanish at $E^*$, the Hessian of $D$ there is $\mathcal HJ+J^{\mathsf T}\mathcal H$, which is negative
-definite by (C1). The matrix $\mathcal H$ is block diagonal, with the matrix of (C2) and the positive number
-$\frac{v_M}m(\frac1{X^*}+\frac1{Z^*})$ as blocks, so it is positive definite. Hence $J$ is Hurwitz
-\cite[Ch.~4]{Khalil}. In the coordinates $(y,\tau)$ the Jacobian of \eqref{eq:scaled} at $E^*$ is block triangular with
-diagonal blocks $J$ and $-m$, so it is Hurwitz too, and $E^*$ is locally asymptotically stable \cite[Ch.~4]{Khalil}. With attraction,
-this proves Theorem~\ref{thm:cert}. \qed
-
-\subsection{Proof of Corollary~\ref{cor:open}}
-Keep the coefficients $c_{kl},v_I,v_S,v_N,v_M$ and the number $\kappa$ of $p_0$. For $p$ near $p_0$ we have $\Rq>1$, and
-$E^*$, the coefficients of $P_1$ and $P_2$, and the exact bounds that define $\mathcal A_1$ and $\mathcal A_2$ depend
-continuously on $p$. (The rounded bounds of the program are used only for $p=p_0$, where they give larger sets.) (C3) does not depend on $p$, and (C2) holds near $p_0$ by continuity. Suppose that there were
-$p_n\to p_0$ and, for a fixed $i\in\{1,2\}$, points $x_n\in\mathcal A_i(p_n)$ different from $E^*(p_n)$ with
-$P_i(x_n;p_n)\ge0$. The $x_n$ are bounded, so we may assume $x_n\to x$. Then $x\in\mathcal A_i(p_0)$ and
-$P_i(x;p_0)\ge0$, so $x$ is $E^*(p_0)$ and $P_i$ is the polynomial $P$ of Section~\ref{sec:certificate}. But $P$ and its
-gradient vanish at $E^*(p_n)$, and its Hessian at $E^*(p_0)$ is negative definite. By Taylor's formula there are
-$k,r>0$ with $P(y;p_n)\le-k|y-E^*(p_n)|^2$ for $|y-E^*(p_n)|\le r$ and all large $n$. This contradicts $P(x_n;p_n)\ge0$.
-So (C1) holds for all $p$ near $p_0$, and the proof of Theorem~\ref{thm:cert} applies. \qed
-
-\begin{table}[t]
-\centering\small
-\setlength{\tabcolsep}{3.2pt}
-\begin{tabular}{lrrrrrrrrr}
-\toprule
- & $d$ & $\rho_1$ & $\rho_2$ & $B$ & $\hat b$ & $\Rq$ & $X^*/Z^*$ & \eqref{eq:star} & boxes \\
-\midrule
-malaria, $10^{-5}$ & 0.219 & 730 & 60 & 32850 & 4.2 & 188.7 & 3.16 & 383 & 3600 \\
-malaria, $10^{-4}$ & 2.19 & 730 & 60 & 32850 & 4.2 & 188.2 & 3.63 & 409 & 1890 \\
-malaria, $10^{-3}$ & 21.9 & 730 & 60 & 32850 & 4.2 & 183.3 & 8.35 & 596 & 1340 \\
-random 1 & 0.51046348 & 1561.0849 & 75.079725 & 2296.8636 & 1.3604556 & 2 & 33.4 & 4.82 & 11320 \\
-random 2 & 29.8594 & 116.648 & 12.1015 & 988.262 & 3.5451773 & 23.75 & 11.8 & 76.4 & 1288 \\
-random 3 & 12.338508 & 2747.838 & 335.06366 & 4701.8269 & 4.7605729 & 8.106 & 5.3 & 18.5 & 1032 \\
-P1 & 1366.9302 & 5951.6424 & 36513.688 & 4206.6509 & 13700.072 & 7874 & 0.1 & $4.0\cdot10^{6}$ & 7450 \\
-P1 & 1366.9302 & 5951.6424 & 36513.688 & 7648.4562 & 1370.0072 & 1432 & 1 & $2.7\cdot10^{5}$ & 5714 \\
-P1 & 1366.9302 & 5951.6424 & 36513.688 & 42066.509 & 137.00072 & 787.4 & 10 & $6.1\cdot10^{4}$ & 7554 \\
-P2 & 734.69388 & 6067.0272 & 8095.2381 & 72650.419 & 7365.4624 & 78700 & 0.1 & $3.4\cdot10^{7}$ & 2370 \\
-P2 & 734.69388 & 6067.0272 & 8095.2381 & 132091.67 & 736.54624 & 14300 & 1 & $2.0\cdot10^{6}$ & 1148 \\
-P2 & 734.69388 & 6067.0272 & 8095.2381 & 726504.19 & 73.654624 & 7866 & 10 & $3.6\cdot10^{5}$ & 2419 \\
-P3 & 117.5 & 1131.5 & 53500 & 132.21154 & 1289.2115 & 136.4 & 0.1 & 3312 & 3923 \\
-P3 & 117.5 & 1131.5 & 53500 & 240.38462 & 128.92115 & 24.79 & 1 & 248 & 3870 \\
-P3 & 117.5 & 1131.5 & 53500 & 1322.1154 & 12.892115 & 13.64 & 10 & 84.6 & 6256 \\
-\bottomrule
-\end{tabular}
-
-\medskip
-\caption{The vectors $p$ of Theorem~\ref{thm:cert}. The entries of $p$ are exact decimal numbers; $\Rq$ and $X^*/Z^*$ are
-rounded. The column \eqref{eq:star} gives the smallest $\mv/a$ for which Theorem~\ref{thm:main} applies to the same $p$;
-Theorem~\ref{thm:cert} has no condition on $\mv$. ``Malaria'' is the set described in the text, with $\delta$ per day.
-``Random'' are three malaria-like sets from a random scan. ``P1'', ``P2'', ``P3'' are built from the three ``failing
-points'' of PR~402, which fix the host quantities, each with three values of $X^*/Z^*$.}\label{tab:hosts}
-\end{table}
-
-\begin{table}[t]
-\centering\small
-\begin{tabular}{llll}
-\toprule
-$c_{11}$ & \texttt{0.10977908527188313} & $c_{33}$ & \texttt{-1.9481133189179594e-05} \\
-$c_{12}$ & \texttt{-0.0078868830364644156} & $v_I$ & \texttt{4.9417474150358426e-05} \\
-$c_{13}$ & \texttt{-3.4632897534011519e-05} & $v_S$ & \texttt{3.7817075786373522e-05} \\
-$c_{22}$ & \texttt{0.0054433965530203505} & $v_N$ & \texttt{0.005643401903875969} \\
-$c_{23}$ & \texttt{-0.00011426593460893155} & $v_M$ & \texttt{1} \\
-\bottomrule
-\end{tabular}
-
-\medskip
-\caption{Coefficients of \eqref{eq:Vall} for the malaria vector with $\delta=10^{-3}$ per day. Each printed number
-identifies one binary floating-point number, which is the exact coefficient. ($c_{33}<0$ is allowed: (C2) concerns the
-whole host part of $V$.)}\label{tab:coef}
-\end{table}
-
-\subsection{How the functions were found, checks and limits}
-\emph{Search.} How the coefficients were found plays no role in the proof. A linear program fitted them to sampled states
-(\texttt{find\_coefficients.py}); when the certifier failed, states from the remaining boxes were added and the program was
-solved again. An earlier search used the term $\ell(Z/Z^*)$ and products with $Z-Z^*$ instead of the pair in
-\eqref{eq:Vall}. It gave certificates at seven parameter points, each for a single value of $\mv$, and failed at five
-other points. Up to rounding of the parameters, Theorem~\ref{thm:cert} covers all twelve points. In that earlier search, one function passed a
-linear program on samples and a local adversarial search, but a rigorous check then found a state of the region where its
-derivative is positive. Sampling alone is not reliable here; PR~402 reports the same experience.
-
-\emph{Random vectors (computer-assisted).} The same search was run on random vectors from the first two families of
-Table~\ref{tab:cov}, 50 with comparable rates and 50 malaria-like, rounded to six significant digits. It found a certified function
-for all of them. Each certificate proves the conclusions of Theorem~\ref{thm:cert} and Corollary~\ref{cor:open} for its
-vector; the data are in \texttt{random\_comparable.json} and \texttt{random\_malaria.json}. (Condition~\eqref{eq:star} holds for $2.7\%$ and $11.3\%$
-of the sets of these families in Table~\ref{tab:cov}.) This says nothing about vectors that were not tried. In a much wider family,
-which includes $\delta=0$ and $\Rq$ close to $1$, the same search often failed; we do not know whether functions of this form exist there.
-
-\emph{Checks.} \texttt{check\_all\_speeds.py} is a separate program with its own formulas. For every vector and for
-$m\in\{10^{-3},1,30,10^3,10^6\}$ it differentiates $V$ numerically along \eqref{eq:scaled} with $X=1-Z$ at random states of
-$\mathcal K$, and it solves the five-dimensional system \eqref{eq:scaled} from extreme initial values. All
-derivatives were negative and all solutions approached $E^*$. It also changes coefficients on purpose, so that the
-derivative becomes positive somewhere; the certifier refused all these functions. These are tests, not part of the proof.
-
-\emph{Limits.} The result covers explicit vectors, with neighbourhoods of unknown size. The
-coefficients were found for each vector separately, and we have no formula for them; Appendix~\ref{app:region} gives a formula on a region of host parameters. Global stability for all parameters
-remains open. The program has not been checked by a specialist.
-
-\subsection{Relation to PR 402 and to the draft of M. Tarek}\label{sec:relation}
-Certificates at given parameters were introduced for this problem in PR~402, and they are also part of the draft
-\cite{Tarek}. The function \eqref{eq:Vall} is close to the one used there: the logarithmic terms of $S,I,X,Z$ and
-the quadratic terms in $N$ and $R$ appear in both. Here the weights of $\ell(S/S^*)$, $\ell(I/I^*)$ and of the mosquito
-pair are independent, the quadratic form also contains $I$, and the term $\ell(N/N^*)$ is added; the shifted logarithmic
-term in $R$ of \cite{Tarek} is not used. The certifier is new. We compare the results as follows.
-\begin{itemize}
-\item \emph{Malaria, $\delta=10^{-5}$ and $10^{-4}$ per day.} PR~402 certified these sets by its one-variable condition. That condition
-does not contain the mosquito parameters, so it already gives every mosquito speed. Our certificates are independent
-confirmations.
-\item \emph{Malaria, $\delta=10^{-3}$ per day.} PR~402 and \cite{Tarek} state global stability for this set, by a
-four-dimensional certificate. In the public code of \cite{Tarek} this certificate is computed for $X^*=Z^*$, while the
-stated malaria set has $X^*/Z^*\approx8.35$. In our numerical tests their function also works at the stated value. If we
-read the code correctly, Table~\ref{tab:hosts} gives the first rigorous certificate at the stated mosquito
-values.
-\item \emph{P1.} The vector with $X^*/Z^*=1$ is, up to rounding, the point of Theorem~7 of PR~402; our certificate is an
-independent confirmation. The other two vectors are new, as far as we know.
-\item \emph{P2 and P3.} PR~402 reports no certificate at P2 and one on a truncated region at P3. Our six
-certificates were new in version 1.1.0, as far as we know.
-\item \emph{Random 1--3.} These sets were not considered in PR~402. A floating-point evaluation with our own code suggests
-that its one-variable condition holds there.
-\end{itemize}
-
-%======================================================================
-\section{One explicit function for a region of host parameters and every mosquito}\label{app:region}
-%======================================================================
-
-\emph{This appendix is new in version 2.0.0.} Appendix~\ref{app:cert} treats one parameter vector at a time, with
-coefficients found by a search. Here one explicit function works for all mosquito parameters and for all host parameters in an
-explicit region. Again one inequality is proved by a computer program. We use the scaled system
-\eqref{eq:scaled} and the numbers $d,\rho_1,\rho_2,B,\hat a,\hat b,m$ of Appendix~\ref{app:cert}; the other notation is
-independent.
-
-\subsection{Result}
-\begin{theorem}[computer-assisted]\label{thm:region}
-Let all parameters of \eqref{eq:model} be positive, let $\Rq>1$, and assume
-\begin{align}
-&N/S^*\le100 \quad(\text{this holds whenever }\Rq\le100),\tag{H1}\label{H1}\\
-&r_2\le325\,\mu,\tag{H2}\label{H2}\\
-&\delta r_2\le29.3\,\mu\,(\mu+r_2)\quad(\text{this holds whenever }\delta\le29.3\,\mu),\tag{H3}\label{H3}\\
-&\delta+r_1\ge0.2796\,(\mu+r_2),\tag{H4}\label{H4}\\
-&\delta r_2\le21.37\,\mu\,(\mu+\delta+r_1+r_2).\tag{H5}\label{H5}
-\end{align}
-Then $E^*$ is globally asymptotically stable with respect to all initial values in $[0,\infty)^5$ with $I(0)+Z(0)>0$.
-\end{theorem}
-
-By Lemma~\ref{lem:eq}, $N/S^*=\Rq/(1+bI^*)=\Rq X^*/M<\Rq$. The mosquito parameters $\Lv,\beta,\bh,\mv$ enter the hypotheses
-only through $\Rq$ and $N/S^*$; there is no condition on the mosquito life span.
-
-\begin{corollary}\label{cor:ranges}
-Suppose that the host life expectancy $1/\mu$ is between $50$ and $80$ years, the mean recovery time $1/r_1$ between $14$ and
-$200$ days, the mean duration of immunity $1/r_2$ between $90$ days and $10$ years, and $\delta$ between $10^{-5}$ and
-$10^{-3}$ per day. If $1<\Rq\le100$, then $E^*$ is globally asymptotically stable, for all mosquito parameters.
-\end{corollary}
-
-\begin{proof}
-With $365$ or $365.25$ days in a year, $0.1825\le\delta/\mu\le29.22$, $r_1/\mu\ge91.25$ and $r_2/\mu\le324.7$. This gives
-\eqref{H2} and \eqref{H3}. Next, $(\delta+r_1)/(\mu+r_2)\ge91.43/325.7>0.2807$. The quotient
-$\delta r_2/(\mu(\mu+\delta+r_1+r_2))$ increases with $\delta$ and $r_2$ and decreases with $r_1$, so it is at most
-$29.22\cdot324.7/446.17<21.27$.
-\end{proof}
-
-\subsection{The function}
-Put $s=S/S^*$, $i=I/I^*$, $r=R/R^*$, $v=Z/Z^*$, $x=X/X^*$, $Y=r-1$, $\ell(y)=y-1-\ln y$ and
-\begin{equation}\label{eq:Bnot}
-\begin{gathered}
-\zeta=\frac{I^*}{S^*},\quad \chi=\frac{d+\rho_1}{1+\rho_2},\quad \gamma=\chi\zeta,\quad\Gamma=(1+\chi)\zeta,\quad
-U=\frac{d\rho_2\,\zeta}{1+\rho_2},\quad \omega=\frac1{\hat a\zeta},\\
-\theta=\frac{\rho_1\rho_2}{(1+\rho_2)\hat a}\in(0,1),\qquad\nu=\frac{1}{S^*}-1,\qquad u=(s-1)+\zeta\,(i-1+\chi Y).
-\end{gathered}
-\end{equation}
-(In the original units, $\nu=N/S^*-1$.) Define continuous functions $\alpha$ on $\R$ and $\beta_1$ on $[-1,\infty)$ by
-\begin{equation}\label{eq:ab}
-\begin{aligned}
-\alpha(u)&=\frac{2(\sqrt{1+u}-1)}{1-u/U}\ \text{ if }0<u<U-2\sqrt U,\qquad \alpha(u)=u\ \text{ otherwise};\\
-\beta_1(Y)&=\frac{Y}{1+Y}\ \text{ if }Y>0,\qquad \beta_1(Y)=Y+c\,Y^2(1+Y)\ \text{ if }Y\le0,
-\end{aligned}
-\end{equation}
-where $c=\frac32$ if $I^*>10\,S^*$ and $c=0$ otherwise. On $\{S,I>0,\ R\ge0,\ 0<Z<1\}$ let, with $X$ standing for $1-Z$,
-\begin{equation}\label{eq:VB}
-V=\ell(i)+\frac1\zeta\,\ell(s)+\frac{\hat aX^*}{m\,Z^*}\bigl[X^*\ell(x)+Z^*\ell(v)\bigr]
-+\theta\hat a\Bigl[\frac1U\int_0^u\alpha(w)\,dw+\frac{\zeta}{1+\rho_2}\int_0^Y\beta_1(w)\,dw\Bigr].
-\end{equation}
-
-The formula $\alpha$ is the smaller of $u$ and $2(\sqrt{1+u}-1)/(1-u/U)$ on $0<u<U$: with $p=\sqrt{1+u}-1$ we have $u=p^2+2p$, so
-\begin{equation}\label{eq:alpha}
-u-\frac{2p}{1-u/U}=\frac{p^2-u^2/U}{1-u/U},\qquad\text{and}\quad p\ge\frac u{\sqrt U}\iff\sqrt{1+u}+1\le\sqrt U\iff u\le U-2\sqrt U .
-\end{equation}
-Hence $\alpha$ is continuous and $\alpha\le u$. It has the sign of $u$, and $\beta_1(Y)$ has the sign of $Y$, because $1+cY(1+Y)\ge1-\frac c4>0$ on
-$[-1,0]$. So the five groups of terms of $V$ are nonnegative, and $V=0$ only at $E^*$. Near $E^*$, $V$ is $C^2$, since
-$\alpha'(0)=\beta_1'(0)=1$, and its Hessian there is positive definite: in the variables $(s,i,r,v)$ it is a diagonal matrix with
-positive entries plus a nonnegative multiple of $\nabla u\,\nabla u^{\mathsf T}$.
-
-\begin{lemma}\label{lem:Bid}
-\begin{enumerate}
-\item $\nu=U+\Gamma=\zeta\bigl(1+d+\frac{\rho_1}{1+\rho_2}\bigr)$, and $u-U=(P-1)/S^*$ with
-$P=S+I+\bigl(1+\frac d{\rho_1}\bigr)R$.
-\item Along \eqref{eq:scaled}, $u'=-u-UY$ and $P'=1-P-\frac{d\rho_2}{\rho_1}R$.
-\item Let $D$ be the derivative of $V$ along \eqref{eq:scaled} with $X=1-Z$. Then $D=-\hat a\,(\mathcal B-\theta L)$ with
-\begin{align*}
-\mathcal B&=\frac1s+\frac{vs}i+\frac iv-3+\omega\,\frac{(s-1)^2}s+\frac{Z^*}{X^*}\,\frac{(v-1)^2}x,\\
-L&=Y\Bigl(1-\frac1s\Bigr)-\alpha(u)\Bigl(Y+\frac uU\Bigr)+\zeta\,\beta_1(Y)\,(i-r).
-\end{align*}
-\end{enumerate}
-In particular $D$ does not contain $m$.
-\end{lemma}
-
-\begin{proof}
-At $E^*$ we have $BZ^*S^*=\hat aI^*$, $\rho_1I^*=(1+\rho_2)R^*$, $\hat bX^*I^*=Z^*$, $\rho_2R^*=\theta\hat aI^*$ and
-$1=S^*+\hat aI^*-\rho_2R^*$. Dividing \eqref{eq:scaled} by the equilibrium values gives
-\begin{equation}\label{eq:Bfield}
-s'=1-s+\hat a\zeta\,(1-vs+\theta Y),\quad i'=\hat a(vs-i),\quad Y'=(1+\rho_2)(i-r),\quad v'=m(xi-v).
-\end{equation}
-(1) $1/S^*-1=(\hat aI^*-\rho_2R^*)/S^*=\zeta\bigl(\hat a-\frac{\rho_1\rho_2}{1+\rho_2}\bigr)=\zeta\bigl(1+d+\frac{\rho_1}{1+\rho_2}\bigr)$,
-which is $U+\Gamma$. Both sides of the second formula are affine in $(S,I,R)$ with the same coefficients of $S,I$ and $R$; at
-$S=I=R=0$ they are $-1-\Gamma-U$ and $-1/S^*$, which agree.
-(2) By \eqref{eq:Bfield}, $u'=1-s-\hat a\zeta(i-1)+\hat a\zeta\theta Y+\zeta(d+\rho_1)(i-1-Y)=-(s-1)-\zeta(i-1)-\zeta\chi Y-UY$, where we used
-$(d+\rho_1)-\theta\hat a-\chi=\frac{d\rho_2}{1+\rho_2}$. The formula for $P'$ follows from \eqref{eq:scaled}.
-(3) Divide all contributions by $\hat a$. The term $\ell(i)$ gives $vs-i-\frac{vs}i+1$. The term $\frac1\zeta\ell(s)$ gives
-$(1-\frac1s)(1-vs+\theta Y)-\omega\frac{(s-1)^2}s$. The bracket gives
-$X^*(\frac1x-\frac1v)(xi-v)=i-\frac iv+\frac{1-v}x$, because $X^*x=1-Z^*v$; moreover
-$\frac{1-v}x=1-v-\frac{Z^*}{X^*}\frac{(v-1)^2}x$. By (2), the two integrals give $-\theta\alpha(u)(\frac uU+Y)$ and
-$\theta\zeta\beta_1(Y)(i-r)$. The sum is $-\mathcal B+\theta L$.
-\end{proof}
-
-The three logarithmic groups are the classical Volterra part. The quantity $P$ and the identity for $P'$ are from PR~220.
-
-\subsection{The eventual region}
-\begin{lemma}\label{lem:Breg}
-Let $m>0$ and let a solution of \eqref{eq:scaled} start in $[0,\infty)^5$ with $I(0)+Z(0)>0$. Then $S,I,R,X,Z>0$ for
-all positive times, and for every $\varepsilon>0$ the inequalities
-\[
-u\le U+\varepsilon,\qquad \zeta i\le\nu,\qquad \zeta v\le\nu,\qquad S\ge S_-,\qquad Z\le Z_+,\qquad \varrho_-\le Z/I\le\varrho_+
-\]
-hold from some time on, with constants $S_->0$, $Z_+<1$ and $0<\varrho_-<\varrho_+$.
-\end{lemma}
-
-\begin{proof}
-The proof of Lemma~\ref{lem:region} does not use Table~\ref{tab:hosts}. It gives positivity, $S_-$, $Z_+$, $\varrho_\pm$, and
-$\limsup I\le I_k$, $\limsup Z\le Z_k$ for every $k$. The sequences $I_k,Z_k$ decrease to the positive solution of
-$I=BZ/(BZ+\hat a)$, $Z=\hat bI/(\hat bI+1)$, which is $I_\infty=(B\hat b-\hat a)/(\hat b(B+\hat a))$ and
-$Z_\infty=\hat bI_\infty/(1+\hat bI_\infty)$. By Lemma~\ref{lem:eq},
-$I^*=(B\hat b-\hat a)/\bigl(\hat b(\hat a+B(1+d+\frac{\rho_1}{1+\rho_2}))\bigr)<I_\infty$ and $S^*=\hat a(1+\hat bI^*)/(B\hat b)$. Since
-$1-I_\infty=\hat a(1+\hat bI_\infty)/(B\hat b)>S^*$, we get $I_\infty<1-S^*=\nu S^*$, that is, $\zeta I_\infty/I^*<\nu$. Also
-$Z_\infty/Z^*=\frac{I_\infty}{I^*}\cdot\frac{1+\hat bI^*}{1+\hat bI_\infty}<I_\infty/I^*$. This proves the bounds for $i$ and $v$. Finally
-$P'\le1-P$ gives $\limsup P\le1$, and $u-U=(P-1)/S^*$.
-\end{proof}
-
-\subsection{The key inequality}
-Put $Q=(s-1)^2/s$ and
-\[
-C(s)=2\sqrt s+\frac1s-3=f(s)\,Q,\qquad f(s)=1-\Bigl(\frac{\sqrt s}{1+\sqrt s}\Bigr)^2 .
-\]
-The function $f$ decreases from $1$ to $0$ on $(0,\infty)$, $f(1)=\frac34$, and $(1-f)Q=(\sqrt s-1)^2$. Let $q=\zeta i$ and $\xi=q/(\nu\sqrt s)$, and let
-$W=\sqrt s\,(\xi-1)^2/\xi$ if $\xi>1$ and $W=0$ if $\xi\le1$.
-
-\begin{lemma}\label{lem:brak}
-If $s,i>0$ and $0<\zeta v\le\nu$, then $\mathcal B\ge C(s)+\omega Q+W+\frac{Z^*}{X^*}\frac{(v-1)^2}x$.
-\end{lemma}
-
-\begin{proof}
-Always $\frac{vs}i+\frac iv\ge2\sqrt s$. If $\xi>1$, then $v\le\nu/\zeta<i/\sqrt s$. On $(0,i/\sqrt s]$ the function $v\mapsto\frac{vs}i+\frac iv$ is
-decreasing, so its value is at least the one at $v=\nu/\zeta$, which is $\sqrt s(\frac1\xi+\xi)=2\sqrt s+W$.
-\end{proof}
-
-Put $e=u-(s-1)=\zeta(i-1+\chi Y)$. Then $\zeta(i-r)=e-\Gamma Y$ and $q=e+\zeta-\gamma Y$. We use $(s,u,Y)$ as coordinates of the host
-state, and define
-\[
-F(s,u,Y)=\frac1\theta\bigl(C(s)+\omega Q+W\bigr)-Y\Bigl(1-\frac1s\Bigr)+\alpha(u)\Bigl(Y+\frac uU\Bigr)-\beta_1(Y)(e-\Gamma Y).
-\]
-By Lemmas~\ref{lem:Bid} and~\ref{lem:brak}, if $\zeta v\le\nu$, then
-\begin{equation}\label{eq:DF}
-D\le-\hat a\theta F-\hat a\,\frac{Z^*}{X^*}\,\frac{(v-1)^2}x .
-\end{equation}
-The equilibrium is $(s,u,Y)=(1,0,0)$. Let
-$\Om_0=\{(s,u,Y):\ s>0,\ Y\ge-1,\ u\le U,\ 0\le q\le\nu\}$.
-
-\begin{proposition}[computer-assisted for $\nu>0.0125$]\label{prop:key}
-Under the hypotheses of Theorem~\ref{thm:region}, $F>0$ on $\Om_0$ except at $(1,0,0)$, where $F=0$.
-\end{proposition}
-
-\emph{Two forms of $F$.} Let $\Delta=u-\alpha(u)\ge0$ and $\psi=u\,\alpha(u)/U\ge0$. Since $(s-1)/s=(s-1)-Q$ and $s-1=u-e$,
-\begin{align}
-F&=\tfrac1\theta(C+\omega Q+W)+YQ+(e+\Gamma)\tfrac{Y^2}{1+Y}+\psi-Y\Delta &&(Y\ge0),\tag{P}\label{eq:FP}\\
-F&=\tfrac1\theta(C+\omega Q+W)-yQ+y\Delta+\psi+\Gamma y^2-c\,y^2(1-y)(e+\Gamma y) &&(Y=-y\le0).\tag{N}\label{eq:FN}
-\end{align}
-In \eqref{eq:FP}, $e+\Gamma=q+\gamma(1+Y)\geq\gamma>0$.
-
-\emph{Reduction to three parameters.} Put $\lambda=U/\nu\in(0,1)$ and $h=\gamma/\Gamma=\chi/(1+\chi)\in(0,1)$. Then
-\begin{equation}\label{eq:lamh}
-\begin{gathered}
-U=\lambda\nu,\quad\Gamma=(1-\lambda)\nu,\quad\gamma=h(1-\lambda)\nu,\quad\zeta=(1-h)(1-\lambda)\nu,\\
-\frac1\theta=1+\frac1{h(1-\lambda)\rho_2-\lambda},\qquad \omega=\frac1{\nu\,(1-\lambda+h(1-\lambda)\rho_2)},\\
-\frac{\lambda}{1-\lambda}=\frac{d\rho_2}{1+d+\rho_1+\rho_2},\qquad 1-h=\frac{1+\rho_2}{1+d+\rho_1+\rho_2}.
-\end{gathered}
-\end{equation}
-Conditions \eqref{H1}, \eqref{H4}, \eqref{H5} and \eqref{H3} imply, in this order,
-\begin{equation}\label{eq:dom}
-0<\nu\le99,\qquad h\ge0.2185,\qquad \lambda\le0.9553,\qquad \frac\lambda{1-\lambda}\le29.3\,(1-h).
-\end{equation}
-For fixed $(\nu,\lambda,h)$ and a fixed point $(s,u,Y)$, $F$ depends on $\rho_2$ only through $1/\theta$ and $\omega$. Both decrease with
-$\rho_2$, and their coefficients are nonnegative. By \eqref{H2} it is therefore enough to prove $F>0$ with $\rho_2=325$ in the second line of \eqref{eq:lamh}, for all
-$(\nu,\lambda,h)$ in \eqref{eq:dom}.
-
-\begin{proof}[Proof of Proposition~\ref{prop:key} for $\nu\le0.0125$ (by hand)]
-Here $U<\nu<4$, so $\alpha(u)=u$, $\Delta=0$ and $\psi=u^2/U$; and $\zeta<\nu<10$, so $c=0$. For $Y\ge0$ all terms of \eqref{eq:FP} are
-nonnegative, and $F=0$ only if $u=Y=0$ and $s=1$. Let $Y=-y\le0$. By \eqref{eq:FN}, $F\ge Q(\frac f\theta-y)+\frac{u^2}U+\Gamma y^2$. If $y\le f/\theta$, all three
-terms are nonnegative and they vanish together only at $(1,0,0)$. Let $y>f/\theta>f$. Since $Q(y-\frac f\theta)\le(1-f)Q=(\sqrt s-1)^2$, it is enough to show
-$(\sqrt s-1)^2<\frac{u^2}U+\Gamma y^2$. Recall $q=e+\zeta+\gamma y\in[0,\nu]$.
-
-If $s\ge1$, then $s-1=u-e\le u+\Gamma\leq\nu$, so $y>f(1.0125)>0.748$ and $\Gamma y^2>0.55\,\Gamma$. If $u\le0$, then
-$(\sqrt s-1)^2\le\frac14(s-1)^2\le\frac14\Gamma^2<0.55\,\Gamma$. If $u>0$, then $(\sqrt s-1)^2\le\frac14(u+\Gamma)^2\le\frac12u^2+\frac12\Gamma^2$, where
-$\frac12u^2<u^2/U$ and $\frac12\Gamma^2<0.55\,\Gamma$.
-
-If $s<1$, then $y>f(1)=\frac34$, and $1-s=e-u\le\nu+|u|$. So $(1-\sqrt s)^2\le(1-s)^2\le2\nu^2+2u^2$, where $2u^2\le u^2/U$ and
-$2\nu^2\le0.025\,\nu<\frac9{16}\cdot0.0447\,\nu\le\frac9{16}\Gamma<\Gamma y^2$, because $\Gamma=(1-\lambda)\nu$.
-\end{proof}
-
-\begin{proof}[Proof of Proposition~\ref{prop:key} for $0.0125\le\nu\le99$ (computer-assisted)]
-The program \texttt{certify\_\allowbreak region.py} works with boxes in six variables. Three are the parameters $\nu,\lambda,h$ with
-\eqref{eq:dom}, called \texttt{t}, \texttt{a}, \texttt{h} in the program. The others are $s$, $u$ and $y=-Y\in[0,1]$ for \eqref{eq:FN}, and $s$, $u$ and
-$z=Y/(1+Y)\in[0,1)$ for \eqref{eq:FP}, with $(s,u,Y)\in\Om_0$.
-On $\Om_0$ we have $0<s\le1+\nu$ and $-1-\nu\le u\le U$, so the starting boxes are bounded. For \eqref{eq:FP} the program treats $(1-z)F$, which has the
-same sign as $F$. Every arithmetic operation is done in double precision and then rounded outward by one unit in
-the last place. This is rigorous for IEEE arithmetic with rounding to nearest, without extended precision and without fused multiply--add, as NumPy
-performs it on x86-64 processors. On each box the range of $e=u-s+1$ is cut by $0\le q\le\nu$, and the ranges of $s$ and $u$ are cut accordingly. Each term of
-\eqref{eq:FP} and \eqref{eq:FN} is bounded by its monotonicity: $f$ decreases; $Q$ decreases on $(0,1]$ and increases on $[1,\infty)$; $\alpha$ increases with $u$
-and decreases with $U$; $W$ increases with $q$ and decreases with $s$ and $\nu$. For \eqref{eq:FN} a second exact form is used as well,
-\[
-F=\tfrac1\theta(C+\omega Q+W)+ye+y\,\tfrac{s-1}s+\alpha(u)\bigl(\tfrac uU-y\bigr)+\Gamma y^2-c\,y^2(1-y)(e+\Gamma y).
-\]
-A box is dropped only if one of the following is proved for all its points:
-\begin{itemize}
-\item[(i)] it contains no point of the set;
-\item[(ii)] for \eqref{eq:FN}: $\frac f\theta\ge y$ and $\Gamma>c(1-y)(e+\Gamma y)$; for \eqref{eq:FP}: $\Delta=0$. Then all terms are
-nonnegative and $F=0$ only at $(1,0,0)$;
-\item[(iii)] the lower bound of $F$, or of $(1-z)F$, is positive;
-\item[(iv)] for \eqref{eq:FP} with $0\le u<U$: the quadratic form in \eqref{eq:quad} below is positive definite.
-\end{itemize}
-For (iv), put $k_2=(\sqrt{1+u}+1)^{-2}-U^{-1}$ and $A_0=\frac{2}{U(\sqrt{1+u}+1)}$. If $\alpha(u)\ne u$, then
-$\psi-Y\Delta=\frac{u^2(A_0-Yk_2)}{1-u/U}$, and if $\alpha(u)=u$, then $\psi-Y\Delta=\frac{u^2}U$. So $F$ is at least $\frac1\theta C+YQ$ plus the smaller of
-$\frac{e+\Gamma}{1+Y}Y^2+\frac{u^2}U$ and
-\begin{equation}\label{eq:quad}
-\frac{e+\Gamma}{1+Y}\,Y^2-\frac{u^2k_2}{1-u/U}\,Y+\frac{A_0}{1-u/U}\,u^2,
-\end{equation}
-which, as a quadratic polynomial in $Y$, has negative discriminant for $u\neq0$ if $u^2k_2^2<4\,\frac{e+\Gamma}{1+Y}\,A_0\,(1-\frac uU)$.
-Boxes of \eqref{eq:FP} with $u\le0$ or $U\le4$ satisfy (ii) and are left out from the start. The program ends with no box left, after
-$120\,165\,620$ boxes for \eqref{eq:FN} and $12\,437\,598$ boxes for \eqref{eq:FP}, in about two minutes on two processor cores.
-\end{proof}
-
-\subsection{Proof of Theorem~\ref{thm:region}}
-\emph{Near $E^*$.} Let $\eta=(s-1,u,Y)$. Since $\alpha(u)=u+O(u^2)$, $\beta_1(Y)=Y+O(Y^2)$ and $W=0$ near $(1,0,0)$ (there $\xi$ is close to
-$\zeta/\nu<1$), the forms \eqref{eq:FP} and \eqref{eq:FN} give
-\begin{equation}\label{eq:Floc}
-F=\frac1\theta\Bigl(\frac34+\omega\Bigr)(s-1)^2+\frac{u^2}U+\Gamma Y^2+O(|\eta|^3).
-\end{equation}
-So $F\ge c_0|\eta|^2$ for $|\eta|\le r_0$, with some $c_0,r_0>0$.
-
-\emph{A slightly larger set.} For $\varepsilon>0$ let $\Om_\varepsilon$ be $\Om_0$ with $u\le U$ replaced by $u\le U+\varepsilon$. We claim that $F>0$ on
-$\Om_\varepsilon\setminus\{(1,0,0)\}$ for some $\varepsilon>0$. Otherwise there are $\varepsilon_n\to0$ and points
-$\eta_n\in\Om_{\varepsilon_n}$, different from $(1,0,0)$, with $F(\eta_n)\le0$. On $\Om_1$ the inequality $q\ge0$ gives $\gamma Y\le e+\zeta<1+u+\zeta$, so $\Om_1$ is
-bounded and we may assume $\eta_n\to\bar\eta=(\bar s,\bar u,\bar Y)$. If $\bar s=0$, then $Q\to\infty$, its coefficient in $F$ is at least $\frac f\theta+\min(Y,0)$, whose limit is at least
-$\frac1\theta-1>0$, and all other terms are bounded from below; so $F(\eta_n)\to\infty$, a contradiction. So $\bar s>0$, $\bar\eta\in\Om_0$ and $F(\bar\eta)\le0$ by continuity, and
-Proposition~\ref{prop:key} gives $\bar\eta=(1,0,0)$. Then $|\eta_n-\bar\eta|\le r_0$ for large $n$, and $F(\eta_n)>0$, a contradiction.
-
-\emph{Conclusion.} Fix this $\varepsilon$ and take a solution as in Lemma~\ref{lem:Breg}. From some time $T$ on, the state $y=(S,I,R,Z)$ lies in the set
-$\mathcal K'$ of all points with $I,Z>0$, $R\geq0$ that satisfy the inequalities of that lemma. By \eqref{eq:DF} and the claim, $D<0$ on $\mathcal K'$ except at $E^*$: if $F=0$, then $s=i=r=1$, and the last term
-of \eqref{eq:DF} vanishes only for $v=1$. Now the proof in Section~\ref{sec:certproof} applies, with $\mathcal K'$ in place of $\mathcal K_m$ and with two changes.
-All terms of $V$ are nonnegative here, so the bound $V(y(t))\le\bar V$ gives $\ell(i)\le\bar V$ directly, hence $I(t)\ge\eta_0>0$. And $D$ is only Lipschitz
-continuous, not smooth, on the compact set $\mathcal K'\cap\{I\ge\eta_0\}$; this is enough for $D(y(t))\to0$. So the solution converges to $E^*$.
-
-\emph{Stability.} Let $J$ be the Jacobian at $E^*$ of the four-dimensional system ($X=1-Z$), and $\mathcal H$ the Hessian of $V$ at $E^*$, which is
-positive definite. With $(s,i,v)=(1+a_1,1+a_2,1+a_3)$ the quadratic part of $\mathcal B$ is
-$(\frac34+\omega)a_1^2+(a_2-a_3-\frac12a_1)^2+\frac{Z^*}{X^*}a_3^2$. Together with \eqref{eq:Floc}, the quadratic part of $D$ at $E^*$ is negative definite. It is also the quadratic
-form of $\frac12(\mathcal HJ+J^{\mathsf T}\mathcal H)$ in the original variables. Hence $J$ is Hurwitz, and $E^*$ is locally asymptotically stable as in Section~\ref{sec:certproof}. \qed
-
-\subsection{Checks, limits and relation to other work}
-\emph{Checks.} \texttt{check\_region\_identities.py} verifies the identities of this appendix exactly (SymPy). \texttt{check\_region.py} is a separate program with its own formulas. It computes $D$
-from \eqref{eq:scaled} and \eqref{eq:VB} by the chain rule and searches for states of the eventual region with $D\ge0$, at random parameters and at corners of
-the region \eqref{H1}--\eqref{H5}; it also solves \eqref{eq:scaled} numerically from extreme initial values. No violation was found. As positive controls, the search does find violations
-when $c=\frac32$ is replaced by $0$, and for some parameters outside the region. The self-test of \texttt{certify\_region.py} compares its bounds with the definition of $F$ at random points, and checks that
-the program refuses to certify a corner of the region when $c=0$. These are tests, not part of the proof.
-
-\emph{The term with $c$.} Our first candidate had $c=0$. It passed all tests at random parameters, and then failed at one corner of the ranges of
-Corollary~\ref{cor:ranges} ($d=0.1825$, $\rho_1=91.25$, $\rho_2=324.5$, $N/S^*=100$). This is the reason for the cubic term in \eqref{eq:ab}.
-
-\emph{Coverage (numerical only).} The hypotheses of Theorem~\ref{thm:region} hold for $84.0\%$, $87.3\%$ and $88.7\%$ of the parameter sets in the three families of Table~\ref{tab:cov}. The
-sets that are not covered violate \eqref{H4} (short immunity compared with the infectious period) or \eqref{H2}.
-
-\emph{Limits.} The constants in \eqref{H1}--\eqref{H5} come from the method and have no biological meaning. The bound \eqref{H1} excludes very intense
-transmission, and the three malaria vectors of Table~\ref{tab:hosts} have $N/S^*$ between $143$ and $164$, so they are covered by Theorem~\ref{thm:cert} and not by
-Theorem~\ref{thm:region}. In floating-point searches the function \eqref{eq:VB} already fails at some host parameters with $N/S^*=150$. No choice of the two functions can repair this for all parameters:
-
-\begin{proposition}\label{prop:obst}
-For $(d,\rho_1,\rho_2)=(10^5,10^5,2\cdot10^5)$ and $N/S^*=1000$ there are no functions $\alpha,\beta_1$ with $\alpha(0)=0$ for which $F\ge0$ on $\Om_0$.
-The same holds for $(10^6,10^6,2\cdot10^6)$ and $N/S^*=1000$.
-\end{proposition}
-
-\begin{proof}
-Write $F=K+\alpha(u)A+\beta_1(Y)G$ with $K=\frac1\theta(C+\omega Q+W)-Y(1-\frac1s)$, $A=Y+\frac uU$ and $G=\Gamma Y-e$. Let $Y_1\in(0,1/\chi)$ and $u_2\in(\Gamma Y_1,U)$, and
-consider three points of $\Om_0$: $s=1+\zeta(1-\chi Y_1)$, $u=0$, $Y=Y_1$ (so $i=0$); $s=1$, $u=u_2$, $Y=Y_1$; and $s=1+u_2+\Gamma$, $u=u_2$, $Y=-1$ (so $i=0$). Let $K_1,K_2,K_3$ be the values of $K$. Then
-$K_2=0$, and $W=0$ at all three points if $0\le u_2+\zeta-\gamma Y_1\le\nu$. If $F\ge0$ at the three points, then
-\[
-\beta_1(Y_1)\,\zeta(1+Y_1)\ge-K_1,\qquad \alpha(u_2)\Bigl(Y_1+\frac{u_2}U\Bigr)\ge\beta_1(Y_1)(u_2-\Gamma Y_1),\qquad \alpha(u_2)\Bigl(1-\frac{u_2}U\Bigr)\le K_3 ,
-\]
-and therefore $-K_1(u_2-\Gamma Y_1)(1-\frac{u_2}U)\le K_3\,\zeta(1+Y_1)(Y_1+\frac{u_2}U)$. At the two parameter points this is false. We take the first $s$ equal to
-$1.00388849^2$ and the third $s$ equal to $10.9^2$ in the first case, and $1.00038953^2$ and $11.55^2$ in the second. Then all numbers are rational, and \texttt{check\_region\_identities.py} compares the two sides in exact arithmetic.
-\end{proof}
-
-So this method cannot prove global stability for all parameters in its present form. Numerical experiments suggest that a mixed term in $u$ and $Y$ would remove this
-obstruction at the first parameter point; we have no proof.
-
-\emph{Relation to other work.} PR~220 proves global stability on an explicit box of comparable rates with $\delta>0$, and PR~402 proves it for individual vectors and on one small parameter box, by a condition that does not
-contain the mosquito parameters. Both boxes lie in the region of Theorem~\ref{thm:region}. The logarithmic part of \eqref{eq:VB} is the one used in PR~402. The function of $u$, that is, of the quantity
-$P$ of PR~220, the function of $R$, and the way they are bounded are new, as far as we know. We know of no earlier proof of global stability for $\delta>0$ and $r_2>0$ on a region that contains malaria-like ranges as in Corollary~\ref{cor:ranges}.
 
 \begin{thebibliography}{99}
 
@@ -1217,10 +683,6 @@ Nonlinear Anal.\ Real World Appl.\ \textbf{94} (2027), 104716. doi:10.1016/j.non
 \bibitem{GH}
 lefttosolve-bio/left-to-solve-biology, GitHub repository, pull requests 38, 79, 214, 217, 220, 251, 381, 399, 402, 553 and 697,
 \url{https://github.com/lefttosolve-bio/left-to-solve-biology} (accessed December 2026).
-
-\bibitem{Khalil}
-H.~K.~Khalil,
-\emph{Nonlinear Systems}, 3rd ed., Prentice Hall, Upper Saddle River, NJ, 2002.
 
 \bibitem{LOK}
 A.~Lahrouz, L.~Omari and D.~Kiouach,
