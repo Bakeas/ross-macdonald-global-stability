@@ -1,0 +1,11 @@
+corner parameters of the region: 1120 sets, largest D/scale found: -1.48e-04
+random parameters of the region:  600 sets, largest D/scale found: -1.16e-03
+D at mosquito speeds m = 0.01 and m = 1e5 differs by at most 2.2e-16
+control, corner of Corollary B.2: with c = 3/2: -1.61e-01 (negative), with c = 0: 5.40e-02 (positive)
+control, outside the region (N/S* = 150 and 300): D > 0 found at 6 of 54 sets, 2 of them with N/S* = 150
+simulations: 6 parameter sets x 3 speeds x 4 initial values, largest relative distance to E* at time 400: 1.6e-10
+coverage of the families of Table 1 (150 sets each, numerical only):
+  comparable rates   (*):   2.7%   Theorem B.1:  84.0%   at least one:  84.7%
+  malaria-like       (*):  11.3%   Theorem B.1:  87.3%   at least one:  88.7%
+  fast               (*):  84.0%   Theorem B.1:  88.7%   at least one:  98.7%
+all tests passed: True

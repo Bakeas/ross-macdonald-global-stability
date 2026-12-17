@@ -1,13 +1,16 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 type: software
-title: "Global stability of the endemic equilibrium of a Ross-Macdonald model with waning immunity and disease-induced death when mosquitoes are fast: note, code and Lean file"
-version: 1.1.0
-date-released: 2026-12-16
+title: "Global stability of the endemic equilibrium of a Ross-Macdonald model with waning immunity and disease-induced death: fast mosquitoes and malaria-like parameters: note, code and Lean file"
+version: 2.0.0
+date-released: 2026-12-17
 identifiers:
   - type: doi
     value: 10.5281/zenodo.25263941
     description: Version 1.0.0
+  - type: doi
+    value: 10.5281/zenodo.25286997
+    description: Version 1.1.0
 license: MIT
 repository-code: "https://github.com/Bakeas/ross-macdonald-global-stability"
 authors:
@@ -16,7 +19,7 @@ authors:
     orcid: "https://orcid.org/0009-0002-9714-9372"
     affiliation: "Department of Mechanical Engineering, University of Thessaly, Volos, Greece"
 abstract: >-
-  We study the Ross-Macdonald host-vector model with SIRS dynamics in the hosts, SI dynamics in the mosquitoes, loss of immunity and disease-induced host death. Global stability of its endemic equilibrium was left open by Djaoue, Richard, Perasso and Damakoa (arXiv:2603.15201). We prove global asymptotic stability whenever R0^2 > 1 and mu_v/a >= 1 + R0^2 (2/27 + Lambda), with an explicit constant Lambda, so that all sufficiently fast mosquitoes are covered. An appendix, new in version 1.1.0, gives a computer-assisted proof of global stability for fifteen explicit sets of host parameters, three of them realistic for malaria, and every mosquito death rate mu_v (with the mosquito population size and beta_h/mu_v fixed). These are partial results: the general case remains open.
+  We study the Ross-Macdonald host-vector model with SIRS dynamics in the hosts, SI dynamics in the mosquitoes, loss of immunity and disease-induced host death. Global stability of its endemic equilibrium was left open by Djaoue, Richard, Perasso and Damakoa (arXiv:2603.15201). We prove three partial results. (1) Global asymptotic stability whenever R0^2 > 1 and mu_v/a >= 1 + R0^2 (2/27 + Lambda), with an explicit constant Lambda, so that all sufficiently fast mosquitoes are covered (proof on paper). (2) New in version 2.0.0, computer-assisted: global asymptotic stability for all mosquito parameters with 1 < R0^2 <= 100, if the host parameters satisfy four explicit inequalities. These hold, for example, for host life expectancy 50-80 years, recovery in 14-200 days, immunity lasting 90 days to 10 years and disease-induced death rate 1e-5 to 1e-3 per day. The Lyapunov function is given by one formula. (3) Computer-assisted certificates for fifteen explicit parameter vectors and every mosquito death rate. The general case remains open.
 keywords:
   - Ross-Macdonald model
   - malaria
@@ -24,3 +27,5 @@ keywords:
   - global stability
   - Lyapunov function
   - quasi-steady state
+  - interval arithmetic
+  - computer-assisted proof

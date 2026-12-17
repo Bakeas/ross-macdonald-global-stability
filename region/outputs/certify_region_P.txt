@@ -1,0 +1,7 @@
+  48 of 288 jobs, 0 s
+  96 of 288 jobs, 0 s
+  144 of 288 jobs, 0 s
+  192 of 288 jobs, 0 s
+  240 of 288 jobs, 0 s
+  288 of 288 jobs, 16 s
+case P: PROVED.  288 jobs, 12437598 boxes; removed by empty/sign/value/quad: 268278/167569/2755585/3046407.  [16 s]

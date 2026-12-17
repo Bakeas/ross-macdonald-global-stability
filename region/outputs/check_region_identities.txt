@@ -1,0 +1,38 @@
+True  equilibrium, equation 1
+True  equilibrium, equation 2
+True  equilibrium, equation 3
+True  equilibrium, equation 4
+True  s' of (normalised field)
+True  i'
+True  Y'
+True  v'
+True  Lemma B.3(1): nu = U + Gamma
+True  Lemma B.3(1): nu = zeta (1 + d + rho1/(1+rho2))
+True  Lemma B.3(1): u - U = (P - 1)/S*
+True  Lemma B.3(2): u' = -u - U Y
+True  Lemma B.3(2): P'
+True  Lemma B.3(3): D = -a (B - theta L), any alpha, beta1, m
+True     derivative of D with respect to m
+True  C(s) = f(s) Q
+True  (1 - f) Q = (sqrt s - 1)^2
+True  zeta (i - r) = e - Gamma Y
+True  q = e + zeta - gamma Y
+True  form (P)
+True  form (N)
+True  second form of (N)
+True  Gamma = (1-lambda) nu
+True  gamma = h (1-lambda) nu
+True  zeta = (1-h)(1-lambda) nu
+True  1/theta
+True  omega
+True  lambda/(1-lambda)
+True  1 - h
+True  u - 2p/(1-u/U) = (p^2 - u^2/U)/(1-u/U)
+True  psi - Y Delta where alpha(u) != u
+True  I* of Lemma 3.1
+True  S* = a (1 + b I*)/(B b)
+True  1 - I_inf = a (1 + b I_inf)/(B b)
+True  quadratic part of the bracket
+True  Proposition B.7 at (100000, 100000, 200000), N/S* = 1000: Y1 = 0.219999, u2 = 117.7900, left - right = 0.0078618 > 0
+True  Proposition B.7 at (1e+06, 1e+06, 2e+06), N/S* = 1000: Y1 = 0.220007, u2 = 132.4005, left - right = 0.0018073 > 0
+all checks passed: True

@@ -1,0 +1,4 @@
+(1) lower bounds and tests against the definition at 8000 points: 0 violations
+(2) parameters near t = 98.9, a = 0.1234, h = 0.2185: with the dip proved: True; without it: False (box too small)
+(3) case P outside the region (a = 0.995, h = 0.01): removed only as empty: True
+self-test passed: True
