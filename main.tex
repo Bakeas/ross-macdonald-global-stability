@@ -30,12 +30,12 @@ Ross--Macdonald model with waning immunity and disease-induced death}
 \address{Department of Mechanical Engineering, University of Thessaly, Volos, Greece}
 \email{bakeasb@gmail.com}
 \urladdr{https://orcid.org/0009-0002-9714-9372}
-\thanks{This note has not been refereed. Earlier versions contain partial results and other proofs; they are described in Section~\ref{sec:earlier}: version 1.0.0 (\href{https://doi.org/10.5281/zenodo.25263941}{doi:10.5281/zenodo.25263941}), version 1.1.0 (\href{https://doi.org/10.5281/zenodo.25286997}{doi:10.5281/zenodo.25286997}) and version 2.0.0 (\href{https://doi.org/10.5281/zenodo.25312296}{doi:10.5281/zenodo.25312296})}
+\thanks{This note has not been refereed. Earlier versions are described in Section~\ref{sec:earlier}: version 1.0.0 (\href{https://doi.org/10.5281/zenodo.25263941}{doi:10.5281/zenodo.25263941}), version 1.1.0 (\href{https://doi.org/10.5281/zenodo.25286997}{doi:10.5281/zenodo.25286997}), version 2.0.0 (\href{https://doi.org/10.5281/zenodo.25312296}{doi:10.5281/zenodo.25312296}) and version 3.0.0 (December 17, 2026)}
 
-\date{December 17, 2026. Version 3.0.0}
+\date{December 18, 2026. Version 3.1.0}
 
 \subjclass[2020]{34D23, 92D30}
-\keywords{Ross--Macdonald model, malaria, waning immunity, disease-induced death, global stability, Lyapunov function, Lean}
+\keywords{Ross--Macdonald model, malaria, waning immunity, disease-induced death, global stability, Lyapunov function, Lean, formal verification}
 
 \begin{document}
 
@@ -45,8 +45,9 @@ of immunity and disease-induced host death. Global stability of its endemic equi
 Richard, Perasso and Damakoa. We prove that the endemic equilibrium is globally asymptotically stable for all parameters with
 $\mathcal R_0>1$. There is no restriction on the mosquito death rate, on the size of $\mathcal R_0$ or on the host rates; the rates of disease-induced death, recovery and loss of immunity may also be
 zero. The proof uses an explicit Lyapunov function. Besides the classical logarithmic terms it contains a function of two
-variables, the number of hosts that are not immune and the number of immune hosts. The proof is on paper and does not depend on a computer. The inequality on which
-it rests, and the formula for the derivative of the Lyapunov function, have also been checked by the proof assistant Lean. Earlier versions of this note contained partial results.
+variables, the number of hosts that are not immune and the number of immune hosts. The proof is on paper and does not depend on a computer. In addition, the whole theorem, from the five
+differential equations to convergence and stability, has been proved in the proof assistant Lean~4 and checked by computer, together with
+the existence and uniqueness of solutions. Earlier versions of this note contained partial results.
 \end{abstract}
 
 \maketitle
@@ -96,9 +97,9 @@ the total derivative is negative. In version 2.0.0 of this note, $\Psi$ was a su
 cannot work for all parameters with that method. The new point is that $\Psi$ does not split. After the mosquito variables have been removed by the inequality between arithmetic and geometric means, one inequality in three host variables remains
 (Proposition~\ref{prop:key}). We prove it by hand in five cases.
 
-\emph{How it was checked.} The author is not a specialist, the work was done with AI tools (Section~\ref{sec:ai}), and no specialist has checked it yet. Therefore we formalised the
-core of the proof in Lean~4: Proposition~\ref{prop:key} in all five cases, and the formula for the derivative of the Lyapunov function. Section~\ref{sec:verif} says exactly what
-has and what has not been formalised.
+\emph{How it was checked.} The author is not a specialist, the work was done with AI tools (Section~\ref{sec:ai}), and no specialist has checked it yet. Therefore the whole theorem has been
+formalised in Lean~4 (new in version 3.1.0). The Lean proof follows Sections~\ref{sec:model}--\ref{sec:boundary}, with small changes; Section~\ref{sec:verif} describes the formal statements, the changes, and
+what a reader still has to trust.
 
 %======================================================================
 \section{Related work}\label{sec:related}
@@ -120,7 +121,7 @@ Apart from the unrefereed contributions described next, we know of no work that 
 \subsection*{Work on the same problem on GitHub}
 Several contributors have posted partial results on this problem as pull requests to the repository
 \texttt{lefttosolve-bio/left-to-solve-biology} \cite{GH}. They are unrefereed. We credit them here, as they stood on
-December 17, 2026.
+December 18, 2026.
 \begin{itemize}
 \item PR~220 (Sy-Zhang): Lean proofs that $E^*$ is unique and that every eigenvalue of the Jacobian at $E^*$ has
 negative real part, for all parameters; a paper proof of global stability for $\delta=0$ and all parameters; and global
@@ -136,13 +137,15 @@ one small parameter box.
 \end{itemize}
 The results of M.~Tarek (MTarekM) are collected in a draft paper \cite{Tarek} in his public
 fork of the repository. The logarithmic part of our function \eqref{eq:V} is the one used in PR~402. Pull requests 38, 79, 251 and 553 contain formal Lean statements of the problem, or of its local version, without
-proofs. The function $\Psi$ of Section~\ref{sec:V} and Proposition~\ref{prop:key} are new, as far as we know.
+proofs; our Lean file proves the statement of PR~38 (Section~\ref{sec:verif}). The function $\Psi$ of Section~\ref{sec:V} and Proposition~\ref{prop:key} are new, as far as we know.
 
 \subsection*{Earlier versions of this note}\label{sec:earlier}
 Versions 1.0.0, 1.1.0 and 2.0.0 prove global stability (i)~for fast mosquitoes, under an explicit lower bound on $\mv/(\mu+\delta+r_1)$; (ii)~for fifteen explicit
 host parameter vectors and every mosquito death rate, by computer-assisted certificates; and (iii)~for host parameters in an explicit region that contains malaria-like ranges with $\Rq\le100$, with
 one inequality proved by interval arithmetic. Theorem~\ref{thm:main} contains all these results, so they are not repeated here. Their proofs use other Lyapunov functions
-and remain available in the archived versions.
+and remain available in the archived versions. Version 3.0.0 has the same theorem and proof as the present version, but in it only Proposition~\ref{prop:key} and the formula for the
+derivative of $V$ were formalised in Lean. Version 3.1.0 adds the formalisation of the whole theorem, an explicit constant in Lemma~\ref{lem:F0}, and a second argument for the cases $\rho_1\rho_2=0$
+(Section~\ref{sec:boundary}).
 
 %======================================================================
 \section{The model and its scaled form}\label{sec:model}
@@ -577,6 +580,17 @@ the same for $R$.
 \subsection{\texorpdfstring{No recovery: $\rho_1=0$, $d,\rho_2\ge0$}{No recovery: rho1=0, d,rho2>=0}}
 Then $R^*=0$ and $R(t)=R(0)e^{-(1+\rho_2)t}$. On the set of Lemma~\ref{lem:region} the middle term of \eqref{eq:V0} is at most a constant times $R(t)$, which is integrable. So it can be treated like $\Theta$, and Section~\ref{sec:end} applies to $(S,I,Z)$ with $V_0$ and $\ah G_0$.
 
+\emph{A second argument for $\rho_1\rho_2=0$} (used in the Lean proof). In both cases $\rho_2R^*=0$. Let $k=\ah I^*/(mZ^*)$ and use the true variable $X$:
+\[
+L_0=S^*\ell\Bigl(\frac S{S^*}\Bigr)+I^*\ell\Bigl(\frac I{I^*}\Bigr)+k\Bigl[X^*\ell\Bigl(\frac X{X^*}\Bigr)+Z^*\ell\Bigl(\frac Z{Z^*}\Bigr)\Bigr].
+\]
+A direct computation with the equilibrium relations gives $L_0'=-W_0+\rho_2R\,(1-\frac{S^*}S)$, where
+\[
+W_0=\frac{(S-S^*)^2}S+km\,\frac{(X-X^*)^2}X+\ah I^*\Bigl[\ell\Bigl(\frac1s\Bigr)+\ell\Bigl(\frac{vs}i\Bigr)+\ell\Bigl(\frac{X^*}X\Bigr)+\ell\Bigl(\frac{Xi}{X^*v}\Bigr)\Bigr]\ge0 .
+\]
+With $\kappa=\rho_2/(1+\rho_2)$ the function $L_0+\kappa R$ has derivative at most $-W_0$: for $\rho_1=0$ because $R'=-(1+\rho_2)R$, and for $\rho_2=0$ because $\kappa=0$.
+No term $\Theta$ appears. $W_0$ vanishes exactly where $S=S^*$, $X=X^*$ and $v=i$; there $\tau=Z^*(v-1)$, and since $\tau\to0$ the convergence and stability arguments of Section~\ref{sec:end} go through.
+
 \subsection{\texorpdfstring{No disease-induced death: $d=0$, $\rho_1,\rho_2>0$}{No disease-induced death: d=0, rho1,rho2>0}}
 Now $U=0$ and $u'=-u$ (the proof of Lemma~\ref{lem:coord} holds for $d=0$), so $u(t)=u(0)e^{-t}$. Put
 \[
@@ -590,7 +604,7 @@ F_0(s,Y)=\frac{C(s)}\theta-Y\Bigl(1-\frac1s\Bigr)+\psi(Y)(s-1+\Gamma Y).\notag
 \end{gather}
 
 \begin{lemma}\label{lem:F0}
-There is $\varepsilon_1>0$ such that $F_0(s,Y)>0$ whenever $Y\ge-1$, $0<s\le1+\varepsilon_1+\zeta-\gamma Y$ and $(s,Y)\ne(1,0)$.
+Let $\varepsilon_1=\frac13\bigl(\frac1\theta-1\bigr)C(1+\Gamma)$. Then $\varepsilon_1>0$, and $F_0(s,Y)>0$ whenever $Y\ge-1$, $0<s\le1+\varepsilon_1+\zeta-\gamma Y$ and $(s,Y)\ne(1,0)$.
 \end{lemma}
 
 \begin{proof}
@@ -600,13 +614,11 @@ Let $Y=-y$ with $0<y\le1$ and $n_0=N(0,y)$. Then
 \begin{equation}\label{eq:F0}
 F_0=\frac{C(s)}\theta+y(s-1)\Bigl(\frac1s-\frac1{n_0}\Bigr)+\frac{\Gamma y^2}{n_0}.
 \end{equation}
-(i) If $\varepsilon_1$ is replaced by $0$, then $F_0>0$. Indeed $F_0\ge F_a$ with $r=1$ in \eqref{eq:Fa}, because $k^2-g^2=1$ and $\theta<1$; the constraint there is $s\le1+\Gamma$, which follows from $s\le1+\zeta+\gamma y$; and $F_a>0$ was proved in Section~\ref{sec:key} for
-every $g>0$.
-(ii) If $s<\frac{1-\theta}3$, then $F_0>0$ for all $y\in(0,1]$: we have $sC(s)\ge1-3s>\theta$ and $(s-1)(1-\frac s{n_0})\ge-1$, as $s\leq\frac13\le n_0$. So $sF_0>1-y\ge0$.
-(iii) Near $(1,0)$, $F_0=\frac3{4\theta}(s-1)^2+\Gamma y^2+O(|s-1|^3+y^3)$, so $F_0>0$ near $(1,0)$ except at this point.
-
-Suppose the lemma is false. Then there are $\varepsilon_n\to0$ and points $(s_n,Y_n)\neq(1,0)$ with $-1\le Y_n<0$, $0<s_n\le1+\varepsilon_n+\zeta-\gamma Y_n$ and $F_0(s_n,Y_n)\le0$. By (ii), $s_n\ge\frac{1-\theta}3$. A limit point $(\bar s,\bar Y)$ satisfies $\bar s\le1+\zeta-\gamma\bar Y$ and
-$F_0(\bar s,\bar Y)\le0$. By (i) (and $F_0=C/\theta$ for $Y=0$) it is $(1,0)$, which contradicts (iii).
+Moreover $F_0=F_a+(\frac1\theta-1)C(s)$, where $F_a=C(s)-y(\frac1s-1)+\frac y{n_0}(1+\Gamma y-s)$ is the function \eqref{eq:Fa} with $r=1$, because $k^2-g^2=1$.
+We have $\theta<1$, as $\ah>\rho_1$, and $C(1+\Gamma)>0$, so $\varepsilon_1>0$. Put $s_0=1+\Gamma$. As $\zeta+\gamma y\le\Gamma$, the condition on $s$ gives $s\le s_0+\varepsilon_1$.
+If $s\le s_0$, then $F_a>0$ by Section~\ref{sec:key} (the constraint there is $s\le1+\Gamma$), and $F_0>0$.
+If $s_0<s\le s_0+\varepsilon_1$, we use that $C$ is increasing on $[1,\infty)$. Then $F_a(s)\ge F_a(s_0)-\frac y{n_0}(s-s_0)>-3\varepsilon_1$, because $F_a(s_0)>0$, $y\le1$ and $n_0\ge\frac13$;
+and $(\frac1\theta-1)C(s)\ge(\frac1\theta-1)C(s_0)=3\varepsilon_1$. So $F_0>0$.
 \end{proof}
 
 By \eqref{eq:con}, $s\le1+u+\zeta-\gamma Y$. So, as soon as $|u(t)|\le\varepsilon_1$, Lemma~\ref{lem:F0} shows $W_1\ge0$, with equality only at $E^*$. The term $\theta\ah\psi(Y)u$ in \eqref{eq:V1} is bounded by a constant times $|u(0)|e^{-t}$ for $t\ge T_0$, so it is integrable and can be treated like $\Theta$. Section~\ref{sec:end} applies with
@@ -616,19 +628,27 @@ $V_1$ and $W_1$ in place of $V$ and $W$ (for the stability part, $|u(0)|$ is sma
 \section{Verification}\label{sec:verif}
 %======================================================================
 
-The proof above is complete on paper. Because it has not been refereed, we also checked it by computer. These checks are not used in the proof.
+The proof above is complete on paper. Because it has not been refereed, we also checked it by computer.
 
-\emph{Lean.} The file \texttt{RossMacdonaldAllParams.lean} (Lean~4, v4.37.0-rc2, Mathlib commit \texttt{0c200c9b54fe}) contains no
-\texttt{sorry}, and \texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. It was compiled on the author's PC. It proves:
+\emph{Lean.} The file \texttt{RossMacdonaldMain.lean} (Lean~4, v4.37.0-rc2, Mathlib commit \texttt{0c200c9b54fe}; about 9200 lines; it imports only Mathlib) proves Theorem~\ref{thm:main}.
+It contains no \texttt{sorry} and no \texttt{set\_option}, and \texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} for its main theorems. It was compiled on the
+author's PC; the output is in the repository. The main theorems are:
 \begin{itemize}
-\item Proposition~\ref{prop:key}: $F_j>0$ on each of the five closed pieces, for all $d,\rho_1,\rho_2,\zeta>0$ and all $(s,u,Y)$ with \eqref{eq:con} except $(1,0,0)$. All inequalities of Section~\ref{sec:key} are included;
-\item the bounds $J\ge0$ and \eqref{eq:J} for the integral in pieces (IVa) and (IVb);
-\item the identity \eqref{eq:D}, as an algebraic identity between the vector field \eqref{eq:scaled} with $X=1-Z$ and arbitrary values of $\alpha,\Psi_u,\Psi_Y$;
-\item that $\alpha=\Phi'$, that the values in \eqref{eq:dPsi} are the partial derivatives of $\Psi$ in pieces (I), (II) and (III), and the formula for $\Psi_Y$ in piece (IV);
-\item part (i) of the proof of Lemma~\ref{lem:F0}.
+\item \texttt{statement\_T2}, Theorem~\ref{thm:main} for \eqref{eq:model}: for $\Lh,\Lv,\beta,\bh,\mu,\mv>0$, $\delta,r_1,r_2\ge0$ and $\mathcal R_0>1$, there is exactly one equilibrium in $[0,\infty)^5$ with $I>0$;
+for every $\varepsilon>0$ there is $\eta>0$ such that every solution with initial value in $[0,\infty)^5$ at distance less than $\eta$ from it stays at distance less than $\varepsilon$; and every solution with initial
+value in $[0,\infty)^5$ and $I(0)+Z(0)>0$ converges to it. A solution is a function on $[0,\infty)$ whose derivative (the right derivative at $0$) is given by \eqref{eq:model}; the distance is the maximum norm.
+\item \texttt{statement\_T3}: for every initial value in $[0,\infty)^5$ there is exactly one solution, and it stays in $[0,\infty)^5$. So the solutions of \texttt{statement\_T2} exist.
+\item \texttt{statement\_T1}: the formal statement of PR~38 \cite{GH} (for $r_1,r_2>0$, $\delta\ge0$; stability and attraction for solutions in the open orthant).
 \end{itemize}
-\emph{Not formalised:} the formula for $\Psi_u$ in pieces (IVa) and (IVb) (differentiation under the integral sign), Lemma~\ref{lem:V}, and the arguments about solutions in Sections~\ref{sec:model},
-\ref{sec:proof} and~\ref{sec:boundary} (Lemma~\ref{lem:chain}, Lemma~\ref{lem:region}, convergence, stability, and the limit cases). For these parts the reader has to rely on the written proof.
+A reader still has to trust the Lean system and Mathlib, and that the definitions at the start of the part \texttt{Defs} of the file (the vector field, $\mathcal R_0$, solutions, stability and convergence; about 60 lines)
+say what is written above. The rest is checked by the computer. The file also contains the earlier file \texttt{RossMacdonaldAllParams.lean} with Proposition~\ref{prop:key}.
+
+The Lean proof follows Sections~\ref{sec:model}--\ref{sec:boundary}, with these changes. (a) Instead of Lemma~\ref{lem:chain} it uses upper right Dini derivatives: at every time, one closed piece that contains
+the state and is visited arbitrarily soon afterwards gives the bound, and a comparison lemma replaces the integral in \eqref{eq:bound}. (b) In pieces (IVa) and (IVb), $\Psi$ is not differentiated in $u$. Only one-sided
+estimates for differences of $\Psi$ are used: on (IVa), $u'\ge0$, and $\Psi$ does not increase in $u$; on (IVb), a difference form of \eqref{eq:J} bounds the change of $\Psi$ along the solution as if $J$ were $0$ (if $u'\ge0$) or $y\beta_1/(Lw)$ (if $u'<0$), and the argument that leads to \eqref{eq:Fb} holds for both values.
+(c) Lemma~\ref{lem:F0} with the explicit $\varepsilon_1$. (d) The second argument for $\rho_1\rho_2=0$ in Section~\ref{sec:boundary}. (e) The region of Lemma~\ref{lem:region} with explicit bounds.
+
+\emph{Older checks.} The checks below were made for version 3.0.0, before the Lean proof, and are not needed for it.
 
 \emph{Exact symbolic checks} (SymPy). The program \texttt{check\_identities.py} compares the algebraic identities of Sections~\ref{sec:model}--\ref{sec:boundary}, as they are printed here, with
 expressions computed directly from \eqref{eq:model} and \eqref{eq:scaled} (84 checks). The programs \texttt{sym\_*.py} in the folder \texttt{checks/second} were written separately and check the same main identities. All checks passed.
@@ -652,6 +672,10 @@ For the present proof, a worker instance (Claude Code) had shown for version 2.0
 (Claude Opus 5.5) then found the function \eqref{eq:Psi} and the proof of Proposition~\ref{prop:key}. The worker checked this proof line by line, wrote its own programs to attack it, formalised its core in Lean, and wrote full proofs of the steps in
 Sections~\ref{sec:proof} and~\ref{sec:boundary}. The orchestrator checked these proofs again and wrote the programs \texttt{check\_identities.py} and \texttt{check\_theorem.py} and this text.
 
+For version 3.1.0, the orchestrator wrote the formal statements and a plan for the formal proof. The worker wrote the Lean proof, simplified several steps of the plan (among them the argument for $\rho_1\rho_2=0$), and compiled the file
+on the author's PC. The orchestrator then checked that the formal statements are the ones it had written, that they use only the definitions of the part \texttt{Defs}, and that the file contains none of the usual ways in which a false proof
+can pass (\texttt{sorry}, new axioms, \texttt{set\_option}, new notation or instances). It also checked the identity of the second argument for $\rho_1\rho_2=0$ by computer algebra, and wrote the new text.
+
 The author checked the reference list: he opened the links, saw that they work, and checked that the references are
 correct.
 
@@ -663,8 +687,9 @@ checked, and corrections are very welcome.
 \section{Data and code}
 %======================================================================
 
-All files are available at \url{https://github.com/Bakeas/ross-macdonald-global-stability}. This version uses the Lean file \texttt{lean/RossMacdonaldAllParams.lean} and the folder \texttt{checks} with the programs of
-Section~\ref{sec:verif} and their outputs. The other folders (\texttt{scripts}, \texttt{outputs}, \texttt{region}, \texttt{certificates}) and \texttt{lean/RossMacdonaldFast.lean} belong to versions 1.0.0--2.0.0 and are not used here.
+All files are available at \url{https://github.com/Bakeas/ross-macdonald-global-stability}. The Lean proof of the whole theorem is the file \path{lean/RossMacdonaldMain.lean}, and the output of its compilation is the file \path{lean/RossMacdonaldMain_output.txt}.
+The file \texttt{lean/RossMacdonaldAllParams.lean} and the folder \texttt{checks} with the programs of
+Section~\ref{sec:verif} and their outputs are from version 3.0.0. The other folders (\texttt{scripts}, \texttt{outputs}, \texttt{region}, \texttt{certificates}) and \texttt{lean/RossMacdonaldFast.lean} belong to versions 1.0.0--2.0.0 and are not used here.
 The large search and two of its controls were run on the author's PC, the other programs in \texttt{checks} on the orchestrator's machine (Python~3.13, SymPy~1.14, NumPy~2.5, SciPy~1.18). Code is
 released under the MIT licence and text under CC BY~4.0.
 

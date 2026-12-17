@@ -3,7 +3,7 @@
 Author: Vasileios Bakeas (Department of Mechanical Engineering, University of Thessaly, Volos, Greece),
 ORCID [0009-0002-9714-9372](https://orcid.org/0009-0002-9714-9372), bakeasb@gmail.com
 
-**Read the note: [main.pdf](main.pdf)** (version 3.0.0, 17 December 2026)
+**Read the note: [main.pdf](main.pdf)** (version 3.1.0, 18 December 2026)
 
 ## Result
 
@@ -25,23 +25,44 @@ There is no other condition on the parameters. This answers a question left open
 general age-structured model is not treated.
 
 The proof is on paper. It uses an explicit Lyapunov function: the classical logarithmic terms plus a function of the two variables
-`S + I + (1 + delta/r1) R` and `R`. The inequality on which the proof rests has also been formalised in Lean 4.
+`S + I + (1 + delta/r1) R` and `R`.
 
-**Status:** not refereed, and not checked by a specialist yet. The work was done with substantial help from AI models (see below).
+**New in version 3.1.0: the whole theorem is proved in Lean 4.** The file `lean/RossMacdonaldMain.lean` proves the theorem above,
+from the five differential equations to convergence and stability, and also that solutions exist and are unique. It has no `sorry`,
+and `#print axioms` shows only the three standard axioms `propext`, `Classical.choice`, `Quot.sound`. It also proves the formal statement
+of the problem proposed in pull request 38 of [lefttosolve-bio/left-to-solve-biology](https://github.com/lefttosolve-bio/left-to-solve-biology).
+
+**Status:** not refereed, and not checked by a specialist yet (the Lean proof is checked by computer). The work was done with substantial help from AI models (see below).
 
 ## Versions
 
 - version 1.0.0 (16 December 2026): https://doi.org/10.5281/zenodo.25263941 - partial result: fast mosquitoes
 - version 1.1.0 (16 December 2026): https://doi.org/10.5281/zenodo.25286997 - adds computer-assisted certificates for fifteen parameter sets
 - version 2.0.0 (17 December 2026): https://doi.org/10.5281/zenodo.25312296 - adds a region of host parameters, computer-assisted
-- version 3.0.0 (17 December 2026): all parameters, with a new and shorter proof. The Zenodo pages above link to the newest version.
+- version 3.0.0 (17 December 2026): all parameters, with a new and shorter proof
+- version 3.1.0 (18 December 2026): the same theorem, now completely proved in Lean 4. The Zenodo pages above link to the newest version.
 
-The theorem of version 3.0.0 contains all results of the earlier versions. The note has been rewritten; the text with the earlier
+The theorem of versions 3.0.0 and 3.1.0 contains all results of the earlier versions. The note has been rewritten; the text with the earlier
 proofs is in the archived versions.
 
-## Files of version 3.0.0
+## Files of version 3.1.0
 
 - `main.tex`, `main.pdf`: the note with the complete proof.
+- `lean/RossMacdonaldMain.lean` (new in 3.1.0): the whole theorem in Lean 4 with Mathlib, one file of about 9200 lines that imports only Mathlib.
+  `lean/RossMacdonaldMain_output.txt` is the output of its compilation, with the `#print axioms` lines at the end. Main theorems
+  (namespace `RossMacdonaldMain`):
+
+  | Lean name | what it says |
+  |---|---|
+  | `statement_T2` | the theorem above (`delta, r1, r2 >= 0`, nonnegative initial values) |
+  | `statement_T3` | for every nonnegative initial value there is exactly one solution for all `t >= 0`, and it stays nonnegative |
+  | `statement_T1` | the formal statement of pull request 38 on Left to Solve (`r1, r2 > 0`, solutions in the open orthant) |
+
+  The definitions these statements use (the vector field, `R0`, solutions, stability, convergence) are at the start of the part `Defs`
+  of the file, about 60 lines. Section 9 of the note explains them and lists where the Lean proof differs from the written one.
+
+## Files of version 3.0.0 (still valid)
+
 - `lean/RossMacdonaldAllParams.lean`: the key inequality for all parameters and the formula for the derivative of the Lyapunov function, in
   Lean 4 with Mathlib, without `sorry`. The arguments about solutions of the differential equations are not formalised; Section 9 of the note lists
   exactly what is and what is not. `lean/axioms.txt` is the output of `#print axioms`.
@@ -84,8 +105,9 @@ The outputs of the last three programs (`attack_search_new_all.txt`, `attack_sea
 author's PC. After that run, only comments, the number of processes and the saving of a data file were changed in the program. The other outputs in `checks/` were produced
 with Python 3.13, SymPy 1.14, NumPy 2.5, SciPy 1.18 and mpmath 1.3.
 
-For the Lean file, copy it into a Lean project with Mathlib and run `lake env lean RossMacdonaldAllParams.lean` (checked with Lean v4.37.0-rc2 and Mathlib
-commit `0c200c9b54fe`, on the author's PC; after that run only the comment at the top of the file was changed).
+For the Lean files, copy them into a Lean project with Mathlib (Lean v4.37.0-rc2, Mathlib commit `0c200c9b54fe`) and run, for example,
+`lake env lean RossMacdonaldMain.lean` (about one minute). Both files were compiled with these versions on the author's PC. The compilation of
+`RossMacdonaldAllParams.lean` was run before its comment at the top was edited.
 
 ## Files of versions 1.0.0 to 2.0.0
 

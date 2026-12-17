@@ -1,0 +1,101 @@
+Problems\RossMacdonaldMain.lean:487:75: warning: Variable name `h23` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h23
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Problems\RossMacdonaldMain.lean:534:35: warning: Variable name `hq6` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hq6
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Problems\RossMacdonaldMain.lean:2659:52: warning: Variable name `hz1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hz1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Problems\RossMacdonaldMain.lean:3303:39: warning: This simp argument is unused:
+  Fin.isValue
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [estar, Fin.reduceFinMk, Matrix.cons_val]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Problems\RossMacdonaldMain.lean:3306:39: warning: This simp argument is unused:
+  Fin.isValue
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [estar, Fin.reduceFinMk, Matrix.cons_val]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Problems\RossMacdonaldMain.lean:3307:39: warning: This simp argument is unused:
+  Fin.isValue
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [estar, Fin.reduceFinMk, Matrix.cons_val]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Problems\RossMacdonaldMain.lean:3469:0: warning: automatically included section variable(s) unused in theorem `RossMacdonaldMain.normP_legal`:
+  hP
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hP in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Problems\RossMacdonaldMain.lean:3889:27: warning: Variable name `hz` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hz
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Problems\RossMacdonaldMain.lean:4029:46: warning: Variable name `hu0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hu0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Problems\RossMacdonaldMain.lean:4209:25: warning: Variable name `hu` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hu
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Problems\RossMacdonaldMain.lean:7459:39: warning: This simp argument is unused:
+  Fin.isValue
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [estar, Fin.reduceFinMk, Matrix.cons_val]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Problems\RossMacdonaldMain.lean:7462:39: warning: This simp argument is unused:
+  Fin.isValue
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [estar, Fin.reduceFinMk, Matrix.cons_val]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Problems\RossMacdonaldMain.lean:7463:39: warning: This simp argument is unused:
+  Fin.isValue
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [estar, Fin.reduceFinMk, Matrix.cons_val]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Problems\RossMacdonaldMain.lean:7497:0: warning: automatically included section variable(s) unused in theorem `RossMacdonaldMain.legal_of_pos`:
+  hR
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hR in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Problems\RossMacdonaldMain.lean:8257:0: warning: automatically included section variable(s) unused in theorem `RossMacdonaldMain.DCtx.R_tendsto`:
+  h0
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit h0 in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'RossMacdonaldMain.statement_T1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RossMacdonaldMain.statement_T2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RossMacdonaldMain.statement_T3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RossMacdonaldMain.control_T1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RossMacdonaldMain.control_forward' depends on axioms: [propext, Classical.choice, Quot.sound]

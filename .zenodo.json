@@ -1,8 +1,8 @@
 {
   "title": "Global stability of the endemic equilibrium of a Ross-Macdonald model with waning immunity and disease-induced death: note, code and Lean file",
   "upload_type": "software",
-  "version": "3.0.0",
-  "description": "<p>We study the Ross-Macdonald host-vector model with SIRS dynamics in the hosts, SI dynamics in the mosquitoes, loss of immunity and disease-induced host death. Global stability of its endemic equilibrium was left open by Djaoue, Richard, Perasso and Damakoa (arXiv:2603.15201). We prove that the endemic equilibrium is globally asymptotically stable for all parameters with R0 &gt; 1. There is no restriction on the mosquito death rate, on the size of R0 or on the host rates; the rates of disease-induced death, recovery and loss of immunity may also be zero. The proof uses an explicit Lyapunov function. Besides the classical logarithmic terms it contains a function of two variables, the number of hosts that are not immune and the number of immune hosts. The proof is on paper and does not depend on a computer. The inequality on which it rests, and the formula for the derivative of the Lyapunov function, have also been checked by the proof assistant Lean.</p><p>The theorem concerns the system of five ordinary differential equations; the age-structured model of the same authors is not treated. Versions 1.0.0, 1.1.0 and 2.0.0 contained partial results with other proofs, which this version contains as special cases.</p><p>The release contains the note (LaTeX and PDF), a Lean 4 file with the key inequality, exact symbolic checks and numerical tests, and the programs of the earlier versions. Not refereed and not checked by a specialist.</p>",
+  "version": "3.1.0",
+  "description": "<p>We study the Ross-Macdonald host-vector model with SIRS dynamics in the hosts, SI dynamics in the mosquitoes, loss of immunity and disease-induced host death. Global stability of its endemic equilibrium was left open by Djaoue, Richard, Perasso and Damakoa (arXiv:2603.15201). We prove that the endemic equilibrium is globally asymptotically stable for all parameters with R0 &gt; 1. There is no restriction on the mosquito death rate, on the size of R0 or on the host rates; the rates of disease-induced death, recovery and loss of immunity may also be zero. The proof uses an explicit Lyapunov function. Besides the classical logarithmic terms it contains a function of two variables, the number of hosts that are not immune and the number of immune hosts. The proof is on paper and does not depend on a computer. In addition, the whole theorem, from the five differential equations to convergence and stability, has been proved in the proof assistant Lean 4 and checked by computer, together with the existence and uniqueness of solutions (new in version 3.1.0).</p><p>The theorem concerns the system of five ordinary differential equations; the age-structured model of the same authors is not treated. Versions 1.0.0, 1.1.0 and 2.0.0 contained partial results with other proofs, which this version contains as special cases.</p><p>The release contains the note (LaTeX and PDF), the Lean 4 proof of the whole theorem and its compilation output, the Lean file of version 3.0.0 with the key inequality, exact symbolic checks and numerical tests, and the programs of the earlier versions. Not refereed and not checked by a specialist; the Lean proof is checked by computer.</p>",
   "creators": [
     {
       "name": "Bakeas, Vasileios",
@@ -20,7 +20,8 @@
     "global stability",
     "Lyapunov function",
     "SIRS-SI",
-    "Lean 4"
+    "Lean 4",
+    "formal verification"
   ],
   "related_identifiers": [
     {
