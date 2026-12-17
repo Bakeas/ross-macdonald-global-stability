@@ -9,7 +9,7 @@ Archived versions:
 
 - version 1.0.0 (16 December 2026): https://doi.org/10.5281/zenodo.25263941
 - version 1.1.0 (16 December 2026): https://doi.org/10.5281/zenodo.25286997
-- version 2.0.0 (17 December 2026): see the Zenodo page of version 1.1.0, which links to the newest version
+- version 2.0.0 (17 December 2026): https://doi.org/10.5281/zenodo.25312296
 
 **New in version 2.0.0:** Appendix B of the note and the folder `region/` (second result below), and a new title. The earlier
 theorems and their proofs are unchanged, apart from small clarifications in Appendix A.
