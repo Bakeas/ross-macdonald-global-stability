@@ -30,9 +30,9 @@ Ross--Macdonald model with waning immunity and disease-induced death}
 \address{Department of Mechanical Engineering, University of Thessaly, Volos, Greece}
 \email{bakeasb@gmail.com}
 \urladdr{https://orcid.org/0009-0002-9714-9372}
-\thanks{This note has not been refereed. Earlier versions are described in Section~\ref{sec:earlier}: version 1.0.0 (\href{https://doi.org/10.5281/zenodo.25263941}{doi:10.5281/zenodo.25263941}), version 1.1.0 (\href{https://doi.org/10.5281/zenodo.25286997}{doi:10.5281/zenodo.25286997}), version 2.0.0 (\href{https://doi.org/10.5281/zenodo.25312296}{doi:10.5281/zenodo.25312296}) and version 3.0.0 (December 17, 2026)}
+\thanks{This note has not been refereed. Earlier versions are described in Section~\ref{sec:earlier}. They are archived at Zenodo, except version 3.0.0 (December 17, 2026), which is a release on GitHub only; the numbers are doi:10.5281/zenodo followed by \href{https://doi.org/10.5281/zenodo.25263941}{.25263941} (1.0.0), \href{https://doi.org/10.5281/zenodo.25286997}{.25286997} (1.1.0), \href{https://doi.org/10.5281/zenodo.25312296}{.25312296} (2.0.0) and \href{https://doi.org/10.5281/zenodo.25362395}{.25362395} (3.1.0)}
 
-\date{December 18, 2026. Version 3.1.0}
+\date{December 22, 2026. Version 3.2.0}
 
 \subjclass[2020]{34D23, 92D30}
 \keywords{Ross--Macdonald model, malaria, waning immunity, disease-induced death, global stability, Lyapunov function, Lean, formal verification}
@@ -41,13 +41,14 @@ Ross--Macdonald model with waning immunity and disease-induced death}
 
 \begin{abstract}
 We study the Ross--Macdonald host--vector model with SIRS dynamics in the hosts, SI dynamics in the mosquitoes, loss
-of immunity and disease-induced host death. Global stability of its endemic equilibrium was left open by Djaoue,
-Richard, Perasso and Damakoa. We prove that the endemic equilibrium is globally asymptotically stable for all parameters with
+of immunity and disease-induced host death. Global stability of its endemic equilibrium was left open by Djaou\'e,
+Damakoa, Perasso and Richard. We prove that the endemic equilibrium is globally asymptotically stable for all parameters with
 $\mathcal R_0>1$. There is no restriction on the mosquito death rate, on the size of $\mathcal R_0$ or on the host rates; the rates of disease-induced death, recovery and loss of immunity may also be
 zero. The proof uses an explicit Lyapunov function. Besides the classical logarithmic terms it contains a function of two
 variables, the number of hosts that are not immune and the number of immune hosts. The proof is on paper and does not depend on a computer. In addition, the whole theorem, from the five
 differential equations to convergence and stability, has been proved in the proof assistant Lean~4 and checked by computer, together with
-the existence and uniqueness of solutions. Earlier versions of this note contained partial results.
+the existence and uniqueness of solutions. For positive rates of recovery and loss of immunity and for positive solutions, a complete Lean proof with a different and shorter argument had been published by the
+GitHub user bigdog69-lab on December~16, 2026, one day before our first proof for all parameters. Versions 3.0.0 and 3.1.0 of this note did not mention it; the present version corrects this.
 \end{abstract}
 
 \maketitle
@@ -68,11 +69,12 @@ Hosts are susceptible ($S$), infectious ($I$) or immune ($R$); mosquitoes are su
 ($Z$). The constants $\Lh,\Lv$ are recruitment rates, $\mu,\mv$ natural death rates, $\delta$ the
 disease-induced death rate of hosts, $r_1$ the recovery rate, $r_2$ the rate of loss of immunity, and $\beta,\bh$
 the transmission coefficients from mosquitoes to hosts and from hosts to mosquitoes. In our notation,
-\eqref{eq:model} is the age-integrated ordinary differential system (4) of Djaoue, Richard, Perasso and Damakoa
+\eqref{eq:model} is the age-integrated ordinary differential system (4) of Djaou\'e, Damakoa, Perasso and Richard
 \cite{DRPD}. For it they prove uniqueness of the endemic equilibrium $E^*$ when the basic reproduction number exceeds
 one and local stability for $r_2=0$. Global stability of the endemic equilibrium is suggested there by numerical
 simulations, but not proved. The question
-is also posted as an open problem on the Left to Solve platform \cite{LTS}. We answer it.
+is also posted as an open problem on the Left to Solve platform \cite{LTS}. This note answers it for \eqref{eq:model}. It is not the first answer that we know of: a complete proof for $r_1,r_2>0$, $\delta\ge0$ and solutions
+with positive components was published by the GitHub user bigdog69-lab \cite{BD} on December~16, 2026, one day before version 3.0.0 of this note, which was our first version for all parameters. Our proof is different and was found without knowledge of that one; the two are compared in Section~\ref{sec:related}.
 
 Let
 \[
@@ -94,11 +96,11 @@ recurrent epidemics in this model. The theorem concerns the ordinary differentia
 term $r_2(R-R^*)(1-S^*/S)$, which has no sign. The quantity $P=S+I+(1+\delta/r_1)R$ satisfies a linear equation in which
 $S$ and $I$ enter only through $P$. So one can add to the classical function any function $\Psi$ of $P$ and $R$, and its derivative contains no mosquito variable. We give an explicit $\Psi$ for which
 the total derivative is negative. In version 2.0.0 of this note, $\Psi$ was a sum of a function of $P$ and a function of $R$; we showed there that such a sum
-cannot work for all parameters with that method. The new point is that $\Psi$ does not split. After the mosquito variables have been removed by the inequality between arithmetic and geometric means, one inequality in three host variables remains
+cannot work for all parameters with that method. The function $\Psi$ used here does not split. After the mosquito variables have been removed by the inequality between arithmetic and geometric means, one inequality in three host variables remains
 (Proposition~\ref{prop:key}). We prove it by hand in five cases.
 
 \emph{How it was checked.} The author is not a specialist, the work was done with AI tools (Section~\ref{sec:ai}), and no specialist has checked it yet. Therefore the whole theorem has been
-formalised in Lean~4 (new in version 3.1.0). The Lean proof follows Sections~\ref{sec:model}--\ref{sec:boundary}, with small changes; Section~\ref{sec:verif} describes the formal statements, the changes, and
+formalised in Lean~4 (since version 3.1.0). The Lean proof follows Sections~\ref{sec:model}--\ref{sec:boundary}, with small changes; Section~\ref{sec:verif} describes the formal statements, the changes, and
 what a reader still has to trust.
 
 %======================================================================
@@ -115,13 +117,33 @@ Section~\ref{sec:model}), the host equations become exactly their model.
 waning immunity and without disease-induced death. He proves global stability of the equilibria of the full model
 with a Volterra-type function, and studies the fast-vector limit. Brauer \cite{Brauer} and Rashkov, Venturino, Aguiar, Stollenwerk
 and Kooi \cite{RVASK} treat fast vectors; neither model has an immune class that loses immunity, and neither has disease-induced death.
+
+\emph{Malaria models with temporary immunity.} Global stability of an endemic equilibrium has also been studied for related models, which have other equations or need extra conditions.
+Tumwiine, Mugisha and Luboobi \cite{TML} treat a model with loss of immunity and disease-induced death, but with standard incidence (the infection rates are divided by the size of the host population), births proportional to the population, and a direct
+return of infectious hosts to the susceptible class; they work with proportions and use extra inequalities between the parameters. Feng, Ruan, Teng and Wang \cite{FRTW} have constant recruitment, loss of immunity and
+disease-induced death, again with standard incidence, and prove global stability under two sets of explicit conditions on the parameters. The global result of Cai, Lashari, Jung, Okosun and Seo \cite{CLJOS} is for mass action
+and a constant host population, with reinfection of immune hosts instead of loss of immunity. Niger and Gumel \cite{NG} and Roop-O, Chinviriyasit and Chinviriyasit \cite{RCC} are discussed in \cite{DRPD}: according to \cite{DRPD}, the first
+result is for the case without loss of immunity, the second one needs strong assumptions, and both proofs have a gap. We have not read the full text of these two papers.
+
 Apart from the unrefereed contributions described next, we know of no work that proves global stability of $E^*$ for
 \eqref{eq:model} with $r_2>0$ and $\delta>0$.
 
 \subsection*{Work on the same problem on GitHub}
-Several contributors have posted partial results on this problem as pull requests to the repository
-\texttt{lefttosolve-bio/left-to-solve-biology} \cite{GH}. They are unrefereed. We credit them here, as they stood on
-December 18, 2026.
+Several contributors have posted results on this problem in the repository
+\texttt{lefttosolve-bio/left-to-solve-biology} \cite{GH}, as pull requests (PR) or in comments to them. They are unrefereed. We credit them here, as they stood on
+December 22, 2026.
+
+\emph{A complete proof.} On December 16, 2026 (05:40 UTC), bigdog69-lab announced in a comment to PR~38 a complete Lean proof of the statement of PR~38, together with a proof on paper of three pages \cite{BD}: for $r_1,r_2>0$, $\delta\ge0$ and
+$\mathcal R_0>1$ the endemic equilibrium is unique, it is Lyapunov stable, and every solution whose components are positive for all $t\ge0$ converges to it. This contains the main difficulty, $r_2>0$ and $\delta>0$. The calculation of the equilibrium is taken from PR~220.
+According to the published logs, the checker of the platform accepted the Lean file on the computer of its author. We repeated this on another computer on December 22, 2026, with the same result: the proof is accepted and uses only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. No formal statement of this problem has been accepted into the repository yet, so no proof can be accepted there either. We found this work on December 22, 2026. We
+checked the algebraic identities of the proof on paper by computer algebra (\texttt{check\_other\_proof.py}, see Section~\ref{sec:data}), read the rest, and found no mistake.
+
+In the language of this note, the Lyapunov function of \cite{BD} is, up to a constant factor, the classical function $L_0$ of Section~\ref{sec:boundary} plus a function of $P$ and $R$ alone, so it fits into the scheme described in the introduction. The function of $P$ and $R$ is
+simpler than our $\Psi$: it is built from the logarithmic function of $R$ and the logarithmic function of the single quantity $S+I+(1+\eta/r_1)R$, where $\eta\in[0,\delta]$ is a solution of an explicit equation. For $\eta=\delta$ this quantity is $P$. For $\delta=0$ a multiple of
+$|P-P^*|$ is added. Two squares and two inequalities between arithmetic and geometric means then replace the five cases of Section~\ref{sec:key}. That proof is much shorter than ours. What the present note adds is a second, independent proof, the cases $r_1=0$ and $r_2=0$, initial values on the boundary of the
+orthant, a formal proof that solutions exist and are unique, and with it a proof of the formal statement of PR~1168 (Section~\ref{sec:verif}).
+
+\emph{Partial results.}
 \begin{itemize}
 \item PR~220 (Sy-Zhang): Lean proofs that $E^*$ is unique and that every eigenvalue of the Jacobian at $E^*$ has
 negative real part, for all parameters; a paper proof of global stability for $\delta=0$ and all parameters; and global
@@ -135,9 +157,10 @@ parameters; and computer-assisted certificates for individual parameter sets wit
 one small parameter box.
 \item PR~697 (ThePrecipice): for $\delta=0$, a second choice of coordinates for the Li--Muldowney method.
 \end{itemize}
+E-Allie has posted checks of PR~217, 381, 399 and 402 as comments.
 The results of M.~Tarek (MTarekM) are collected in a draft paper \cite{Tarek} in his public
-fork of the repository. The logarithmic part of our function \eqref{eq:V} is the one used in PR~402. Pull requests 38, 79, 251 and 553 contain formal Lean statements of the problem, or of its local version, without
-proofs; our Lean file proves the statement of PR~38 (Section~\ref{sec:verif}). The function $\Psi$ of Section~\ref{sec:V} and Proposition~\ref{prop:key} are new, as far as we know.
+fork of the repository. The logarithmic part of our function \eqref{eq:V} is the one used in PR~402. PR~38 (theopavlove), 79 (gabriellignelli), 251 (rhadbangto) and 1168 (bigdegenenergy) propose formal Lean statements of the problem, and PR~553 (raidwaleed) proposes one of its local version; the pull requests themselves contain no
+proofs. Our Lean files prove the statements of PR~38, 79, 251 and 1168 (Section~\ref{sec:verif}); \cite{BD} proves the statement of PR~38. As far as we know, the function $\Psi$ of Section~\ref{sec:V} and Proposition~\ref{prop:key} do not occur elsewhere.
 
 \subsection*{Earlier versions of this note}\label{sec:earlier}
 Versions 1.0.0, 1.1.0 and 2.0.0 prove global stability (i)~for fast mosquitoes, under an explicit lower bound on $\mv/(\mu+\delta+r_1)$; (ii)~for fifteen explicit
@@ -145,7 +168,7 @@ host parameter vectors and every mosquito death rate, by computer-assisted certi
 one inequality proved by interval arithmetic. Theorem~\ref{thm:main} contains all these results, so they are not repeated here. Their proofs use other Lyapunov functions
 and remain available in the archived versions. Version 3.0.0 has the same theorem and proof as the present version, but in it only Proposition~\ref{prop:key} and the formula for the
 derivative of $V$ were formalised in Lean. Version 3.1.0 adds the formalisation of the whole theorem, an explicit constant in Lemma~\ref{lem:F0}, and a second argument for the cases $\rho_1\rho_2=0$
-(Section~\ref{sec:boundary}).
+(Section~\ref{sec:boundary}). Version 3.2.0 changes neither the theorem, nor its proof, nor the Lean files of version 3.1.0. It adds the credit to \cite{BD} and PR~1168, which were missing in version 3.1.0, the Lean proof in the format of the Left to Solve platform (Section~\ref{sec:verif}), and the paragraph on malaria models with temporary immunity in Section~\ref{sec:related}. It corrects one word in the description of the Lean proof in Section~\ref{sec:verif} (the Dini derivatives used there are lower, not upper, right derivatives).
 
 %======================================================================
 \section{The model and its scaled form}\label{sec:model}
@@ -643,10 +666,16 @@ value in $[0,\infty)^5$ and $I(0)+Z(0)>0$ converges to it. A solution is a funct
 A reader still has to trust the Lean system and Mathlib, and that the definitions at the start of the part \texttt{Defs} of the file (the vector field, $\mathcal R_0$, solutions, stability and convergence; about 60 lines)
 say what is written above. The rest is checked by the computer. The file also contains the earlier file \texttt{RossMacdonaldAllParams.lean} with Proposition~\ref{prop:key}.
 
-The Lean proof follows Sections~\ref{sec:model}--\ref{sec:boundary}, with these changes. (a) Instead of Lemma~\ref{lem:chain} it uses upper right Dini derivatives: at every time, one closed piece that contains
+The Lean proof follows Sections~\ref{sec:model}--\ref{sec:boundary}, with these changes. (a) Instead of Lemma~\ref{lem:chain} it uses lower right Dini derivatives: at every time, one closed piece that contains
 the state and is visited arbitrarily soon afterwards gives the bound, and a comparison lemma replaces the integral in \eqref{eq:bound}. (b) In pieces (IVa) and (IVb), $\Psi$ is not differentiated in $u$. Only one-sided
 estimates for differences of $\Psi$ are used: on (IVa), $u'\ge0$, and $\Psi$ does not increase in $u$; on (IVb), a difference form of \eqref{eq:J} bounds the change of $\Psi$ along the solution as if $J$ were $0$ (if $u'\ge0$) or $y\beta_1/(Lw)$ (if $u'<0$), and the argument that leads to \eqref{eq:Fb} holds for both values.
 (c) Lemma~\ref{lem:F0} with the explicit $\varepsilon_1$. (d) The second argument for $\rho_1\rho_2=0$ in Section~\ref{sec:boundary}. (e) The region of Lemma~\ref{lem:region} with explicit bounds.
+
+\emph{The format of the platform} (new in version 3.2.0). The checker of the Left to Solve platform uses an older version of Lean (v4.33.1) and refuses some commands that \texttt{RossMacdonaldMain.lean} contains, for example \texttt{variable}. The folder \path{lean/left-to-solve} contains the same proof in the
+form that the checker requires. The definitions and the statements \texttt{statement\_T1}, \texttt{statement\_T2} and \texttt{statement\_T3} are word for word the same; hypotheses are written out in each lemma, and some steps inside proofs were changed for the older version. A short last part, different in each of the four files, proves the
+formal statement of PR~38, 79, 251 or 1168. On December~22, 2026, the unchanged checker (commit \texttt{40df138} of \cite{GH}) accepted the four files on the author's PC, with the three axioms named above, and rejected three copies of the file for PR~38 with a deliberate mistake.
+The statement of PR~1168 says that the endemic equilibrium is globally asymptotically stable for all admissible parameters ($r_1,r_2>0$, $\delta\ge0$, $\mathcal R_0>1$), or that there is a counterexample; its definition of global stability also asks that a solution exists for every initial value in the interior of the feasible region. We prove the first
+alternative, from \texttt{statement\_T2} and \texttt{statement\_T3}. We know of no other proof of this formal statement. PR~79 and 251 ask only for convergence of positive solutions. None of the four statements has been reviewed or accepted by the platform, and we have not submitted these files there.
 
 \emph{Older checks.} The checks below were made for version 3.0.0, before the Lean proof, and are not needed for it.
 
@@ -676,37 +705,55 @@ For version 3.1.0, the orchestrator wrote the formal statements and a plan for t
 on the author's PC. The orchestrator then checked that the formal statements are the ones it had written, that they use only the definitions of the part \texttt{Defs}, and that the file contains none of the usual ways in which a false proof
 can pass (\texttt{sorry}, new axioms, \texttt{set\_option}, new notation or instances). It also checked the identity of the second argument for $\rho_1\rho_2=0$ by computer algebra, and wrote the new text.
 
-The author checked the reference list: he opened the links, saw that they work, and checked that the references are
-correct.
+For version 3.2.0, an orchestrator instance (Claude Opus 5.6) read the comments to the pull requests, found \cite{BD} there, checked its algebra, wrote the program \texttt{check\_other\_proof.py}, and wrote the changes in the text. A separate AI research session searched the literature for earlier proofs; the orchestrator checked its main findings at the sources. The worker ran the checker of the platform on the Lean file of \cite{BD} on the author's PC. It also brought our Lean proof into the format of the platform and ran the checker on it. An orchestrator instance compared the resulting files, the statements and the outputs of the checker with their sources and read the new last parts; it did not compile the files itself. The earlier sessions had
+looked for new commits in the pull requests, but not at the comments. Neither \cite{BD} nor its method was known to the author or to the AI sessions when the proofs of versions 3.0.0 and 3.1.0 were made.
+
+The author checked the reference list of version 3.1.0: he opened the links, saw that they work, and checked that the references are
+correct. For version 3.2.0 he also opened the links of \cite{BD} and of the five new references \cite{CLJOS,FRTW,NG,RCC,TML} and saw that they work.
 
 The author is an engineering student and not a specialist in mathematical epidemiology or dynamical systems. No
 specialist has checked the arguments or the code yet. Every step of the proof is written out above so that it can be
 checked, and corrections are very welcome.
 
 %======================================================================
-\section{Data and code}
+\section{Data and code}\label{sec:data}
 %======================================================================
 
-All files are available at \url{https://github.com/Bakeas/ross-macdonald-global-stability}. The Lean proof of the whole theorem is the file \path{lean/RossMacdonaldMain.lean}, and the output of its compilation is the file \path{lean/RossMacdonaldMain_output.txt}.
+All files are available at \url{https://github.com/Bakeas/ross-macdonald-global-stability}. The Lean proof of the whole theorem is the file \path{lean/RossMacdonaldMain.lean}, and the output of its compilation is the file \path{lean/RossMacdonaldMain_output.txt}. The folder \path{lean/left-to-solve} (new in version 3.2.0) contains the four files in the format of the platform and the outputs of its checker.
 The file \texttt{lean/RossMacdonaldAllParams.lean} and the folder \texttt{checks} with the programs of
-Section~\ref{sec:verif} and their outputs are from version 3.0.0. The other folders (\texttt{scripts}, \texttt{outputs}, \texttt{region}, \texttt{certificates}) and \texttt{lean/RossMacdonaldFast.lean} belong to versions 1.0.0--2.0.0 and are not used here.
+Section~\ref{sec:verif} and their outputs are from version 3.0.0, except \texttt{check\_other\_proof.py}, which is new in version 3.2.0 and checks identities of \cite{BD}, not of this note. The other folders (\texttt{scripts}, \texttt{outputs}, \texttt{region}, \texttt{certificates}) and \texttt{lean/RossMacdonaldFast.lean} belong to versions 1.0.0--2.0.0 and are not used here.
 The large search and two of its controls were run on the author's PC, the other programs in \texttt{checks} on the orchestrator's machine (Python~3.13, SymPy~1.14, NumPy~2.5, SciPy~1.18). Code is
 released under the MIT licence and text under CC BY~4.0.
 
 \begin{thebibliography}{99}
+
+\bibitem{BD}
+{\raggedright bigdog69-lab, \emph{Global stability in the Ross--Macdonald model with waning immunity}, note (3 pages), Lean proof and logs, December 16, 2026,
+\url{https://github.com/bigdog69-lab/left-to-solve-biology/tree/f14d39f1029710486298b1963403b5fb30a009ab/verification/ross-macdonald}. Announced in a comment to pull request 38 of \cite{GH},
+\url{https://github.com/lefttosolve-bio/left-to-solve-biology/pull/38\#issuecomment-7760586728} (accessed December 22, 2026).\par}
 
 \bibitem{Brauer}
 F.~Brauer,
 \emph{A singular perturbation approach to epidemics of vector-transmitted diseases},
 Infectious Disease Modelling \textbf{4} (2019), 115--123. doi:10.1016/j.idm.2019.04.004.
 
+\bibitem{CLJOS}
+L.-M.~Cai, A.~A.~Lashari, I.~H.~Jung, K.~O.~Okosun and Y.~I.~Seo,
+\emph{Mathematical analysis of a malaria model with partial immunity to reinfection},
+Abstr.\ Appl.\ Anal.\ \textbf{2013} (2013), 405258. doi:10.1155/2013/405258.
+
 \bibitem{DRPD}
-S.~Djaoue, Q.~Richard, A.~Perasso and I.~Damakoa,
+S.~Djaou\'e, I.~Damakoa, A.~Perasso and Q.~Richard,
 \emph{Global stability in an age-structured SIRS malaria transmission model},
 Nonlinear Anal.\ Real World Appl.\ \textbf{94} (2027), 104716. doi:10.1016/j.nonrwa.2026.104716. arXiv:2603.15201.
 
+\bibitem{FRTW}
+X.~Feng, S.~Ruan, Z.~Teng and K.~Wang,
+\emph{Stability and backward bifurcation in a malaria transmission model with applications to the control of malaria in China},
+Math.\ Biosci.\ \textbf{266} (2015), 52--64. doi:10.1016/j.mbs.2015.05.005.
+
 \bibitem{GH}
-lefttosolve-bio/left-to-solve-biology, GitHub repository, pull requests 38, 79, 214, 217, 220, 251, 381, 399, 402, 553 and 697,
+lefttosolve-bio/left-to-solve-biology, GitHub repository, pull requests 38, 79, 214, 217, 220, 251, 381, 399, 402, 553, 697 and 1168,
 \url{https://github.com/lefttosolve-bio/left-to-solve-biology} (accessed December 2026).
 
 \bibitem{LOK}
@@ -724,10 +771,20 @@ M.~Y.~Li and J.~S.~Muldowney,
 \emph{A geometric approach to global-stability problems},
 SIAM J.\ Math.\ Anal.\ \textbf{27} (1996), no.~4, 1070--1083.
 
+\bibitem{NG}
+A.~M.~Niger and A.~B.~Gumel,
+\emph{Mathematical analysis of the role of repeated exposure on malaria transmission dynamics},
+Differ.\ Equ.\ Dyn.\ Syst.\ \textbf{16} (2008), no.~3, 251--287. doi:10.1007/s12591-008-0015-1.
+
 \bibitem{RVASK}
 P.~Rashkov, E.~Venturino, M.~Aguiar, N.~Stollenwerk and B.~W.~Kooi,
 \emph{On the role of vector modeling in a minimalistic epidemic model},
 Math.\ Biosci.\ Eng.\ \textbf{16} (2019), no.~5, 4314--4338. doi:10.3934/mbe.2019215.
+
+\bibitem{RCC}
+P.~Roop-O, W.~Chinviriyasit and S.~Chinviriyasit,
+\emph{The effect of incidence function in backward bifurcation for malaria model with temporary immunity},
+Math.\ Biosci.\ \textbf{265} (2015), 47--64. doi:10.1016/j.mbs.2015.04.008.
 
 \bibitem{Souza}
 M.~O.~Souza,
@@ -738,6 +795,11 @@ J.\ Math.\ Biol.\ \textbf{68} (2014), no.~5, 1269--1293. doi:10.1007/s00285-013-
 {\raggedright M.~Tarek, \emph{Global stability in a Ross--Macdonald malaria model with waning immunity: analytic theorems, Lyapunov
 reductions and validated computer-assisted certificates}, draft, December 2026, with code; branch \texttt{rm-paper} of
 \url{https://github.com/MTarekM/left-to-solve-biology/tree/rm-paper} (accessed December 16, 2026).\par}
+
+\bibitem{TML}
+J.~Tumwiine, J.~Y.~T.~Mugisha and L.~S.~Luboobi,
+\emph{A mathematical model for the dynamics of malaria in a human host and mosquito vector with temporary immunity},
+Appl.\ Math.\ Comput.\ \textbf{189} (2007), 1953--1965. doi:10.1016/j.amc.2006.12.084.
 
 \end{thebibliography}
 

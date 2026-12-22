@@ -1,0 +1,16 @@
+OK    equation for x'
+OK    equation for u'
+OK    equation for r'
+OK    equation for w'
+OK    equation for z'
+OK    a J - g = J (m + delta + r1 m / b), so 0 < g < a J
+OK    b P = J (a - m - D)
+OK    (b - m - D) P = g + D
+OK    v' = (m + D)(1 - v) + D (x - r)/B
+OK    slack of the bound for H (D > 0)
+OK    derivative of the classical terms
+OK    A F G = x
+OK    J (u - r) = v (B - X - (B - 1) t)
+OK    coefficient of g, as displayed there
+OK    completing the two squares
+15 identities, 0 failures
